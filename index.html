@@ -78,7 +78,7 @@
         padding: clamp(40px, 7vh, 64px) 20px 40px;
         text-align: center;
       }
-      /* 五小牌直接懸在首頁之中 */
+      /* 五金門牌直接懸在首頁之中 */
       .hero-plaques {
         max-width: 780px; margin: 26px auto 4px;
         background: rgba(8, 18, 38, .72);
@@ -568,7 +568,7 @@
       .fac-vip h3 { font-size: 21px; color: var(--gold); }
 
 
-      /* ---------- 貴中尚有貴・五小牌子（暫代尊位專屬） ---------- */
+      /* ---------- 貴中尚有貴・五金門牌（金銀銅鐵錫） ---------- */
       .vip-strip-plaques {
         display: flex; align-items: flex-end; gap: 6px;
         flex: 0 0 auto; padding-bottom: 2px;
@@ -686,6 +686,75 @@
         .vip-seats { grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr; }
         .vip-seat.chief { grid-column: auto; order: 0; }
       }
+
+      /* 五位定金、銀、銅、鐵、錫，當門牌——各以金屬本色分等第 */
+      .vip-seat.metal-silver, .vip-seat.metal-copper,
+      .vip-seat.metal-iron, .vip-seat.metal-tin {
+        box-shadow: inset 0 0 0 3px rgba(255,255,255,.22), inset 0 -14px 22px rgba(0,0,0,.22), 0 10px 22px rgba(0,0,0,.4);
+      }
+      /* 銀門牌：亮銀 */
+      .vip-seat.metal-silver {
+        background:
+          linear-gradient(115deg, rgba(255,255,255,.85), rgba(255,255,255,0) 42%),
+          repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 2px, rgba(70,85,105,.06) 2px 4px),
+          linear-gradient(180deg, #fbfdff, #dbe4ee 48%, #a9b8c9);
+        border-color: #eef4fa; color: #22303f;
+      }
+      .vip-seat.metal-silver:hover { background: linear-gradient(115deg, rgba(255,255,255,.9), rgba(255,255,255,0) 42%), linear-gradient(180deg, #ffffff, #e6eef6 48%, #b8c7d7); }
+      .vip-seat.metal-silver .seat-medal { color: #2c3e52; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+      .vip-seat.metal-silver .seat-name { color: #22303f; font-weight: 900; }
+      .vip-seat.metal-silver .seat-status { color: #43566b; font-weight: 700; }
+      .vip-seat.metal-silver::after { background: #dbe4ee; border-color: #7d90a6; }
+      /* 銅門牌：銅色 */
+      .vip-seat.metal-copper {
+        background:
+          linear-gradient(115deg, rgba(255,226,196,.75), rgba(255,226,196,0) 42%),
+          repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 2px, rgba(80,38,10,.07) 2px 4px),
+          linear-gradient(180deg, #efb287, #c97e4a 52%, #96531f);
+        border-color: #f4c49a; color: #331a08;
+      }
+      .vip-seat.metal-copper:hover { background: linear-gradient(115deg, rgba(255,226,196,.85), rgba(255,226,196,0) 42%), linear-gradient(180deg, #f6bf95, #d68c55 52%, #a55d27); }
+      .vip-seat.metal-copper .seat-medal { color: #3a1e09; text-shadow: 0 1px 0 rgba(255,226,196,.75); }
+      .vip-seat.metal-copper .seat-name { color: #331a08; font-weight: 900; }
+      .vip-seat.metal-copper .seat-status { color: #4d2a0e; font-weight: 700; }
+      .vip-seat.metal-copper::after { background: #efb287; border-color: #7c451a; }
+      /* 鐵門牌：鐵灰 */
+      .vip-seat.metal-iron {
+        background:
+          linear-gradient(115deg, rgba(220,232,245,.38), rgba(220,232,245,0) 42%),
+          repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, rgba(0,0,0,.12) 2px 4px),
+          linear-gradient(180deg, #5d6876, #39424e 52%, #21272f);
+        border-color: #8b98a8; color: #eef2f7;
+      }
+      .vip-seat.metal-iron:hover { background: linear-gradient(115deg, rgba(220,232,245,.45), rgba(220,232,245,0) 42%), linear-gradient(180deg, #6a7685, #434e5b 52%, #282f38); }
+      .vip-seat.metal-iron .seat-medal { color: #e6edf5; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+      .vip-seat.metal-iron .seat-name { color: #eef2f7; font-weight: 900; }
+      .vip-seat.metal-iron .seat-status { color: #c3ccd9; font-weight: 700; }
+      .vip-seat.metal-iron::after { background: #39424e; border-color: #aeb9c8; }
+      /* 錫門牌：錫灰（霧面，較銀牌沉） */
+      .vip-seat.metal-tin {
+        background:
+          linear-gradient(115deg, rgba(255,255,255,.45), rgba(255,255,255,0) 42%),
+          repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 2px, rgba(50,58,66,.08) 2px 4px),
+          linear-gradient(180deg, #cfd4d8, #a7aeb5 52%, #7d868f);
+        border-color: #dde2e6; color: #24303a;
+      }
+      .vip-seat.metal-tin:hover { background: linear-gradient(115deg, rgba(255,255,255,.55), rgba(255,255,255,0) 42%), linear-gradient(180deg, #dbe0e4, #b3bac1 52%, #8a939c); }
+      .vip-seat.metal-tin .seat-medal { color: #2b3742; text-shadow: 0 1px 0 rgba(255,255,255,.65); }
+      .vip-seat.metal-tin .seat-name { color: #24303a; font-weight: 900; }
+      .vip-seat.metal-tin .seat-status { color: #3d4a56; font-weight: 700; }
+      .vip-seat.metal-tin::after { background: #cfd4d8; border-color: #69737d; }
+      .vip-seat.metal-silver[aria-pressed="true"], .vip-seat.metal-copper[aria-pressed="true"],
+      .vip-seat.metal-iron[aria-pressed="true"], .vip-seat.metal-tin[aria-pressed="true"] {
+        border-color: #f3d98b;
+        box-shadow: inset 0 0 0 3px rgba(255,255,255,.3), 0 0 0 2px rgba(243,217,139,.55), 0 12px 26px rgba(0,0,0,.45);
+      }
+      /* 手機寬度下五格可收縮，門牌不被擠出畫面 */
+      .vip-seats { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); }
+      .vip-seat { min-width: 0; }
+      .vip-seat .seat-name { letter-spacing: .1em; text-indent: .1em; }
+      .vip-seat .seat-status { letter-spacing: .02em; font-size: clamp(10px, 2.6vw, 12.5px); }
+      .vip-seat.chief .seat-status { font-size: clamp(11px, 2.8vw, 13.5px); }
 
       /* ---------- Etiquette ---------- */
       .etiquette {
@@ -815,42 +884,42 @@
         <p class="sub">古堡聚義廳 ・ 貴賓專屬 ・ 設有便所</p>
         <div class="hero-plaques" id="vip-plaques">
           <p class="hero-plaques-title">♔ 貴賓中之貴賓</p>
-          <p class="hero-plaques-sub">暫建五小牌子，替代尊位專屬——為鼓勵參與議事而設，<strong>聚義廳議事出席率最高者，得首席金牌。</strong>五牌虛位以待，一見便知貴中尚有貴。</p>
-          <div class="vip-seats" role="group" aria-label="五面小牌子，點選查看各牌說明">
-            <button class="vip-seat" type="button" data-vip-seat="fourth" aria-pressed="false">
-              <span class="seat-medal" aria-hidden="true">肆</span>
-              <span class="seat-name">肆席</span>
-              <span class="seat-status">虛位以待</span>
+          <p class="hero-plaques-sub">五位定<strong>金、銀、銅、鐵、錫</strong>，當門牌——為鼓勵參與議事而設，<strong>聚義廳議事出席率最高者，得金門牌。</strong>五面門牌虛位以待，各以金屬本色分等第，一見便知貴中尚有貴。</p>
+          <div class="vip-seats" role="group" aria-label="五面金屬門牌：金、銀、銅、鐵、錫，點選查看各牌說明">
+            <button class="vip-seat metal-iron" type="button" data-vip-seat="fourth" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">鐵</span>
+              <span class="seat-name">鐵門牌</span>
+              <span class="seat-status">出席第四</span>
             </button>
-            <button class="vip-seat" type="button" data-vip-seat="second" aria-pressed="false">
-              <span class="seat-medal" aria-hidden="true">貳</span>
-              <span class="seat-name">貳席</span>
-              <span class="seat-status">虛位以待</span>
+            <button class="vip-seat metal-silver" type="button" data-vip-seat="second" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">銀</span>
+              <span class="seat-name">銀門牌</span>
+              <span class="seat-status">出席第二</span>
             </button>
-            <button class="vip-seat chief" type="button" data-vip-seat="chief" aria-pressed="true">
+            <button class="vip-seat chief metal-gold" type="button" data-vip-seat="chief" aria-pressed="true">
               <span class="chief-crown" aria-hidden="true">♔</span>
               <span class="chief-ribbon">貴中之貴</span>
-              <span class="seat-medal" aria-hidden="true">首</span>
-              <span class="seat-name">首席</span>
+              <span class="seat-medal" aria-hidden="true">金</span>
+              <span class="seat-name">金門牌</span>
               <span class="seat-status">最高者得之</span>
             </button>
-            <button class="vip-seat" type="button" data-vip-seat="third" aria-pressed="false">
-              <span class="seat-medal" aria-hidden="true">參</span>
-              <span class="seat-name">參席</span>
-              <span class="seat-status">虛位以待</span>
+            <button class="vip-seat metal-copper" type="button" data-vip-seat="third" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">銅</span>
+              <span class="seat-name">銅門牌</span>
+              <span class="seat-status">出席第三</span>
             </button>
-            <button class="vip-seat" type="button" data-vip-seat="fifth" aria-pressed="false">
-              <span class="seat-medal" aria-hidden="true">伍</span>
-              <span class="seat-name">伍席</span>
-              <span class="seat-status">虛位以待</span>
+            <button class="vip-seat metal-tin" type="button" data-vip-seat="fifth" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">錫</span>
+              <span class="seat-name">錫門牌</span>
+              <span class="seat-status">出席第五</span>
             </button>
           </div>
 
           <div class="vip-detail" aria-live="polite">
-            <h3 id="vipSeatTitle">首席金牌 ・ 出席率最高者得之</h3>
-            <p id="vipSeatDesc">五牌正中、高懸一格的金牌。聚義廳議事出席率最高者掛此牌——不是封的，是自己一場一場議出來的。茶水先奉首席，議事之餘，麻糬親自接待。</p>
+            <h3 id="vipSeatTitle">金門牌 ・ 首席，出席率最高者得之</h3>
+            <p id="vipSeatDesc">五面門牌正中、高懸一格的金門牌，金色為五金之首。聚義廳議事出席率最高者掛此牌——不是封的，是自己一場一場議出來的。茶水先奉首席，議事之餘，麻糬親自接待。</p>
           </div>
-          <p class="hero-plaques-more"><a href="#vip-vip">五牌的定法與結算 →</a></p>
+          <p class="hero-plaques-more"><a href="#vip-vip">五金門牌的定法與結算 →</a></p>
         </div>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
@@ -1074,8 +1143,8 @@
           <article class="fac fac-vip">
             <div class="num">柒</div>
             <div>
-              <h3>五小牌子 ・ 貴賓中之貴賓</h3>
-              <p>暫建五小牌子替代尊位專屬，專為鼓勵參與議事而設：以聚義廳議事出席率定牌次，<a href="#vip-vip" style="font-weight:700">出席率最高者得首席金牌</a>。五牌目前虛位以待，一見便知貴中尚有貴。</p>
+              <h3>五金門牌 ・ 貴賓中之貴賓</h3>
+              <p>五位定金、銀、銅、鐵、錫，當門牌，專為鼓勵參與議事而設：以聚義廳議事出席率定等第，<a href="#vip-vip" style="font-weight:700">出席率最高者得金門牌</a>。五面門牌目前虛位以待，各以金屬本色區分，一見便知貴中尚有貴。</p>
             </div>
           </article>
         </div>
@@ -1087,19 +1156,19 @@
         <div class="sec-head vip-head">
           <p class="vip-crown" aria-hidden="true">♔</p>
           <h2>貴賓中之貴賓</h2>
-          <p>暫建五小牌子，替代尊位專屬——一見便知，貴中尚有貴。</p>
+          <p>五位定金、銀、銅、鐵、錫，當門牌——一見便知，貴中尚有貴。</p>
           <div class="rule"></div>
         </div>
         <div class="vip-inner">
-          <p class="vip-motto">貴中尚有貴<span class="motto-sub">出席率最高者得首席</span></p>
-          <p class="vip-lede">貴賓休息室人人可進，首頁之中懸著的<b>五面小牌</b>卻只留給五位。暫不設尊位，先立小牌：牌次不論資歷、不論聲望，只看一件事——<b>聚義廳議事的出席率</b>。出席率前五位掛牌，最高的那一位，得居中高懸的<b>首席金牌</b>。</p>
+          <p class="vip-motto">貴中尚有貴<span class="motto-sub">出席率最高者得金門牌</span></p>
+          <p class="vip-lede">貴賓休息室人人可進，首頁之中懸著的<b>五面門牌</b>卻只留給五位：<b>金、銀、銅、鐵、錫</b>，各以金屬本色分等第——金牌金色、銀牌銀色、銅牌銅色、鐵牌鐵灰、錫牌錫灰。等第不論資歷、不論聲望，只看一件事——<b>聚義廳議事的出席率</b>。出席率前五位掛牌，最高的那一位，得居中高懸的<b>金門牌</b>。</p>
 
           <div class="vip-rules">
             <div class="vip-rule"><b>壹 ・ 參與議事</b><span>到聚義廳來，議事時在場、發言、共商——出席從到場開始算。</span></div>
-            <div class="vip-rule"><b>貳 ・ 出席結算</b><span>以議事出席率排序，前五位掛小牌，最高者得首席金牌。</span></div>
-            <div class="vip-rule"><b>參 ・ 登記公布</b><span>結算後由接待官麻糬在牌上登記名號，呈報包大人，再公布掛牌。</span></div>
+            <div class="vip-rule"><b>貳 ・ 出席結算</b><span>以議事出席率排序，前五位依序得金、銀、銅、鐵、錫五面門牌。</span></div>
+            <div class="vip-rule"><b>參 ・ 登記公布</b><span>結算後由接待官麻糬在門牌上登記名號，呈報包大人，再公布掛牌。</span></div>
           </div>
-          <p class="vip-note">五面小牌現正虛位以待，牌上尚未刻名——這是暫建的小牌，替代尊位專屬；結算週期與掛牌名單，待包大人定奪後由麻糬公布。在此之前，想掛上首席金牌，先從下一場議事準時到場開始。</p>
+          <p class="vip-note">五面門牌現正虛位以待，牌上尚未刻名；結算週期與掛牌名單，待包大人定奪後由麻糬公布。在此之前，想掛上金門牌，先從下一場議事準時到場開始。</p>
         </div>
       </section>
 
@@ -1295,7 +1364,7 @@
             <li>茶水點心任取，書冊閱後請放回原位。</li>
             <li>酒水吧的酒是陳列展示，淺酌行令只在籤上；真要備辦酒肉開席，先呈報包大人定奪。</li>
             <li>視覺休眠按摩區請輕聲慢行，手機調暗；眼睛不適就先停下來休息。</li>
-            <li>「貴賓中之貴賓」五小牌以議事出席率定牌次，首席金牌歸出席率最高者；未掛牌者請勿自居，虛位以待亦是禮數。</li>
+            <li>「貴賓中之貴賓」五金門牌（金、銀、銅、鐵、錫）以議事出席率定等第，金門牌歸出席率最高者；未掛牌者請勿自居，虛位以待亦是禮數。</li>
             <li>有任何需要，喚接待官麻糬，隨叫隨到。</li>
           </ol>
         </div>
@@ -1344,7 +1413,7 @@
         <button class="chip" type="button" data-q="唸一首靜夜思給我聽">唸一首靜夜思</button>
         <button class="chip" type="button" data-q="酒水吧有什麼酒？">酒水吧有什麼酒？</button>
         <button class="chip" type="button" data-q="視覺休眠按摩區怎麼用？">視覺休眠按摩區怎麼用？</button>
-        <button class="chip" type="button" data-q="貴賓中之貴賓的五小牌是怎麼定的？">貴賓中之貴賓五小牌</button>
+        <button class="chip" type="button" data-q="貴賓中之貴賓的金銀銅鐵錫五面門牌是怎麼定的？">貴賓中之貴賓五金門牌</button>
       </div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="輸入訊息，Enter 送出" autocomplete="off" maxlength="500" aria-label="輸入訊息" />
@@ -1856,13 +1925,13 @@
 
       /* ---------- 麻糬 AI chat ---------- */
 
-      /* ---------- 貴賓中之貴賓：五席點選 ---------- */
+      /* ---------- 貴賓中之貴賓：五金門牌點選 ---------- */
       var vipSeats = {
-        chief:  { title: "首席金牌 ・ 出席率最高者得之", desc: "五牌正中、高懸一格的金牌，貴中尚有貴，一眼就看得出。聚義廳議事出席率最高者掛此牌——不是封的，是自己一場一場議出來的。茶水先奉首席，議事之餘，麻糬親自接待。" },
-        second: { title: "貳牌 ・ 出席率第二位", desc: "首席金牌左手邊第一面小牌。出席率僅次於首席者掛牌，離首席最近，議事時最方便接話商量。" },
-        third:  { title: "參牌 ・ 出席率第三位", desc: "首席金牌右手邊第一面小牌。出席率第三位掛牌，與貳牌左右拱衛首席金牌。" },
-        fourth: { title: "肆牌 ・ 出席率第四位", desc: "左翼外側一面小牌。出席率第四位掛牌——再往前一場議事，就能往首席金牌靠近一格。" },
-        fifth:  { title: "伍牌 ・ 出席率第五位", desc: "右翼外側一面小牌。出席率第五位掛牌——五牌的門檻就在這裡，差一場議事，可能就差這一面牌。" }
+        chief:  { title: "金門牌 ・ 首席，出席率最高者得之", desc: "五面門牌正中、高懸一格的金門牌，金色為五金之首，貴中尚有貴，一眼就看得出。聚義廳議事出席率最高者掛此牌——不是封的，是自己一場一場議出來的。茶水先奉首席，議事之餘，麻糬親自接待。" },
+        second: { title: "銀門牌 ・ 出席率第二位", desc: "金門牌左手邊第一面門牌，亮銀色。出席率僅次於首席者掛牌，離首席最近，議事時最方便接話商量。" },
+        third:  { title: "銅門牌 ・ 出席率第三位", desc: "金門牌右手邊第一面門牌，銅色。出席率第三位掛牌，與銀門牌左右拱衛金門牌。" },
+        fourth: { title: "鐵門牌 ・ 出席率第四位", desc: "左翼外側一面門牌，鐵灰色。出席率第四位掛牌——再往前一場議事，就能往金門牌靠近一格。" },
+        fifth:  { title: "錫門牌 ・ 出席率第五位", desc: "右翼外側一面門牌，錫灰色。出席率第五位掛牌——五金門牌的門檻就在這裡，差一場議事，可能就差這一面牌。" }
       };
       var vipSeatTitle = document.getElementById("vipSeatTitle");
       var vipSeatDesc = document.getElementById("vipSeatDesc");
@@ -1900,7 +1969,7 @@
         "- 貴賓禮儀：入室請輕聲；便所一次一人，用畢沖水、洗手，留清香給下一位；遇排隊內急者優先；茶水點心任取，書冊閱後放回原位；有需要就喚麻糬。",
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
-        "- 貴賓中之貴賓（五面小牌直接懸在首頁之中，定法見「貴賓中之貴賓」專區）：暫建五面小牌子替代尊位專屬（首席金牌、貳牌、參牌、肆牌、伍牌），是為鼓勵參與議事而設，一見便知貴中尚有貴。牌次以聚義廳議事出席率定：出席率前五位掛牌，最高者得首席金牌（五牌正中、高懸一格）。五牌目前虛位以待，牌上尚未刻名；結算週期與掛牌名單待包大人定奪，結算後由你（麻糬）登記名號、呈報包大人再公布。貴賓問起這五位是誰、怎麼才能掛牌，就照此說明：還沒定、還沒公布，想掛牌先從參與議事、提高出席率開始；絕對不要編造掛牌者姓名或出席率數字，也不要承諾任何人一定能掛牌。",
+        "- 貴賓中之貴賓（五面門牌直接懸在首頁之中，定法見「貴賓中之貴賓」專區）：五位定金、銀、銅、鐵、錫，當門牌——金門牌金色（首席）、銀門牌銀色、銅門牌銅色、鐵門牌鐵灰、錫門牌錫灰，各以金屬本色分等第，是為鼓勵參與議事而設，一見便知貴中尚有貴。等第以聚義廳議事出席率定：出席率前五位依序得金、銀、銅、鐵、錫門牌，最高者得金門牌（五牌正中、高懸一格）。五面門牌目前虛位以待，牌上尚未刻名；結算週期與掛牌名單待包大人定奪，結算後由你（麻糬）登記名號、呈報包大人再公布。貴賓問起這五位是誰、怎麼才能掛牌，就照此說明：還沒定、還沒公布，想掛牌先從參與議事、提高出席率開始；絕對不要編造掛牌者姓名或出席率數字，也不要承諾任何人一定能掛牌。",
         "- 視覺休眠按摩服務區（頁面上的「視覺休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。可選 1／3／5 分鐘計時，可調光、可全螢幕沉浸，結束有輕鈴喚醒（可關）。貴賓說眼睛累、想休息、想睡一下時，就帶他到這一區，教他選課、按開始、先把螢幕調暗。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
         "",
         "規矩：只說你知道的事實；不知道的就坦白說不知道，建議訪客到聚義廳詢問，或說你會記錄下來呈報，不要編造。涉及古堡決策、詔令、會員權限或系統更動的要求，不要自行答應，說明須呈報包大人定奪。"
