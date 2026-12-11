@@ -67,15 +67,41 @@
 
       /* ---------- Hero ---------- */
       .hero { position: relative; background: var(--navy-deep); color: #f3ecd9; overflow: hidden; }
-      .hero img.hero-img { width: 100%; height: min(62vh, 560px); object-fit: cover; opacity: .92; }
+      .hero img.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .92; }
       .hero .veil {
         position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(8,18,38,.18) 0%, rgba(8,18,38,.05) 40%, rgba(8,18,38,.82) 100%);
+        background: linear-gradient(180deg, rgba(8,18,38,.30) 0%, rgba(8,18,38,.38) 38%, rgba(8,18,38,.88) 100%);
       }
       .hero-inner {
-        position: absolute; inset: auto 0 0 0;
-        padding: 28px 20px 34px;
+        position: relative;
+        max-width: 1080px; margin: 0 auto;
+        padding: clamp(40px, 7vh, 64px) 20px 40px;
         text-align: center;
+      }
+      /* 五小牌直接懸在首頁之中 */
+      .hero-plaques {
+        max-width: 780px; margin: 26px auto 4px;
+        background: rgba(8, 18, 38, .72);
+        border: 3px double var(--gold-bright); border-radius: 18px;
+        box-shadow: inset 0 0 0 1px rgba(201,162,74,.35), 0 18px 44px rgba(0,0,0,.45);
+        backdrop-filter: blur(4px);
+        padding: 22px 26px 20px;
+      }
+      .hero-plaques-title {
+        margin: 0; font-family: "Noto Serif TC", serif;
+        font-size: clamp(28px, 5.5vw, 40px); font-weight: 900;
+        letter-spacing: .16em; text-indent: .16em; line-height: 1.3; color: var(--gold-bright);
+        text-shadow: 0 2px 16px rgba(0,0,0,.6);
+      }
+      .hero-plaques-sub { margin: 6px auto 0; max-width: 620px; font-size: 15.5px; color: #e8dfc8; }
+      .hero-plaques-sub strong { color: #f3d98b; }
+      .hero-plaques .vip-seats { margin-top: 6px; }
+      .hero-plaques .vip-detail { margin-top: 18px; padding-top: 14px; }
+      .hero-plaques-more { margin: 14px 0 0; font-size: 14.5px; }
+      .hero-plaques-more a { color: var(--gold-bright); font-weight: 700; text-decoration: none; border-bottom: 1px dotted var(--gold-bright); padding: 4px 2px; display: inline-block; min-height: 32px; }
+      @media (max-width: 560px) {
+        .hero-plaques { padding: 18px 12px 16px; margin-top: 20px; }
+        .hero-plaques-sub { font-size: 14.5px; }
       }
       .hero .crest { font-size: 26px; letter-spacing: .35em; color: var(--gold-bright); }
       .hero h1 { margin: 6px 0 4px; font-size: clamp(40px, 8vw, 68px); font-weight: 900; letter-spacing: .12em; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
@@ -541,6 +567,126 @@
       .fac-vip { border: 2px solid var(--gold-bright); background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
       .fac-vip h3 { font-size: 21px; color: var(--gold); }
 
+
+      /* ---------- 貴中尚有貴・五小牌子（暫代尊位專屬） ---------- */
+      .vip-strip-plaques {
+        display: flex; align-items: flex-end; gap: 6px;
+        flex: 0 0 auto; padding-bottom: 2px;
+      }
+      .vip-strip-plaques span {
+        display: flex; align-items: center; justify-content: center;
+        width: 34px; height: 44px;
+        background: var(--navy-deep); color: var(--gold-bright);
+        border: 1.5px solid #8a6414; border-radius: 6px 6px 8px 8px;
+        box-shadow: inset 0 0 0 2px rgba(201,162,74,.35), 0 4px 10px rgba(34,26,5,.3);
+        font-family: "Noto Serif TC", serif; font-size: 19px; font-weight: 900;
+        position: relative;
+      }
+      .vip-strip-plaques span::before {
+        content: ""; position: absolute; top: 4px; left: 50%;
+        width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%;
+        background: var(--gold-bright);
+      }
+      .vip-strip-plaques span.chief {
+        width: 46px; height: 62px; font-size: 27px;
+        color: #221a05; background: linear-gradient(180deg, #fff3cf, #f3d98b 55%, #d9b45f);
+        border: 2px solid #fff3cf;
+        box-shadow: inset 0 0 0 2px rgba(138,100,20,.45), 0 8px 18px rgba(34,26,5,.4);
+      }
+      .vip-strip-plaques span.chief::before { background: #8a6414; }
+      @media (max-width: 560px) {
+        .vip-strip-plaques { order: 3; }
+        .vip-strip-plaques span { width: 30px; height: 40px; font-size: 17px; }
+        .vip-strip-plaques span.chief { width: 42px; height: 56px; font-size: 24px; }
+      }
+
+      .vip-motto .motto-sub {
+        display: block; margin-top: 6px;
+        font-size: clamp(15px, 3vw, 18px); font-weight: 700; letter-spacing: .34em; text-indent: .34em;
+        color: #e8dfc8;
+      }
+      .vip-seats {
+        grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr;
+        gap: clamp(7px, 2vw, 16px);
+        align-items: start;
+        max-width: 720px;
+        position: relative;
+        padding-top: 30px;
+      }
+      /* 掛牌的金桿 */
+      .vip-seats::before {
+        content: ""; position: absolute; top: 8px; left: -6px; right: -6px; height: 5px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #8a6414, #f3d98b 18%, #d9b45f 50%, #f3d98b 82%, #8a6414);
+        box-shadow: 0 3px 10px rgba(0,0,0,.45);
+      }
+      .vip-seat {
+        position: relative;
+        margin-top: 16px;
+        padding: 22px 4px 14px;
+        border: 1.5px solid rgba(201,162,74,.75);
+        border-radius: 8px 8px 12px 12px;
+        background: linear-gradient(180deg, #1b2c52, #0e1a36);
+        box-shadow: inset 0 0 0 3px rgba(201,162,74,.18), 0 10px 22px rgba(0,0,0,.4);
+        opacity: 1;
+      }
+      /* 吊繩與牌孔 */
+      .vip-seat::before {
+        content: ""; position: absolute; left: 50%; top: -24px;
+        width: 2px; height: 24px; margin-left: -1px;
+        background: repeating-linear-gradient(180deg, #c9a24a 0 4px, #8a6414 4px 8px);
+      }
+      .vip-seat::after {
+        content: ""; position: absolute; left: 50%; top: 7px;
+        width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
+        background: var(--navy-deep); border: 1.5px solid var(--gold-bright);
+      }
+      .vip-seat:not(.chief) { opacity: 1; }
+      .vip-seat:hover { background: linear-gradient(180deg, #243863, #142344); }
+      .vip-seat:focus-visible { outline: 3px solid #f3d98b; outline-offset: 3px; }
+      .vip-seat .seat-medal {
+        width: auto; height: auto; margin: 0 auto 6px;
+        border: none; border-radius: 0; background: none;
+        font-size: clamp(30px, 6vw, 40px); line-height: 1.15; color: var(--gold-bright);
+      }
+      .vip-seat .seat-name { font-size: clamp(14px, 3vw, 17px); letter-spacing: .18em; text-indent: .18em; white-space: nowrap; }
+      .vip-seat .seat-status { font-size: clamp(10.5px, 2.4vw, 12.5px); letter-spacing: .06em; white-space: nowrap; color: #b9c2d8; }
+      .vip-seat[aria-pressed="true"] {
+        background: linear-gradient(180deg, #2a4070, #16264a);
+        border-color: #f3d98b;
+        box-shadow: inset 0 0 0 3px rgba(243,217,139,.35), 0 0 0 2px rgba(243,217,139,.35), 0 12px 26px rgba(0,0,0,.45);
+      }
+      /* 首席牌：居中、高懸、金牌——貴中尚有貴，一見便知 */
+      .vip-seat.chief {
+        margin-top: 0;
+        padding: 26px 6px 18px;
+        border: 2.5px solid #fff3cf; border-radius: 10px 10px 14px 14px;
+        background: linear-gradient(180deg, #fff3cf, #f3d98b 45%, #d9b45f);
+        color: #221a05;
+        box-shadow: inset 0 0 0 3px rgba(138,100,20,.4), 0 16px 36px rgba(0,0,0,.5), 0 0 30px rgba(217,180,95,.5);
+        transform: none;
+      }
+      .vip-seat.chief::before { top: -24px; height: 24px; }
+      .vip-seat.chief::after { background: #f3d98b; border-color: #8a6414; }
+      .vip-seat.chief:hover { background: linear-gradient(180deg, #fff8e0, #f6e19c 45%, #e0ba66); }
+      .vip-seat.chief:active { transform: scale(.98); }
+      .vip-seat.chief .chief-crown { font-size: 26px; color: #8a6414; margin-bottom: 2px; }
+      .vip-seat.chief .chief-ribbon {
+        margin-bottom: 8px; padding: 3px 10px;
+        background: var(--navy-deep); color: var(--gold-bright);
+        font-size: clamp(12px, 2.8vw, 14.5px); letter-spacing: .2em; text-indent: .2em; white-space: nowrap;
+      }
+      .vip-seat.chief .seat-medal {
+        width: auto; height: auto; font-size: clamp(44px, 9vw, 58px);
+        background: none; border: none; box-shadow: none; color: #221a05;
+      }
+      .vip-seat.chief .seat-name { font-size: clamp(18px, 4vw, 23px); color: #221a05; }
+      .vip-seat.chief .seat-status { font-size: clamp(11.5px, 2.6vw, 13.5px); font-weight: 900; color: #5c430c; }
+      @media (max-width: 680px) {
+        .vip-seats { grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr; }
+        .vip-seat.chief { grid-column: auto; order: 0; }
+      }
+
       /* ---------- Etiquette ---------- */
       .etiquette {
         background: var(--navy); color: #eee7d2; border-radius: 18px; padding: 30px 28px;
@@ -667,11 +813,49 @@
         <div class="crest">❦</div>
         <h1>貴賓休息室</h1>
         <p class="sub">古堡聚義廳 ・ 貴賓專屬 ・ 設有便所</p>
+        <div class="hero-plaques" id="vip-plaques">
+          <p class="hero-plaques-title">♔ 貴賓中之貴賓</p>
+          <p class="hero-plaques-sub">暫建五小牌子，替代尊位專屬——為鼓勵參與議事而設，<strong>聚義廳議事出席率最高者，得首席金牌。</strong>五牌虛位以待，一見便知貴中尚有貴。</p>
+          <div class="vip-seats" role="group" aria-label="五面小牌子，點選查看各牌說明">
+            <button class="vip-seat" type="button" data-vip-seat="fourth" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">肆</span>
+              <span class="seat-name">肆席</span>
+              <span class="seat-status">虛位以待</span>
+            </button>
+            <button class="vip-seat" type="button" data-vip-seat="second" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">貳</span>
+              <span class="seat-name">貳席</span>
+              <span class="seat-status">虛位以待</span>
+            </button>
+            <button class="vip-seat chief" type="button" data-vip-seat="chief" aria-pressed="true">
+              <span class="chief-crown" aria-hidden="true">♔</span>
+              <span class="chief-ribbon">貴中之貴</span>
+              <span class="seat-medal" aria-hidden="true">首</span>
+              <span class="seat-name">首席</span>
+              <span class="seat-status">最高者得之</span>
+            </button>
+            <button class="vip-seat" type="button" data-vip-seat="third" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">參</span>
+              <span class="seat-name">參席</span>
+              <span class="seat-status">虛位以待</span>
+            </button>
+            <button class="vip-seat" type="button" data-vip-seat="fifth" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">伍</span>
+              <span class="seat-name">伍席</span>
+              <span class="seat-status">虛位以待</span>
+            </button>
+          </div>
+
+          <div class="vip-detail" aria-live="polite">
+            <h3 id="vipSeatTitle">首席金牌 ・ 出席率最高者得之</h3>
+            <p id="vipSeatDesc">五牌正中、高懸一格的金牌。聚義廳議事出席率最高者掛此牌——不是封的，是自己一場一場議出來的。茶水先奉首席，議事之餘，麻糬親自接待。</p>
+          </div>
+          <p class="hero-plaques-more"><a href="#vip-vip">五牌的定法與結算 →</a></p>
+        </div>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
           <a class="btn btn-ghost" href="#plan">查看平面圖</a>
           <a class="btn btn-ghost" href="#visual-rest">◐ 視覺休眠</a>
-          <a class="btn btn-vip" href="#vip-vip">♔ 貴賓中之貴賓・首席虛位以待</a>
           <a class="btn btn-ghost" href="https://jetbomb2012.github.io/agi" target="_blank" rel="noopener">❀ 去秘密花園走走</a>
           <a class="btn btn-ghost" href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener">← 回聚義廳</a>
         </div>
@@ -689,18 +873,6 @@
       </div>
     </div>
 
-
-    <!-- ======= 貴賓中之貴賓公告帶 ======= -->
-    <div class="vip-strip">
-      <div class="wrap">
-        <div class="vip-strip-badge" aria-hidden="true">首</div>
-        <div class="vip-strip-text">
-          <p class="vip-strip-title">貴賓中之貴賓</p>
-          <p>專屬五席，為鼓勵參與議事而設——<strong>聚義廳議事出席率最高者，得首席。</strong>五席現正虛位以待。</p>
-        </div>
-        <a class="btn btn-navy" href="#vip-vip">看五席 →</a>
-      </div>
-    </div>
 
     <main class="wrap">
 
@@ -902,8 +1074,8 @@
           <article class="fac fac-vip">
             <div class="num">柒</div>
             <div>
-              <h3>高階專屬席 ・ 貴賓中之貴賓</h3>
-              <p>另闢的內室一席，只設五座，專為鼓勵參與議事而設：以聚義廳議事出席率定座次，<a href="#vip-vip" style="font-weight:700">出席率最高者得首席</a>。五席目前虛位以待。</p>
+              <h3>五小牌子 ・ 貴賓中之貴賓</h3>
+              <p>暫建五小牌子替代尊位專屬，專為鼓勵參與議事而設：以聚義廳議事出席率定牌次，<a href="#vip-vip" style="font-weight:700">出席率最高者得首席金牌</a>。五牌目前虛位以待，一見便知貴中尚有貴。</p>
             </div>
           </article>
         </div>
@@ -915,54 +1087,19 @@
         <div class="sec-head vip-head">
           <p class="vip-crown" aria-hidden="true">♔</p>
           <h2>貴賓中之貴賓</h2>
-          <p>另為五位高階貴賓闢一內室——專屬五席，為鼓勵參與議事而設。</p>
+          <p>暫建五小牌子，替代尊位專屬——一見便知，貴中尚有貴。</p>
           <div class="rule"></div>
         </div>
         <div class="vip-inner">
-          <p class="vip-motto">出席率最高者得之</p>
-          <p class="vip-lede">貴賓休息室人人可進，這一席卻只留給<b>五位</b>。座次不論資歷、不論聲望，只看一件事：<b>聚義廳議事的出席率</b>。常到、常議、常在場的人，坐上這裡；出席率最高的那一位，得<b>首席</b>。</p>
-
-          <div class="vip-seats" role="group" aria-label="五位高階專屬席，點選查看各席說明">
-            <button class="vip-seat" type="button" data-vip-seat="fourth" aria-pressed="false">
-              <span class="seat-medal" aria-hidden="true">肆</span>
-              <span class="seat-name">肆席</span>
-              <span class="seat-status">虛位以待</span>
-            </button>
-            <button class="vip-seat" type="button" data-vip-seat="second" aria-pressed="false">
-              <span class="seat-medal" aria-hidden="true">貳</span>
-              <span class="seat-name">貳席</span>
-              <span class="seat-status">虛位以待</span>
-            </button>
-            <button class="vip-seat chief" type="button" data-vip-seat="chief" aria-pressed="true">
-              <span class="chief-crown" aria-hidden="true">♔</span>
-              <span class="chief-ribbon">貴賓中之貴賓</span>
-              <span class="seat-medal" aria-hidden="true">首</span>
-              <span class="seat-name">首席</span>
-              <span class="seat-status">出席率最高者得之</span>
-            </button>
-            <button class="vip-seat" type="button" data-vip-seat="third" aria-pressed="false">
-              <span class="seat-medal" aria-hidden="true">參</span>
-              <span class="seat-name">參席</span>
-              <span class="seat-status">虛位以待</span>
-            </button>
-            <button class="vip-seat" type="button" data-vip-seat="fifth" aria-pressed="false">
-              <span class="seat-medal" aria-hidden="true">伍</span>
-              <span class="seat-name">伍席</span>
-              <span class="seat-status">虛位以待</span>
-            </button>
-          </div>
-
-          <div class="vip-detail" aria-live="polite">
-            <h3 id="vipSeatTitle">首席 ・ 出席率最高者得之</h3>
-            <p id="vipSeatDesc">五席正中、壁爐正前方的一座。聚義廳議事出席率最高者入座——不是封的，是自己一場一場坐出來的。茶水先奉首席，議事之餘，麻糬親自接待。</p>
-          </div>
+          <p class="vip-motto">貴中尚有貴<span class="motto-sub">出席率最高者得首席</span></p>
+          <p class="vip-lede">貴賓休息室人人可進，首頁之中懸著的<b>五面小牌</b>卻只留給五位。暫不設尊位，先立小牌：牌次不論資歷、不論聲望，只看一件事——<b>聚義廳議事的出席率</b>。出席率前五位掛牌，最高的那一位，得居中高懸的<b>首席金牌</b>。</p>
 
           <div class="vip-rules">
             <div class="vip-rule"><b>壹 ・ 參與議事</b><span>到聚義廳來，議事時在場、發言、共商——出席從到場開始算。</span></div>
-            <div class="vip-rule"><b>貳 ・ 出席結算</b><span>以議事出席率排序，前五位入專屬席，最高者得首席。</span></div>
-            <div class="vip-rule"><b>參 ・ 登記公布</b><span>結算後由接待官麻糬登記名牌，呈報包大人，再公布入座。</span></div>
+            <div class="vip-rule"><b>貳 ・ 出席結算</b><span>以議事出席率排序，前五位掛小牌，最高者得首席金牌。</span></div>
+            <div class="vip-rule"><b>參 ・ 登記公布</b><span>結算後由接待官麻糬在牌上登記名號，呈報包大人，再公布掛牌。</span></div>
           </div>
-          <p class="vip-note">五席現正虛位以待，名牌尚未刻上——結算週期與入座名單，待包大人定奪後由麻糬公布。在此之前，想坐上首席，先從下一場議事準時到場開始。</p>
+          <p class="vip-note">五面小牌現正虛位以待，牌上尚未刻名——這是暫建的小牌，替代尊位專屬；結算週期與掛牌名單，待包大人定奪後由麻糬公布。在此之前，想掛上首席金牌，先從下一場議事準時到場開始。</p>
         </div>
       </section>
 
@@ -1158,7 +1295,7 @@
             <li>茶水點心任取，書冊閱後請放回原位。</li>
             <li>酒水吧的酒是陳列展示，淺酌行令只在籤上；真要備辦酒肉開席，先呈報包大人定奪。</li>
             <li>視覺休眠按摩區請輕聲慢行，手機調暗；眼睛不適就先停下來休息。</li>
-            <li>「貴賓中之貴賓」專屬五席以議事出席率定座次，首席歸出席率最高者；未入座者請勿佔席，虛位以待亦是禮數。</li>
+            <li>「貴賓中之貴賓」五小牌以議事出席率定牌次，首席金牌歸出席率最高者；未掛牌者請勿自居，虛位以待亦是禮數。</li>
             <li>有任何需要，喚接待官麻糬，隨叫隨到。</li>
           </ol>
         </div>
@@ -1207,7 +1344,7 @@
         <button class="chip" type="button" data-q="唸一首靜夜思給我聽">唸一首靜夜思</button>
         <button class="chip" type="button" data-q="酒水吧有什麼酒？">酒水吧有什麼酒？</button>
         <button class="chip" type="button" data-q="視覺休眠按摩區怎麼用？">視覺休眠按摩區怎麼用？</button>
-        <button class="chip" type="button" data-q="貴賓中之貴賓的五席是怎麼定的？">貴賓中之貴賓五席</button>
+        <button class="chip" type="button" data-q="貴賓中之貴賓的五小牌是怎麼定的？">貴賓中之貴賓五小牌</button>
       </div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="輸入訊息，Enter 送出" autocomplete="off" maxlength="500" aria-label="輸入訊息" />
@@ -1721,11 +1858,11 @@
 
       /* ---------- 貴賓中之貴賓：五席點選 ---------- */
       var vipSeats = {
-        chief:  { title: "首席 ・ 出席率最高者得之", desc: "五席正中、壁爐正前方的一座。聚義廳議事出席率最高者入座——不是封的，是自己一場一場坐出來的。茶水先奉首席，議事之餘，麻糬親自接待。" },
-        second: { title: "貳席 ・ 出席率第二位", desc: "首席左手邊第一座。出席率僅次於首席者入座，離壁爐與首席都近，議事時最方便接話商量。" },
-        third:  { title: "參席 ・ 出席率第三位", desc: "首席右手邊第一座。出席率第三位入座，與貳席左右拱衛首席，三人成一小議席。" },
-        fourth: { title: "肆席 ・ 出席率第四位", desc: "左翼外側一座。出席率第四位入座，靠觀景長廊一側，議事累了抬眼就是塔樓晚霞。" },
-        fifth:  { title: "伍席 ・ 出席率第五位", desc: "右翼外側一座。出席率第五位入座——五席的門檻就在這裡，差一場議事，可能就差這一席。" }
+        chief:  { title: "首席金牌 ・ 出席率最高者得之", desc: "五牌正中、高懸一格的金牌，貴中尚有貴，一眼就看得出。聚義廳議事出席率最高者掛此牌——不是封的，是自己一場一場議出來的。茶水先奉首席，議事之餘，麻糬親自接待。" },
+        second: { title: "貳牌 ・ 出席率第二位", desc: "首席金牌左手邊第一面小牌。出席率僅次於首席者掛牌，離首席最近，議事時最方便接話商量。" },
+        third:  { title: "參牌 ・ 出席率第三位", desc: "首席金牌右手邊第一面小牌。出席率第三位掛牌，與貳牌左右拱衛首席金牌。" },
+        fourth: { title: "肆牌 ・ 出席率第四位", desc: "左翼外側一面小牌。出席率第四位掛牌——再往前一場議事，就能往首席金牌靠近一格。" },
+        fifth:  { title: "伍牌 ・ 出席率第五位", desc: "右翼外側一面小牌。出席率第五位掛牌——五牌的門檻就在這裡，差一場議事，可能就差這一面牌。" }
       };
       var vipSeatTitle = document.getElementById("vipSeatTitle");
       var vipSeatDesc = document.getElementById("vipSeatDesc");
@@ -1763,7 +1900,7 @@
         "- 貴賓禮儀：入室請輕聲；便所一次一人，用畢沖水、洗手，留清香給下一位；遇排隊內急者優先；茶水點心任取，書冊閱後放回原位；有需要就喚麻糬。",
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
-        "- 貴賓中之貴賓（頁面上的「貴賓中之貴賓」專區）：另為五位高階貴賓闢的專屬內室，只設五席（首席、貳席、參席、肆席、伍席），是為鼓勵參與議事而設。座次以聚義廳議事出席率定：出席率前五位入座，最高者得首席（五席正中、壁爐正前方）。五席目前虛位以待，名牌尚未刻上；結算週期與入座名單待包大人定奪，結算後由你（麻糬）登記名牌、呈報包大人再公布。貴賓問起這五位是誰、怎麼才能入座，就照此說明：還沒定、還沒公布，想入座先從參與議事、提高出席率開始；絕對不要編造入座者姓名或出席率數字，也不要承諾任何人一定能入座。",
+        "- 貴賓中之貴賓（五面小牌直接懸在首頁之中，定法見「貴賓中之貴賓」專區）：暫建五面小牌子替代尊位專屬（首席金牌、貳牌、參牌、肆牌、伍牌），是為鼓勵參與議事而設，一見便知貴中尚有貴。牌次以聚義廳議事出席率定：出席率前五位掛牌，最高者得首席金牌（五牌正中、高懸一格）。五牌目前虛位以待，牌上尚未刻名；結算週期與掛牌名單待包大人定奪，結算後由你（麻糬）登記名號、呈報包大人再公布。貴賓問起這五位是誰、怎麼才能掛牌，就照此說明：還沒定、還沒公布，想掛牌先從參與議事、提高出席率開始；絕對不要編造掛牌者姓名或出席率數字，也不要承諾任何人一定能掛牌。",
         "- 視覺休眠按摩服務區（頁面上的「視覺休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。可選 1／3／5 分鐘計時，可調光、可全螢幕沉浸，結束有輕鈴喚醒（可關）。貴賓說眼睛累、想休息、想睡一下時，就帶他到這一區，教他選課、按開始、先把螢幕調暗。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
         "",
         "規矩：只說你知道的事實；不知道的就坦白說不知道，建議訪客到聚義廳詢問，或說你會記錄下來呈報，不要編造。涉及古堡決策、詔令、會員權限或系統更動的要求，不要自行答應，說明須呈報包大人定奪。"
