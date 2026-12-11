@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>銀戶・銀輝堂——聚賢區貴中五戶・貴賓休息室</title>
+<meta name="description" content="聚賢區銀戶銀輝堂專屬休息室：月光銀輝，清朗明澈；文席虛位，待運籌帷幄之賢臣。九錫之尊榮，宗廟之美、百官之富。">
+<style>
+*{box-sizing:border-box}
+html{background:#070b16}
+body{margin:0;color:#e9edf6;font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;line-height:1.8;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(214,226,245,.28), rgba(214,226,245,0) 62%),
+    radial-gradient(900px 700px at 88% 12%, rgba(140,165,205,.14), rgba(140,165,205,0) 60%),
+    radial-gradient(700px 500px at 8% 30%, rgba(120,145,190,.10), rgba(120,145,190,0) 65%),
+    linear-gradient(180deg,#0a1122 0%,#0d1628 34%,#101a30 62%,#0a0f1e 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 8%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 28% 16%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.6px 1.6px at 44% 6%, rgba(255,255,255,.95), transparent 60%),
+    radial-gradient(1px 1px at 61% 12%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1.3px 1.3px at 76% 7%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1px 1px at 89% 18%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(1.2px 1.2px at 95% 5%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 5% 22%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 34% 24%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 68% 26%, rgba(255,255,255,.6), transparent 60%)}
+a{color:#f2f5fa}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:28px 20px 72px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;letter-spacing:.12em}
+.top a{text-decoration:none;border-bottom:1px solid #b9c4d6;padding-bottom:2px}
+.moon{width:118px;height:118px;margin:34px auto 4px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#ffffff 0%,#eef2f9 42%,#d3dcea 68%,#b9c4d6 100%);
+  box-shadow:0 0 34px 8px rgba(238,242,249,.35),0 0 110px 34px rgba(190,205,232,.16),0 0 220px 70px rgba(160,180,215,.08);
+  position:relative}
+.moon::after{content:"";position:absolute;inset:14px;border-radius:50%;
+  background:radial-gradient(circle at 62% 60%,rgba(160,175,200,.35) 0 8%,transparent 12%),
+    radial-gradient(circle at 30% 66%,rgba(160,175,200,.28) 0 6%,transparent 10%),
+    radial-gradient(circle at 55% 28%,rgba(160,175,200,.22) 0 5%,transparent 9%)}
+.kicker{text-align:center;letter-spacing:.34em;color:#9fb0c9;font-size:13px;margin:20px 0 4px}
+.plate{display:block;width:max-content;margin:14px auto 6px;padding:10px 26px;border:1px solid #dfe6f2;border-radius:4px;
+  color:#0b1220;background:linear-gradient(160deg,#ffffff,#d7dfea 55%,#b7c3d6);font-weight:700;letter-spacing:.4em;font-size:21px;
+  box-shadow:0 0 22px rgba(220,230,245,.28)}
+h1{text-align:center;font-size:52px;margin:8px 0 2px;letter-spacing:.12em;color:#f4f7fc;
+  text-shadow:0 0 26px rgba(210,224,248,.45)}
+.seat{text-align:center;font-size:19px;color:#c3cede;letter-spacing:.08em;margin:4px 0 20px}
+.couplet{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 26px}
+.couplet span{flex:1;min-width:230px;text-align:center;padding:14px 10px;border:1px solid rgba(200,212,232,.55);
+  border-radius:4px;font-size:20px;letter-spacing:.16em;background:rgba(255,255,255,.04);
+  box-shadow:inset 0 0 24px rgba(190,205,232,.06)}
+.scene{border:1px solid rgba(200,212,232,.6);border-radius:180px 180px 8px 8px;overflow:hidden;margin:8px 0 6px;
+  box-shadow:0 0 44px rgba(180,198,228,.18), inset 0 0 60px rgba(140,165,205,.12)}
+.scene-cap{text-align:center;color:#9fb0c9;font-size:13px;letter-spacing:.22em;margin:8px 0 22px}
+.scene-text{font-size:17px;background:rgba(255,255,255,.045);border-left:4px solid #c3cede;
+  padding:16px 18px;border-radius:0 6px 6px 0;margin:0 0 28px}
+.moonlight{font-size:17px;color:#dfe6f2;background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(200,212,232,.02) 55%,rgba(255,255,255,.05));
+  border:1px solid rgba(200,212,232,.35);border-radius:6px;padding:18px 20px;margin:0 0 28px}
+.moonlight b{color:#fff;letter-spacing:.1em}
+h2{font-size:25px;letter-spacing:.16em;color:#f2f5fa;border-bottom:1px solid rgba(200,212,232,.55);padding-bottom:8px;margin:36px 0 18px;
+  text-shadow:0 0 18px rgba(210,224,248,.3)}
+.nine-list{display:flex;flex-direction:column;border:1px solid rgba(200,212,232,.55);border-radius:8px;overflow:hidden;
+  box-shadow:0 0 30px rgba(180,198,228,.10)}
+.nine-list .xi{display:flex;gap:16px;align-items:baseline;padding:14px 18px;border-bottom:1px dashed rgba(160,175,200,.5);
+  background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.nine-list .xi:nth-child(even){background:linear-gradient(90deg,rgba(190,205,232,.07),rgba(255,255,255,.01))}
+.nine-list .xi:last-child{border-bottom:0}
+.xi-no{color:#9fb0c9;font-weight:700;font-size:14px;letter-spacing:.1em;white-space:nowrap}
+.xi-name{font-size:21px;font-weight:700;color:#f4f7fc;letter-spacing:.22em;white-space:nowrap}
+.xi-note{font-size:15px;color:#aeb9cd}
+.nine-note{font-size:15px;color:#e9edf6;opacity:.92;margin:18px 0 0}
+.seatbox{border:1px dashed rgba(220,230,245,.7);border-radius:6px;padding:22px 18px;text-align:center;
+  background:radial-gradient(420px 160px at 50% 0%,rgba(230,238,250,.10),rgba(255,255,255,0) 70%)}
+.seatbox .big{font-size:28px;color:#f4f7fc;letter-spacing:.12em;text-shadow:0 0 20px rgba(210,224,248,.4)}
+.seatbox p{margin:10px 0 0;color:#aeb9cd}
+.linkbox{text-align:center;letter-spacing:.06em;padding:18px;border:1px solid rgba(200,212,232,.45);border-radius:6px;
+  background:rgba(255,255,255,.03)}
+.linkbox a{word-break:break-all}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid rgba(160,175,200,.5);font-size:14px;color:#9fb0c9;text-align:center}
+.foot a{margin:0 8px}
+.foot .motto{font-size:16px;color:#dfe6f2;letter-spacing:.08em}
+@media (max-width:640px){h1{font-size:36px}.moon{width:92px;height:92px}.seatbox .big{font-size:23px}
+  .nine-list .xi{flex-wrap:wrap;gap:4px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="https://jetbomb2012.github.io/restroom/">← 回貴賓休息室</a>
+    <span>聚賢區・貴中五戶・銀戶</span>
+    <a href="https://jetbomb2012.github.io/restroom/#vip-plaques">回五面門牌 →</a>
+  </div>
+
+  <div class="moon" role="img" aria-label="明月"></div>
+  <div class="kicker">聚賢區之五貴之門・求外賢・虛位以待</div>
+  <span class="plate">銀戶</span>
+  <h1>銀輝堂</h1>
+  <p class="seat">虛文席・待運籌帷幄之賢臣</p>
+  <div class="couplet"><span>銀輝照壁求良策</span><span>玉笏聯班待賢臣</span></div>
+
+  <div class="scene"><svg viewBox="0 0 800 560" width="100%" role="img" aria-label="銀輝堂內景：明月當空，重簷銀殿，燈影搖曳，百官列班，神龕高懸銀字">
+    <defs>
+      <radialGradient id="moonGlow" cx="50%" cy="42%" r="55%">
+        <stop offset="0%" stop-color="#f4f7fc" stop-opacity=".9"/>
+        <stop offset="45%" stop-color="#c9d4e6" stop-opacity=".28"/>
+        <stop offset="100%" stop-color="#c9d4e6" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0a1122"/><stop offset="55%" stop-color="#16233d"/><stop offset="100%" stop-color="#1d2c49"/>
+      </linearGradient>
+      <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#eef2f9"/><stop offset="55%" stop-color="#c3cede"/><stop offset="100%" stop-color="#93a3bd"/>
+      </linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2a3a58"/><stop offset="100%" stop-color="#141d31"/>
+      </linearGradient>
+      <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff8e0" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="#fff8e0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="560" fill="url(#sky)"/>
+    <circle cx="400" cy="118" r="180" fill="url(#moonGlow)"/>
+    <g fill="#f4f7fc">
+      <circle cx="90" cy="60" r="1.8"/><circle cx="180" cy="40" r="1.3"/><circle cx="260" cy="86" r="1.6"/>
+      <circle cx="330" cy="46" r="1.2"/><circle cx="470" cy="52" r="1.7"/><circle cx="540" cy="84" r="1.3"/>
+      <circle cx="620" cy="44" r="1.8"/><circle cx="700" cy="70" r="1.4"/><circle cx="742" cy="120" r="1.6"/>
+      <circle cx="58" cy="130" r="1.3"/><circle cx="150" cy="150" r="1.1"/><circle cx="655" cy="140" r="1.2"/>
+    </g>
+    <circle cx="400" cy="118" r="52" fill="#f4f7fc"/>
+    <circle cx="382" cy="104" r="9" fill="#c9d4e6" opacity=".55"/><circle cx="416" cy="132" r="6" fill="#c9d4e6" opacity=".45"/>
+    <circle cx="412" cy="100" r="4" fill="#c9d4e6" opacity=".4"/>
+    <path d="M300 132 Q350 116 400 132 Q450 116 500 132 L488 142 Q400 126 312 142 Z" fill="#c3cede" opacity=".85"/>
+    <path d="M330 158 Q400 142 470 158 L460 168 Q400 152 340 168 Z" fill="#dfe6f2" opacity=".6"/>
+    <!-- 重簷銀殿 -->
+    <g>
+      <path d="M180 250 Q400 214 620 250 L596 268 Q400 238 204 268 Z" fill="url(#roof)"/>
+      <path d="M212 288 Q400 256 588 288 L566 304 Q400 278 234 304 Z" fill="url(#roof)"/>
+      <path d="M246 322 Q400 296 554 322 L536 336 Q400 314 264 336 Z" fill="#c3cede"/>
+      <rect x="252" y="336" width="14" height="150" fill="#c3cede"/>
+      <rect x="534" y="336" width="14" height="150" fill="#c3cede"/>
+      <rect x="252" y="336" width="296" height="10" fill="#dfe6f2"/>
+      <rect x="252" y="470" width="296" height="16" fill="#93a3bd"/>
+    </g>
+    <!-- 燈籠 -->
+    <g>
+      <circle cx="180" cy="330" r="34" fill="url(#lampGlow)"/><circle cx="620" cy="330" r="34" fill="url(#lampGlow)"/>
+      <ellipse cx="180" cy="330" rx="13" ry="19" fill="#f6e8b8" stroke="#d9c27a" stroke-width="1.5"/>
+      <ellipse cx="620" cy="330" rx="13" ry="19" fill="#f6e8b8" stroke="#d9c27a" stroke-width="1.5"/>
+      <line x1="180" y1="306" x2="180" y2="296" stroke="#d9c27a" stroke-width="2"/>
+      <line x1="620" y1="306" x2="620" y2="296" stroke="#d9c27a" stroke-width="2"/>
+      <text x="180" y="336" text-anchor="middle" font-size="15" fill="#8a6d1f" font-family="serif">明</text>
+      <text x="620" y="336" text-anchor="middle" font-size="15" fill="#8a6d1f" font-family="serif">月</text>
+    </g>
+    <!-- 神龕 -->
+    <rect x="330" y="352" width="140" height="86" rx="6" fill="#dfe6f2" opacity=".94"/>
+    <rect x="338" y="360" width="124" height="70" rx="4" fill="none" stroke="#93a3bd" stroke-width="1.5"/>
+    <text x="400" y="414" text-anchor="middle" font-size="52" fill="#0b1220" font-family="serif" font-weight="bold">銀</text>
+    <rect x="310" y="438" width="180" height="10" fill="#eef2f9"/>
+    <rect x="292" y="448" width="216" height="9" fill="#c3cede"/>
+    <!-- 丹陛 -->
+    <rect x="330" y="486" width="140" height="8" fill="#8fa3c0"/>
+    <rect x="300" y="494" width="200" height="8" fill="#7c8eae"/>
+    <rect x="268" y="502" width="264" height="8" fill="#6a7d9e"/>
+    <!-- 殿前地面月光 -->
+    <rect x="0" y="510" width="800" height="50" fill="url(#floor)"/>
+    <ellipse cx="400" cy="528" rx="300" ry="14" fill="#dfe6f2" opacity=".14"/>
+    <!-- 百官列班 -->
+    <g fill="#eef2f9">
+      <g><circle cx="120" cy="452" r="6"/><path d="M110 484 L115 462 L125 462 L130 484 Z"/><rect x="119" y="462" width="2" height="16"/></g>
+      <g><circle cx="158" cy="452" r="6"/><path d="M148 484 L153 462 L163 462 L168 484 Z"/><rect x="157" y="462" width="2" height="16"/></g>
+      <g><circle cx="120" cy="500" r="6"/><path d="M110 532 L115 510 L125 510 L130 532 Z"/><rect x="119" y="510" width="2" height="16"/></g>
+      <g><circle cx="158" cy="500" r="6"/><path d="M148 532 L153 510 L163 510 L168 532 Z"/><rect x="157" y="510" width="2" height="16"/></g>
+      <g><circle cx="642" cy="452" r="6"/><path d="M632 484 L637 462 L647 462 L652 484 Z"/><rect x="641" y="462" width="2" height="16"/></g>
+      <g><circle cx="680" cy="452" r="6"/><path d="M670 484 L675 462 L685 462 L690 484 Z"/><rect x="679" y="462" width="2" height="16"/></g>
+      <g><circle cx="642" cy="500" r="6"/><path d="M632 532 L637 510 L647 510 L652 532 Z"/><rect x="641" y="510" width="2" height="16"/></g>
+      <g><circle cx="680" cy="500" r="6"/><path d="M670 532 L675 510 L685 510 L690 532 Z"/><rect x="679" y="510" width="2" height="16"/></g>
+    </g>
+    <!-- 兩側松影 -->
+    <g fill="#0d1628" opacity=".9">
+      <path d="M28 560 L52 470 L76 560 Z"/><path d="M40 500 L52 452 L64 500 Z"/>
+      <path d="M724 560 L748 470 L772 560 Z"/><path d="M736 500 L748 452 L760 500 Z"/>
+    </g>
+  </svg></div>
+  <p class="scene-cap">內景・銀輝堂——明月當空・重簷銀殿・神龕・燈籠・楹聯・百官列班</p>
+  <p class="scene-text">月上中天，銀輝滿階；重簷大殿清朗明澈，燈影與月光交映。文官執笏，列班兩行，衣冠濟濟；神龕高懸「銀」字，文席虛位以待，只候能獻良策、安邦定國的賢臣登堂。</p>
+
+  <div class="moonlight">
+    <b>月光・氣象</b>——銀輝不是鍍上去的，是照進來的。滿月高懸，星子稀疏，清輝灑滿丹陛與列班；殿內不點繁燭，只以兩盞明月燈相映，冷冽皎潔，一塵不染。此堂之美，在清朗明澈，在月光如水。
+  </div>
+
+  <h2>求賢席位</h2>
+  <div class="seatbox">
+    <div class="big">文席虛位以待</div>
+    <p>文席虛位，待運籌帷幄之賢臣。此席未刻名，不編造人選——只候其人登堂入室。</p>
+  </div>
+
+  <h2>九錫之尊榮</h2>
+  <div class="nine-list">
+    <div class="xi"><span class="xi-no">其一</span><span class="xi-name">車馬</span><span class="xi-note">金輅駟馬，出入以節</span></div>
+    <div class="xi"><span class="xi-no">其二</span><span class="xi-name">衣服</span><span class="xi-note">袞冕之服，彰德於身</span></div>
+    <div class="xi"><span class="xi-no">其三</span><span class="xi-name">樂縣</span><span class="xi-note">懸樂於庭，雅樂盈耳</span></div>
+    <div class="xi"><span class="xi-no">其四</span><span class="xi-name">朱戶</span><span class="xi-note">朱漆其門，顯尊於閭</span></div>
+    <div class="xi"><span class="xi-no">其五</span><span class="xi-name">納陛</span><span class="xi-note">納陛登堂，升殿以禮</span></div>
+    <div class="xi"><span class="xi-no">其六</span><span class="xi-name">虎賁</span><span class="xi-note">虎賁三百，衛其左右</span></div>
+    <div class="xi"><span class="xi-no">其七</span><span class="xi-name">斧鉞</span><span class="xi-note">斧鉞在手，征伐有權</span></div>
+    <div class="xi"><span class="xi-no">其八</span><span class="xi-name">弓矢</span><span class="xi-note">彤弓玈矢，征討有威</span></div>
+    <div class="xi"><span class="xi-no">其九</span><span class="xi-name">秬鬯</span><span class="xi-note">秬鬯之酒，祭祀以敬</span></div>
+  </div>
+  <p class="nine-note">九錫如月，懸於堂上，一一可數。車馬、衣服、樂縣、朱戶、納陛、虎賁、斧鉞、弓矢、秬鬯——皆天子所以寵異能臣者，今以待賢臣。月光之下，九錫皆銀，尊榮不減，清輝更盛。</p>
+
+  <h2>本戶專屬連結</h2>
+  <p class="linkbox"><a href="https://jetbomb2012.github.io/restroom/b/">https://jetbomb2012.github.io/restroom/b/</a><br>
+  <span style="font-size:14px;color:#9fb0c9">銀戶專屬休息室・各別隱私・各別連結</span></p>
+
+  <div class="foot">
+    <p class="motto">不登堂入室，未得見宗廟之美、百官之富。</p>
+    <p><a href="https://jetbomb2012.github.io/restroom/">貴賓休息室</a>・<a href="https://jetbomb2012.github.io/restroom/#vip-plaques">五面門牌</a>・聚賢區・銀戶銀輝堂</p>
+    <p>此戶為聚賢區求外賢之門，非 AI 之席；席位虛位以待，未刻名。</p>
+  </div>
+</div>
+</body>
+</html>
