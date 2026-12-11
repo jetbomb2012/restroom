@@ -324,7 +324,7 @@
       .poetry-note a { font-weight: 700; }
 
 
-      /* ---------- Visual sleep massage (視覺休眠按摩服務區・黑抽象) ---------- */
+      /* ---------- Visual + auditory sleep massage (視聽休眠按摩服務區・黑抽象) ---------- */
       .sleep-zone {
         background: #020306; color: #e8dfc8;
         border: 1px solid rgba(201, 162, 74, .45); border-radius: 18px;
@@ -926,7 +926,7 @@
         <div class="hero-actions">
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
           <a class="btn btn-ghost" href="#plan">查看平面圖</a>
-          <a class="btn btn-ghost" href="#visual-rest">◐ 視覺休眠</a>
+          <a class="btn btn-ghost" href="#visual-rest">◐ 視聽休眠</a>
           <a class="btn btn-ghost" href="https://jetbomb2012.github.io/agi" target="_blank" rel="noopener">❀ 去秘密花園走走</a>
           <a class="btn btn-ghost" href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener">← 回聚義廳</a>
         </div>
@@ -1138,8 +1138,8 @@
           <article class="fac">
             <div class="num">陸</div>
             <div>
-              <h3>視覺休眠按摩服務區</h3>
-              <p>新闢的暗室一角，以黑抽象為法：黑霧呼吸、墨流按摩、星塵休眠三門課，沒有強光、沒有閃爍。眼睛看累了，進<a href="#visual-rest" style="font-weight:700">休眠區</a>歇一歇，計時到了有輕鈴喚醒。</p>
+              <h3>視聽休眠按摩服務區</h3>
+              <p>新闢的暗室一角，以黑抽象為法：黑霧呼吸、墨流按摩、星塵休眠三門課，另有霧海低鳴、墨滴空谷、星塵微光三種抽象聲景相伴，沒有強光、沒有閃爍。眼睛耳朵累了，進<a href="#visual-rest" style="font-weight:700">休眠區</a>歇一歇，計時到了有輕鈴喚醒。</p>
             </div>
           </article>
         </div>
@@ -1266,20 +1266,20 @@
       </section>
 
 
-      <!-- ======= 視覺休眠按摩服務區（黑抽象） ======= -->
+      <!-- ======= 視聽休眠按摩服務區（黑抽象＋抽象聲景） ======= -->
       <section id="visual-rest">
         <div class="sec-head">
-          <h2>視覺休眠按摩服務區</h2>
-          <p>眼睛看累了，就到這裡歇一歇。以黑為底、抽象為法——沒有強光、沒有閃爍，只有緩緩流動的黑霧與墨影，陪眼睛慢慢鬆下來。</p>
+          <h2>視聽休眠按摩服務區</h2>
+          <p>眼睛看累了、耳朵也想靜一靜，就到這裡歇一歇。以黑為底、抽象為法——沒有強光、沒有閃爍，只有緩緩流動的黑霧與墨影，和即時生成的抽象聲景，陪眼睛與耳朵慢慢鬆下來。</p>
           <div class="rule"></div>
         </div>
 
         <div class="sleep-zone" id="sleepZone">
           <div class="sleep-stage" id="sleepStage">
             <canvas id="sleepCanvas" role="img" aria-label="黑抽象畫面：深藍黑霧、墨影或星塵在純黑底上緩緩流動"></canvas>
-            <p class="sleep-tag" id="sleepTag">黑抽象 ・ 黑霧呼吸</p>
+            <p class="sleep-tag" id="sleepTag">黑抽象 ・ 黑霧呼吸 ・ 霧海低鳴</p>
             <p class="sleep-clock" id="sleepClock">03:00</p>
-            <p class="sleep-guide" id="sleepGuide" aria-hidden="true">選一門課，按下開始，眼睛交給黑暗</p>
+            <p class="sleep-guide" id="sleepGuide" aria-hidden="true">選一門課與聲景，按下開始，眼睛交給黑暗</p>
             <div class="sleep-stage-controls">
               <button type="button" id="sleepStageBtn">開始休眠</button>
               <button type="button" id="sleepExitBtn">退出沉浸</button>
@@ -1296,6 +1296,15 @@
             </div>
             <p class="sleep-desc" id="sleepModeDesc">一團深藍黑霧緩緩脹縮，跟著它的節奏呼吸；眼睛只停在中心，不用追趕任何東西。</p>
 
+            <div class="sleep-row" role="group" aria-label="選擇聲景">
+              <span class="sleep-label">聲景</span>
+              <button class="sleep-seg" type="button" data-sleep-scape="mist" aria-pressed="true">霧海低鳴</button>
+              <button class="sleep-seg" type="button" data-sleep-scape="drops" aria-pressed="false">墨滴空谷</button>
+              <button class="sleep-seg" type="button" data-sleep-scape="stars" aria-pressed="false">星塵微光</button>
+              <button class="sleep-seg" type="button" data-sleep-scape="off" aria-pressed="false">靜默</button>
+            </div>
+            <p class="sleep-desc" id="sleepScapeDesc">低沉的霧海聲緩緩漲落，跟黑霧同一個呼吸節奏；閉上眼睛也能跟著呼吸。點聲景可先試聽。</p>
+
             <div class="sleep-row" role="group" aria-label="選擇時長">
               <span class="sleep-label">時長</span>
               <button class="sleep-seg" type="button" data-sleep-min="1" aria-pressed="false">1 分鐘</button>
@@ -1306,6 +1315,11 @@
             <div class="sleep-row">
               <label class="sleep-label" for="sleepDim">調光</label>
               <input class="sleep-dim" id="sleepDim" type="range" min="20" max="100" step="5" value="70" aria-label="抽象畫面亮度，越左越暗" />
+            </div>
+
+            <div class="sleep-row">
+              <label class="sleep-label" for="sleepVol">音量</label>
+              <input class="sleep-dim" id="sleepVol" type="range" min="0" max="100" step="5" value="55" aria-label="聲景音量，越左越小聲" />
               <button class="sleep-seg" type="button" id="sleepSoundBtn" aria-pressed="true">結束鈴聲：開</button>
             </div>
 
@@ -1314,14 +1328,14 @@
               <button class="btn btn-sleep-ghost" type="button" id="sleepFullBtn">全螢幕沉浸</button>
               <button class="btn btn-sleep-ghost" type="button" id="sleepEndBtn" disabled>結束</button>
             </div>
-            <p class="sleep-status" id="sleepStatus" aria-live="polite">尚未開始——建議先把手機或螢幕亮度也調低一點，黑才夠黑。</p>
+            <p class="sleep-status" id="sleepStatus" aria-live="polite">尚未開始——選好課程與聲景（點聲景可先試聽），把螢幕調暗、音量放輕，按下開始。</p>
 
             <div class="sleep-steps">
-              <div class="sleep-step"><b>壹 ・ 調暗螢幕</b><span>亮度調低、通知先放一邊，給眼睛一間暗室。</span></div>
-              <div class="sleep-step"><b>貳 ・ 跟著黑霧呼吸</b><span>不用用力看，目光放鬆地停在暗處，眉心與肩膀一起鬆開。</span></div>
+              <div class="sleep-step"><b>壹 ・ 調暗螢幕</b><span>亮度調低、音量放輕、通知先放一邊，給眼睛與耳朵一間暗室。</span></div>
+              <div class="sleep-step"><b>貳 ・ 跟著黑霧呼吸</b><span>不用用力看，目光停在暗處，聽聲景緩緩流動，眉心與肩膀一起鬆開。</span></div>
               <div class="sleep-step"><b>參 ・ 結束後遠望</b><span>輕鈴響後慢慢睜眼，看向最遠的地方一會兒，再回座。</span></div>
             </div>
-            <p class="sleep-note">全程無閃爍、無強光，亮度還可再往左調暗。覺得眼睛不適就停下來閉眼休息；這裡是放鬆體驗，不是醫療治療。</p>
+            <p class="sleep-note">全程無閃爍、無強光，亮度還可再往左調暗；聲景由瀏覽器即時生成，音量請先調小再慢慢加。覺得不適就停下來閉眼休息；這裡是放鬆體驗，不是醫療治療。</p>
           </div>
         </div>
       </section>
@@ -1336,7 +1350,7 @@
             <li>若遇排隊，內急者優先——這是本室第一禮讓。</li>
             <li>茶水點心任取，書冊閱後請放回原位。</li>
             <li>酒水吧的酒是陳列展示，淺酌行令只在籤上；真要備辦酒肉開席，先呈報包大人定奪。</li>
-            <li>視覺休眠按摩區請輕聲慢行，手機調暗；眼睛不適就先停下來休息。</li>
+            <li>視聽休眠按摩區請輕聲慢行，手機調暗、音量放輕；不適就先停下來休息。</li>
             <li>有任何需要，喚接待官麻糬，隨叫隨到。</li>
           </ol>
         </div>
@@ -1384,7 +1398,7 @@
         <button class="chip" type="button" data-q="便所牆上掛什麼詩？">便所牆上掛什麼詩？</button>
         <button class="chip" type="button" data-q="唸一首靜夜思給我聽">唸一首靜夜思</button>
         <button class="chip" type="button" data-q="酒水吧有什麼酒？">酒水吧有什麼酒？</button>
-        <button class="chip" type="button" data-q="視覺休眠按摩區怎麼用？">視覺休眠按摩區怎麼用？</button>
+        <button class="chip" type="button" data-q="視聽休眠按摩區怎麼用？">視聽休眠按摩區怎麼用？</button>
       </div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="輸入訊息，Enter 送出" autocomplete="off" maxlength="500" aria-label="輸入訊息" />
@@ -1525,7 +1539,7 @@
         }, 780);
       });
 
-      /* ---------- 視覺休眠按摩服務區（黑抽象） ---------- */
+      /* ---------- 視聽休眠按摩服務區（黑抽象＋抽象聲景） ---------- */
       (function () {
         var zone = document.getElementById("sleepZone");
         var stage = document.getElementById("sleepStage");
@@ -1544,8 +1558,11 @@
         var exitBtn = document.getElementById("sleepExitBtn");
         var dimInput = document.getElementById("sleepDim");
         var soundBtn = document.getElementById("sleepSoundBtn");
+        var volInput = document.getElementById("sleepVol");
+        var scapeDescEl = document.getElementById("sleepScapeDesc");
         var modeBtns = zone.querySelectorAll("[data-sleep-mode]");
         var minBtns = zone.querySelectorAll("[data-sleep-min]");
+        var scapeBtns = zone.querySelectorAll("[data-sleep-scape]");
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         var MODES = {
@@ -1560,6 +1577,7 @@
           "閉上眼睛三秒，再緩緩睜開",
           "看向最暗的地方，不用用力看",
           "眉心鬆開，下顎也放鬆",
+          "閉上眼睛，讓耳朵也休息",
           "什麼都不想，只陪著黑暗"
         ];
 
@@ -1721,21 +1739,173 @@
         function bell() {
           if (!soundOn) return;
           try {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            var ac = new AC();
-            if (ac.state === "suspended") ac.resume();
-            var now = ac.currentTime;
+            if (!ensureAudio()) return;
+            var now = actx.currentTime;
             [[523.25, 0.045], [1046.5, 0.012]].forEach(function (pair) {
-              var osc = ac.createOscillator(), g = ac.createGain();
+              var osc = actx.createOscillator(), g = actx.createGain();
               osc.type = "sine"; osc.frequency.value = pair[0];
               g.gain.setValueAtTime(0.0001, now);
               g.gain.exponentialRampToValueAtTime(pair[1], now + 0.08);
               g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-              osc.connect(g); g.connect(ac.destination);
+              osc.connect(g); g.connect(actx.destination);
               osc.start(now); osc.stop(now + 2.5);
             });
           } catch (e) { /* 鈴聲是加分項 */ }
+        }
+
+        /* ---------- 聽覺休眠（抽象聲景，WebAudio 即時生成，無音檔） ---------- */
+        var SCAPES = {
+          mist:  { name: "霧海低鳴", desc: "低沉的霧海聲緩緩漲落，跟黑霧同一個呼吸節奏；閉上眼睛也能跟著呼吸。" },
+          drops: { name: "墨滴空谷", desc: "墨滴偶爾落進空谷，漣漪一圈圈散開；不用數，聽它自己來去。" },
+          stars: { name: "星塵微光", desc: "極輕的高音微光隨機明滅，像星塵在耳邊閃爍，適合入睡前的最後一程。" },
+          off:   { name: "靜默",     desc: "只看黑抽象，不出聲。" }
+        };
+        var scape = "mist";
+        var actx = null, masterGain = null, noiseBuf = null;
+        var scapeNodes = null, scapeKind = null, previewTimer = null;
+
+        function volVal() { return Math.pow(Number(volInput.value) / 100, 1.6) * 0.9; }
+        function ensureAudio() {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          if (!actx) {
+            actx = new AC();
+            masterGain = actx.createGain();
+            masterGain.gain.value = volVal();
+            masterGain.connect(actx.destination);
+          }
+          if (actx.state === "suspended") actx.resume();
+          return true;
+        }
+        function getNoise() {
+          if (noiseBuf) return noiseBuf;
+          var len = actx.sampleRate * 4;
+          noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+          var d = noiseBuf.getChannelData(0), last = 0;
+          for (var i = 0; i < len; i++) {
+            var white = Math.random() * 2 - 1;
+            last = (last + 0.02 * white) / 1.02;
+            d[i] = last * 3.2;
+          }
+          return noiseBuf;
+        }
+        function panNode(v) {
+          if (actx.createStereoPanner) { var p = actx.createStereoPanner(); p.pan.value = v; return p; }
+          return actx.createGain();
+        }
+        function stopScape(fadeSec) {
+          if (!scapeNodes) return;
+          var nodes = scapeNodes;
+          scapeNodes = null; scapeKind = null;
+          nodes.timers.forEach(function (t) { clearTimeout(t); });
+          try {
+            var now = actx.currentTime;
+            nodes.bus.gain.cancelScheduledValues(now);
+            nodes.bus.gain.setValueAtTime(Math.max(nodes.bus.gain.value, 0.0001), now);
+            nodes.bus.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+          } catch (e) {}
+          setTimeout(function () {
+            nodes.sources.forEach(function (src) { try { src.stop(); } catch (e) {} try { src.disconnect(); } catch (e) {} });
+            try { nodes.bus.disconnect(); } catch (e) {}
+          }, fadeSec * 1000 + 150);
+        }
+        function noiseBed(bus, freq, gainVal, sources) {
+          var src = actx.createBufferSource();
+          src.buffer = getNoise(); src.loop = true;
+          var f = actx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = freq;
+          var g = actx.createGain(); g.gain.value = gainVal;
+          src.connect(f); f.connect(g); g.connect(bus);
+          src.start(); sources.push(src);
+          return { filter: f, gain: g };
+        }
+        function startScape(kind) {
+          if (kind === "off") { stopScape(1.2); return; }
+          if (!ensureAudio()) return;
+          if (scapeNodes && scapeKind === kind) return;
+          stopScape(1.4);
+          var bus = actx.createGain();
+          bus.gain.value = 0.0001;
+          bus.connect(masterGain);
+          bus.gain.exponentialRampToValueAtTime(1, actx.currentTime + 3.5);
+          var nodes = { bus: bus, sources: [], timers: [] };
+          scapeNodes = nodes; scapeKind = kind;
+
+          if (kind === "mist") {
+            var bed = noiseBed(bus, 320, 0.42, nodes.sources);
+            bed.filter.Q.value = 0.6;
+            var lfo = actx.createOscillator(); lfo.frequency.value = 0.125; /* 八秒一呼吸，與黑霧同步 */
+            var lfoF = actx.createGain(); lfoF.gain.value = 150;
+            var lfoG = actx.createGain(); lfoG.gain.value = 0.17;
+            lfo.connect(lfoF); lfoF.connect(bed.filter.frequency);
+            lfo.connect(lfoG); lfoG.connect(bed.gain.gain);
+            lfo.start(); nodes.sources.push(lfo);
+            var air = actx.createBufferSource();
+            air.buffer = getNoise(); air.loop = true; air.playbackRate.value = 0.7;
+            var bp = actx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 850; bp.Q.value = 0.4;
+            var ag = actx.createGain(); ag.gain.value = 0.012;
+            air.connect(bp); bp.connect(ag); ag.connect(bus);
+            air.start(); nodes.sources.push(air);
+          } else if (kind === "drops") {
+            noiseBed(bus, 240, 0.05, nodes.sources);
+            var echoIn = actx.createGain();
+            var delay = actx.createDelay(1); delay.delayTime.value = 0.42;
+            var fb = actx.createGain(); fb.gain.value = 0.38;
+            var wet = actx.createGain(); wet.gain.value = 0.35;
+            echoIn.connect(delay); delay.connect(fb); fb.connect(delay);
+            delay.connect(wet); wet.connect(bus);
+            var dropNotes = [196, 220, 261.63, 293.66, 329.63, 392];
+            var drop = function () {
+              if (scapeNodes !== nodes) return;
+              var t = actx.currentTime;
+              var freq = dropNotes[Math.floor(Math.pow(Math.random(), 1.4) * dropNotes.length)];
+              var pan = panNode(Math.random() * 1.2 - 0.6);
+              pan.connect(bus); pan.connect(echoIn);
+              [[freq, 0.14], [freq * 2, 0.035]].forEach(function (pair) {
+                var osc = actx.createOscillator(); osc.type = "sine"; osc.frequency.value = pair[0];
+                var g = actx.createGain();
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(pair[1], t + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+                osc.connect(g); g.connect(pan);
+                osc.start(t); osc.stop(t + 3);
+              });
+              nodes.timers.push(setTimeout(drop, 2600 + Math.random() * 3800));
+            };
+            nodes.timers.push(setTimeout(drop, 700));
+          } else if (kind === "stars") {
+            noiseBed(bus, 200, 0.035, nodes.sources);
+            var padGain = actx.createGain(); padGain.gain.value = 0.03;
+            padGain.connect(bus);
+            [174.61, 261.63].forEach(function (freq) {
+              var osc = actx.createOscillator(); osc.type = "sine";
+              osc.frequency.value = freq; osc.detune.value = Math.random() * 6 - 3;
+              osc.connect(padGain); osc.start(); nodes.sources.push(osc);
+            });
+            var padLfo = actx.createOscillator(); padLfo.frequency.value = 0.05;
+            var padLfoG = actx.createGain(); padLfoG.gain.value = 0.012;
+            padLfo.connect(padLfoG); padLfoG.connect(padGain.gain);
+            padLfo.start(); nodes.sources.push(padLfo);
+            var sparkleNotes = [880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
+            var sparkle = function () {
+              if (scapeNodes !== nodes) return;
+              var t = actx.currentTime;
+              var freq = sparkleNotes[Math.floor(Math.random() * sparkleNotes.length)];
+              var osc = actx.createOscillator(); osc.type = "sine"; osc.frequency.value = freq;
+              var g = actx.createGain();
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.exponentialRampToValueAtTime(0.026, t + 0.45);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
+              var pan = panNode(Math.random() * 1.4 - 0.7);
+              osc.connect(g); g.connect(pan); pan.connect(bus);
+              osc.start(t); osc.stop(t + 3.8);
+              nodes.timers.push(setTimeout(sparkle, 1700 + Math.random() * 3300));
+            };
+            nodes.timers.push(setTimeout(sparkle, 900));
+          }
+        }
+        function clearPreview() { if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; } }
+        function updateTag() {
+          tagEl.textContent = "黑抽象 ・ " + MODES[mode].name + (scape !== "off" ? " ・ " + SCAPES[scape].name : "");
         }
 
         function tick() {
@@ -1751,7 +1921,9 @@
           endAt = Date.now() + durationSec * 1000;
           phraseIdx = -1;
           state = "running";
-          statusEl.textContent = "休眠進行中——" + MODES[mode].name + "，" + fmt(durationSec) + "。放下手機，眼睛交給黑暗。";
+          clearPreview();
+          if (scape !== "off") startScape(scape); else stopScape(0.8);
+          statusEl.textContent = "休眠進行中——" + MODES[mode].name + (scape !== "off" ? "＋" + SCAPES[scape].name : "") + "，" + fmt(durationSec) + "。放下手機，眼睛與耳朵一起交給黑暗。";
           tick();
           tickTimer = setInterval(tick, 200);
           refreshButtons();
@@ -1765,6 +1937,8 @@
           progressEl.style.width = "100%";
           setGuide("慢慢睜開眼睛，看向遠方");
           statusEl.textContent = "休眠完成。先看向最遠的地方一會兒，再慢慢回座——眼睛謝謝你。";
+          clearPreview();
+          stopScape(2.5);
           bell();
           refreshButtons();
         }
@@ -1775,6 +1949,7 @@
             if (tickTimer) clearInterval(tickTimer);
             tickTimer = null;
             state = "paused";
+            stopScape(1.2);
             statusEl.textContent = "已暫停，停在 " + fmt(remainingSec) + "。眼睛先閉一會兒，想繼續再按繼續。";
             refreshButtons();
             return;
@@ -1782,6 +1957,7 @@
           if (state === "paused") {
             endAt = Date.now() + remainingSec * 1000;
             state = "running";
+            if (scape !== "off") startScape(scape);
             statusEl.textContent = "繼續休眠——" + MODES[mode].name + "，還剩 " + fmt(remainingSec) + "。";
             tickTimer = setInterval(tick, 200);
             refreshButtons();
@@ -1791,11 +1967,13 @@
           if (tickTimer) clearInterval(tickTimer);
           tickTimer = null;
           state = "idle";
+          clearPreview();
+          stopScape(1);
           remainingSec = durationSec;
           phraseIdx = -1;
           updateClock();
           progressEl.style.width = "0%";
-          setGuide("選一門課，按下開始，眼睛交給黑暗");
+          setGuide("選一門課與聲景，按下開始，眼睛交給黑暗");
           statusEl.textContent = "已結束。想再歇一會兒，隨時按下開始。";
           clearBlack();
           if (reduced) drawStatic();
@@ -1810,7 +1988,7 @@
           btn.addEventListener("click", function () {
             mode = btn.getAttribute("data-sleep-mode");
             modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-            tagEl.textContent = "黑抽象 ・ " + MODES[mode].name;
+            updateTag();
             descEl.textContent = MODES[mode].desc;
             clearBlack();
             if (reduced || state === "paused") drawStatic();
@@ -1836,6 +2014,39 @@
           soundOn = !soundOn;
           soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
           soundBtn.textContent = "結束鈴聲：" + (soundOn ? "開" : "關");
+        });
+        scapeBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            scape = btn.getAttribute("data-sleep-scape");
+            scapeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            scapeDescEl.textContent = SCAPES[scape].desc + ((state === "idle" || state === "done") ? "點聲景可先試聽。" : "");
+            updateTag();
+            if (state === "running") {
+              if (scape === "off") stopScape(1.2); else startScape(scape);
+              statusEl.textContent = scape === "off"
+                ? "聲景已靜默，只剩黑抽象陪你，還剩 " + fmt(remainingSec) + "。"
+                : "聲景換成" + SCAPES[scape].name + "，還剩 " + fmt(remainingSec) + "，繼續放鬆。";
+            } else if (state === "idle" || state === "done") {
+              clearPreview();
+              if (scape === "off") {
+                stopScape(1);
+                statusEl.textContent = "靜默——只看黑抽象。按下開始，眼睛交給黑暗。";
+              } else {
+                startScape(scape);
+                statusEl.textContent = "試聽中：" + SCAPES[scape].name + "，約十二秒後自動停。喜歡就按下開始休眠，陪你全程。";
+                previewTimer = setTimeout(function () {
+                  previewTimer = null;
+                  if (state === "idle" || state === "done") {
+                    stopScape(2);
+                    statusEl.textContent = "試聽結束。選好課程與聲景，把螢幕調暗、音量放輕，按下開始。";
+                  }
+                }, 12000);
+              }
+            }
+          });
+        });
+        volInput.addEventListener("input", function () {
+          if (masterGain && actx) masterGain.gain.setTargetAtTime(volVal(), actx.currentTime, 0.08);
         });
 
         function resizeSoon() { requestAnimationFrame(resize); setTimeout(resize, 350); }
@@ -1887,7 +2098,7 @@
         });
 
         if (reduced) {
-          statusEl.textContent = "偵測到減少動態設定：畫面改為靜止黑抽象，計時與引導照常。按下開始即可。";
+          statusEl.textContent = "偵測到減少動態設定：畫面改為靜止黑抽象，計時、引導與聲景照常。按下開始即可。";
         }
         updateClock();
         refreshButtons();
@@ -1920,7 +2131,7 @@
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
         "- 首頁之中懸著五面門牌：金、銀、銅、鐵、錫，金門牌居中高懸、掛「貴中之貴」緞帶。貴賓問起，只答牌已掛上，不多作說明；不要編造掛牌者姓名。",
-        "- 視覺休眠按摩服務區（頁面上的「視覺休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。可選 1／3／5 分鐘計時，可調光、可全螢幕沉浸，結束有輕鈴喚醒（可關）。貴賓說眼睛累、想休息、想睡一下時，就帶他到這一區，教他選課、按開始、先把螢幕調暗。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
+        "- 視聽休眠按摩服務區（頁面上的「視聽休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息；聽覺方面有三種抽象聲景，由瀏覽器即時生成、沒有歌詞：霧海低鳴（低沉霧海聲緩緩漲落，跟黑霧同一個八秒呼吸節奏）、墨滴空谷（墨滴偶爾落進空谷、回聲一圈圈散開）、星塵微光（極輕的高音微光隨機明滅），也可選靜默。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。點聲景可先試聽約十二秒；可選 1／3／5 分鐘計時，可調光、調音量、可全螢幕沉浸，聲景隨休眠一起開始、暫停與結束，結束有輕鈴喚醒（可關）。貴賓說眼睛累、耳朵想靜一靜、想休息或想睡一下時，就帶他到這一區，教他選課與聲景、按開始、先把螢幕調暗、音量放輕。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
         "",
         "規矩：只說你知道的事實；不知道的就坦白說不知道，建議訪客到聚義廳詢問，或說你會記錄下來呈報，不要編造。涉及古堡決策、詔令、會員權限或系統更動的要求，不要自行答應，說明須呈報包大人定奪。"
       ].join("\n");
