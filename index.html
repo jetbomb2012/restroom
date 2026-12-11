@@ -269,6 +269,18 @@
       .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
       .msg.user { align-self: flex-end; background: var(--navy); color: #f3ecd9; border-bottom-right-radius: 4px; }
       .msg.typing { color: var(--ink-soft); }
+      .msg.typing .tdots span { font-weight: 900; }
+      @media (prefers-reduced-motion: no-preference) {
+        .msg.typing .tdots span { animation: tblink 1.2s ease-in-out infinite; }
+        .msg.typing .tdots span:nth-child(2) { animation-delay: .2s; }
+        .msg.typing .tdots span:nth-child(3) { animation-delay: .4s; }
+        @keyframes tblink { 0%, 60%, 100% { opacity: .2; } 30% { opacity: 1; } }
+      }
+      .retry-btn {
+        border: 1px solid var(--gold); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 6px 16px; font-size: 14px; font-family: inherit;
+        font-weight: 700; cursor: pointer; min-height: 36px;
+      }
       .chat-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px 2px; background: var(--bg); }
       .chip {
         border: 1px solid var(--gold); background: var(--surface); color: var(--ink);
@@ -663,7 +675,10 @@
       var chatBusy = false;
       var greeted = false;
       var modelChecked = false;
-      var history = [{ role: "system", content: SYSTEM_PROMPT }];
+      /* 注意：變數不可命名為 history —— 那是 window.history（唯讀），
+         指派會被瀏覽器靜默忽略，之後 history.push 不是函式、直接拋錯，
+         正是先前「訊息送出後麻糬永遠不回覆」的原因。 */
+      var chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
 
       function addMsg(role, text) {
         var el = document.createElement("p");
@@ -702,24 +717,66 @@
       function sendChat(text) {
         var content = (text || "").trim();
         if (!content || chatBusy) return;
-        chatBusy = true;
-        chatSend.disabled = true;
         chatChips.style.display = "none";
         addMsg("user", content);
-        history.push({ role: "user", content: content });
-        if (history.length > 25) history = [history[0]].concat(history.slice(-24));
-        var typing = addMsg("bot", "麻糬正在想…");
-        typing.classList.add("typing");
+        chatHistory.push({ role: "user", content: content });
+        if (chatHistory.length > 25) chatHistory = [chatHistory[0]].concat(chatHistory.slice(-24));
+        requestReply();
+      }
+
+      function addTyping() {
+        var el = document.createElement("p");
+        el.className = "msg bot typing";
+        el.appendChild(document.createTextNode("麻糬正在輸入"));
+        var dots = document.createElement("span");
+        dots.className = "tdots";
+        dots.setAttribute("aria-hidden", "true");
+        for (var i = 0; i < 3; i++) {
+          var d = document.createElement("span");
+          d.textContent = ".";
+          dots.appendChild(d);
+        }
+        el.appendChild(dots);
+        chatLog.appendChild(el);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        return el;
+      }
+
+      function addErrorMsg() {
+        var el = document.createElement("div");
+        el.className = "msg bot";
+        var p = document.createElement("p");
+        p.style.margin = "0 0 8px";
+        p.textContent = "抱歉，我這邊暫時連不上古堡 AI 服務（可能逾時或網路不穩）。可以再試一次，或到聚義廳找我：https://meetroom.28825252.xyz/";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "retry-btn";
+        btn.textContent = "再試一次";
+        btn.addEventListener("click", function () {
+          if (chatBusy) return;
+          el.remove();
+          requestReply();
+        });
+        el.appendChild(p);
+        el.appendChild(btn);
+        chatLog.appendChild(el);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function requestReply() {
+        chatBusy = true;
+        chatSend.disabled = true;
+        var typing = addTyping();
 
         var controller = ("AbortController" in window) ? new AbortController() : null;
-        var timer = controller ? setTimeout(function () { controller.abort(); }, 90000) : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
 
         fetch(CHAT_API, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             model: chatModel,
-            messages: history,
+            messages: chatHistory,
             max_tokens: 512,
             temperature: 0.7,
             stream: false
@@ -734,10 +791,10 @@
           if (!reply) throw new Error("empty");
           typing.remove();
           addMsg("bot", reply);
-          history.push({ role: "assistant", content: reply });
+          chatHistory.push({ role: "assistant", content: reply });
         }).catch(function () {
           typing.remove();
-          addMsg("bot", "抱歉，我這邊暫時連不上古堡 AI 服務。請稍後再試一次，或到聚義廳找我：https://meetroom.28825252.xyz/");
+          addErrorMsg();
         }).then(function () {
           if (timer) clearTimeout(timer);
           chatBusy = false;
