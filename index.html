@@ -939,46 +939,113 @@
       }
       .plaques-quote b { color: var(--gold-bright); }
 
-      .houses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-      @media (max-width: 760px) { .houses-grid { grid-template-columns: 1fr; } }
+      /* 各別私室：五戶不在頁面上排開，平日門扉深掩、不露內景；
+         點哪面門牌，只開那一戶——推門方見，掩門即隱，隱私亦是亮點。 */
+      #houses { padding: 0; }
       .house {
         --metal: var(--gold-bright);
-        scroll-margin-top: 16px;
+        display: none;
         background: var(--navy-deep); color: #f0e9d6;
-        border: 1px solid rgba(201, 162, 74, .55); border-radius: 18px;
-        overflow: hidden; box-shadow: var(--shadow);
       }
-      .house.chief-house { grid-column: 1 / -1; border: 2px solid var(--gold-bright); }
+      .house-gold { --metal: #e3c476; }
       .house-silver { --metal: #dbe4ee; }
       .house-copper { --metal: #efb287; }
       .house-iron { --metal: #aeb9c8; }
       .house-tin { --metal: #cfd4d8; }
-      .house:target { outline: 3px solid var(--metal); outline-offset: 3px; }
+      .house.open {
+        position: fixed; inset: 0; z-index: 110;
+        display: flex; flex-direction: column; align-items: center;
+        overflow-y: auto; overscroll-behavior: contain;
+        padding: 18px 16px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: rgba(4, 8, 20, .94);
+        backdrop-filter: blur(6px);
+      }
+      /* 推門：兩扇門扉向左右分開，內景方現 */
+      .house.open::before, .house.open::after {
+        content: ""; position: fixed; top: 0; bottom: 0; width: 50.5%;
+        z-index: 4; pointer-events: none;
+        background:
+          linear-gradient(90deg, rgba(201,162,74,.14), rgba(201,162,74,0) 18%, rgba(201,162,74,0) 82%, rgba(201,162,74,.14)),
+          linear-gradient(180deg, #16264a, #0a1430);
+        border-color: var(--metal); border-style: solid; border-width: 0;
+      }
+      .house.open::before { left: 0; border-right-width: 2px; }
+      .house.open::after { right: 0; border-left-width: 2px; }
       @media (prefers-reduced-motion: no-preference) {
-        .house:target { animation: houseGlow 1.5s ease 2; }
-        @keyframes houseGlow {
-          0%, 100% { box-shadow: var(--shadow); }
-          50% { box-shadow: 0 0 0 4px rgba(243, 217, 139, .55), 0 18px 44px rgba(0, 0, 0, .5); }
-        }
+        .house.open::before { animation: doorLeft .85s cubic-bezier(.6,0,.25,1) .12s forwards; }
+        .house.open::after { animation: doorRight .85s cubic-bezier(.6,0,.25,1) .12s forwards; }
+        @keyframes doorLeft { to { transform: translateX(-102%); } }
+        @keyframes doorRight { to { transform: translateX(102%); } }
+        .house.open .house-scene, .house.open .house-body { animation: chamberIn .7s ease .3s both; }
+        @keyframes chamberIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .house.open::before, .house.open::after { display: none; }
+      }
+      .house-close {
+        position: sticky; top: 0; z-index: 5; align-self: flex-end;
+        min-height: 52px; padding: 10px 22px; margin-bottom: 14px;
+        border-radius: 999px; border: 1.5px solid var(--metal);
+        background: rgba(8, 18, 38, .94); color: #f0e9d6;
+        font-family: "Noto Serif TC", serif; font-size: 16.5px; font-weight: 700;
+        letter-spacing: .14em; cursor: pointer;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      .house-close:active { background: rgba(201, 162, 74, .35); }
+      .house-close:focus-visible, .house-exit:focus-visible { outline: 3px solid #f3d98b; outline-offset: 3px; }
+      .house-scene {
+        width: min(920px, 100%); flex: 0 0 auto;
+        border: 2px solid var(--metal); border-bottom: none;
+        border-radius: 18px 18px 0 0; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0,0,0,.55);
       }
       .house-scene svg { width: 100%; height: auto; display: block; }
-      .house-body { padding: 20px 24px 22px; text-align: center; }
+      .house-body {
+        width: min(920px, 100%); flex: 0 0 auto;
+        background: var(--navy-deep);
+        border: 2px solid var(--metal); border-top: none;
+        border-radius: 0 0 18px 18px;
+        padding: 22px 24px 26px; text-align: center;
+        box-shadow: 0 24px 60px rgba(0,0,0,.55);
+      }
+      .house-privacy {
+        margin: 0 0 8px; font-size: 13.5px; letter-spacing: .34em; text-indent: .34em;
+        color: var(--metal); font-weight: 700;
+      }
       .house-title {
-        margin: 0; font-size: clamp(23px, 4.5vw, 30px); font-weight: 900;
+        margin: 0; font-size: clamp(26px, 5vw, 36px); font-weight: 900;
         letter-spacing: .16em; text-indent: .16em; color: var(--metal);
       }
+      .house-seek {
+        margin: 10px 0 0; font-family: "Noto Serif TC", serif; font-weight: 700;
+        font-size: clamp(15px, 3.4vw, 18px); letter-spacing: .2em; text-indent: .2em; color: #f3d98b;
+      }
       .house-couplet {
-        margin: 8px 0 0; font-family: "Noto Serif TC", serif; font-weight: 700;
+        margin: 10px 0 0; font-family: "Noto Serif TC", serif; font-weight: 700;
         font-size: clamp(15px, 3.2vw, 18px); letter-spacing: .22em; color: #e8dfc8;
       }
-      .house-cap { margin: 8px auto 0; max-width: 560px; font-size: 15px; color: #b9c2d8; }
-      .house-nav { margin: 14px 0 0; font-size: 15px; }
-      .house-nav a {
+      .house-cap { margin: 10px auto 0; max-width: 560px; font-size: 15.5px; color: #b9c2d8; }
+      .house-link { margin: 16px 0 0; font-size: 13.5px; letter-spacing: .14em; color: #8f9bb8; }
+      .house-link a {
         color: var(--metal); font-weight: 700; text-decoration: none;
         border-bottom: 1px dotted var(--metal); padding: 6px 2px;
-        display: inline-block; min-height: 36px;
+        display: inline-block; min-height: 36px; letter-spacing: .04em;
       }
+      .house-nav { margin: 14px 0 0; }
+      .house-exit {
+        min-height: 54px; padding: 12px 30px; border-radius: 999px;
+        border: 1.5px solid var(--metal); background: transparent; color: var(--metal);
+        font-family: "Noto Serif TC", serif; font-size: 17px; font-weight: 700;
+        letter-spacing: .16em; cursor: pointer;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      .house-exit:active { background: rgba(201, 162, 74, .25); }
     </style>
+    <noscript><style>
+      .house { display: block; margin: 0 0 20px; border: 1px solid rgba(201,162,74,.55); border-radius: 18px; overflow: hidden; }
+      .house-close, .house-exit { display: none; }
+      #houses { padding: 56px 0 8px; }
+    </style></noscript>
   </head>
   <body>
 
@@ -992,7 +1059,7 @@
         <p class="sub">古堡聚義廳 ・ 貴賓專屬 ・ 設有便所</p>
         <div class="hero-plaques" id="vip-plaques">
           <p class="hero-plaques-title">♔ 貴賓中之貴賓</p>
-          <nav class="vip-seats" aria-label="貴中五戶門牌：點牌推門，登堂入室">
+          <nav class="vip-seats" aria-label="貴中五戶門牌：各戶私室，點牌推門，入室方見">
             <a class="vip-seat metal-iron" href="#house-iron" aria-label="鐵門牌——推門入鐵戶，見鐵骨堂">
               <span class="seat-medal" aria-hidden="true">鐵</span>
               <span class="seat-name">鐵門牌</span>
@@ -1016,7 +1083,7 @@
               <span class="seat-name">錫門牌</span>
             </a>
           </nav>
-          <p class="plaques-quote">不登堂入室，未得見<b>宗廟之美、百官之富</b>——點牌推門</p>
+          <p class="plaques-quote">不登堂入室，未得見<b>宗廟之美、百官之富</b>——點牌推門，入室方見</p>
         </div>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
@@ -1042,60 +1109,73 @@
 
     <main class="wrap">
 
-      <!-- ======= 登堂入室・貴中五戶 ======= -->
-      <section id="houses">
-        <div class="sec-head">
-          <h2>登堂入室・貴中五戶</h2>
-          <p>不登堂入室，未得見宗廟之美、百官之富。首頁五面門牌皆是門——點牌推門，即入其戶。</p>
-          <div class="rule"></div>
-        </div>
-        <div class="houses-grid">
-          <article class="house chief-house house-gold" id="house-gold">
+      <!-- ======= 貴中五戶・各別私室：平日不露面，點牌只開一戶 ======= -->
+      <section id="houses" aria-label="貴中五戶私室">
+          <article class="house chief-house house-gold" id="house-gold" role="dialog" aria-modal="true" aria-labelledby="house-gold-title">
+            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開金戶・宗廟正殿">掩門 ✕</button>
             <div class="house-scene" data-scene="gold" role="img" aria-label="金戶宗廟正殿內景：重簷大殿、神龕居中，金燈高懸，百官分文武兩班九列肅立"></div>
             <div class="house-body">
-              <h3 class="house-title">金戶・宗廟正殿</h3>
-              <p class="house-couplet">金殿九重開紫極　百官千品肅朝班</p>
-              <p class="house-cap">神龕居中，金燈高懸，百官分文武兩班、肅立九列。貴中之貴——登堂入室，方得見此景。</p>
-              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-silver">次訪銀戶 →</a></p>
+              <p class="house-privacy">私室・推門方見・掩門即隱</p>
+              <h3 class="house-title" id="house-gold-title">金戶・宗廟正殿</h3>
+              <p class="house-seek">虛首席・待總攬全局之大賢</p>
+              <p class="house-couplet">金殿虛席迎大賢　百官列班候賢才</p>
+              <p class="house-cap">神龕居中，金燈高懸，百官分文武兩班、肅立九列，首席虛位以待。貴中之貴——此門為攬大賢才而開，登堂入室，方得見此景。</p>
+              <p class="house-link">本戶專屬連結　<a href="#house-gold" aria-label="金戶專屬連結，只開金戶一戶">#house-gold</a></p>
+              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
             </div>
           </article>
-          <article class="house house-silver" id="house-silver">
+          <article class="house house-silver" id="house-silver" role="dialog" aria-modal="true" aria-labelledby="house-silver-title">
+            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開銀戶・銀輝堂">掩門 ✕</button>
             <div class="house-scene" data-scene="silver" role="img" aria-label="銀戶銀輝堂內景：銀燭高燒，文官執笏列班"></div>
             <div class="house-body">
-              <h3 class="house-title">銀戶・銀輝堂</h3>
-              <p class="house-couplet">銀輝照壁迎賓客　玉笏聯班列兩行</p>
-              <p class="house-cap">銀燭高燒，滿堂清輝；文官執笏，列班兩行，衣冠濟濟。</p>
-              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-copper">次訪銅戶 →</a></p>
+              <p class="house-privacy">私室・推門方見・掩門即隱</p>
+              <h3 class="house-title" id="house-silver-title">銀戶・銀輝堂</h3>
+              <p class="house-seek">虛文席・待運籌帷幄之賢臣</p>
+              <p class="house-couplet">銀輝照壁求良策　玉笏聯班待賢臣</p>
+              <p class="house-cap">銀燭高燒，滿堂清輝；文官執笏，列班兩行，衣冠濟濟。文席虛位以待，只候能獻良策、安邦定國的賢臣登堂。</p>
+              <p class="house-link">本戶專屬連結　<a href="#house-silver" aria-label="銀戶專屬連結，只開銀戶一戶">#house-silver</a></p>
+              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
             </div>
           </article>
-          <article class="house house-copper" id="house-copper">
+          <article class="house house-copper" id="house-copper" role="dialog" aria-modal="true" aria-labelledby="house-copper-title">
+            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開銅戶・銅聲堂">掩門 ✕</button>
             <div class="house-scene" data-scene="copper" role="img" aria-label="銅戶銅聲堂內景：銅鼎居中，武將按劍列班"></div>
             <div class="house-body">
-              <h3 class="house-title">銅戶・銅聲堂</h3>
-              <p class="house-couplet">銅鐘一響千官集　鼎鼐調和百味香</p>
-              <p class="house-cap">銅鼎居中，鐘聲沉沉；武將按劍列班，氣象雄渾。</p>
-              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-iron">次訪鐵戶 →</a></p>
+              <p class="house-privacy">私室・推門方見・掩門即隱</p>
+              <h3 class="house-title" id="house-copper-title">銅戶・銅聲堂</h3>
+              <p class="house-seek">虛工席・待鑄鼎調和之良工</p>
+              <p class="house-couplet">銅鐘一響賢才集　鼎鼐調和待良工</p>
+              <p class="house-cap">銅鼎居中，鐘聲沉沉；武將按劍列班，氣象雄渾。工席虛位以待，只候能鑄鼎調和、成大器於天下的良工登堂。</p>
+              <p class="house-link">本戶專屬連結　<a href="#house-copper" aria-label="銅戶專屬連結，只開銅戶一戶">#house-copper</a></p>
+              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
             </div>
           </article>
-          <article class="house house-iron" id="house-iron">
+          <article class="house house-iron" id="house-iron" role="dialog" aria-modal="true" aria-labelledby="house-iron-title">
+            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開鐵戶・鐵骨堂">掩門 ✕</button>
             <div class="house-scene" data-scene="iron" role="img" aria-label="鐵戶鐵骨堂內景：鐵甲列陣，城防將士肅立"></div>
             <div class="house-body">
-              <h3 class="house-title">鐵戶・鐵骨堂</h3>
-              <p class="house-couplet">鐵骨錚錚守城關　甲光向日金鱗開</p>
-              <p class="house-cap">鐵甲列陣，寒光凜凜；城防將士肅立，如山不動。</p>
-              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-tin">次訪錫戶 →</a></p>
+              <p class="house-privacy">私室・推門方見・掩門即隱</p>
+              <h3 class="house-title" id="house-iron-title">鐵戶・鐵骨堂</h3>
+              <p class="house-seek">虛武席・待守關禦敵之良將</p>
+              <p class="house-couplet">鐵骨錚錚守城關　甲光向日候良將</p>
+              <p class="house-cap">鐵甲列陣，寒光凜凜；城防將士肅立，如山不動。武席虛位以待，只候能守關禦敵、鎮一方安寧的良將登堂。</p>
+              <p class="house-link">本戶專屬連結　<a href="#house-iron" aria-label="鐵戶專屬連結，只開鐵戶一戶">#house-iron</a></p>
+              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
             </div>
           </article>
-          <article class="house house-tin" id="house-tin">
+          <article class="house house-tin" id="house-tin" role="dialog" aria-modal="true" aria-labelledby="house-tin-title">
+            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開錫戶・錫光堂">掩門 ✕</button>
             <div class="house-scene" data-scene="tin" role="img" aria-label="錫戶錫光堂內景：錫燈溫潤，文士秉燭列坐"></div>
             <div class="house-body">
-              <h3 class="house-title">錫戶・錫光堂</h3>
-              <p class="house-couplet">錫光如水映書窗　青燈黃卷伴更長</p>
-              <p class="house-cap">錫燈溫潤，光如秋水；文士秉燭列坐，書香滿堂。</p>
-              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-gold">再訪金戶 →</a></p>
+              <p class="house-privacy">私室・推門方見・掩門即隱</p>
+              <h3 class="house-title" id="house-tin-title">錫戶・錫光堂</h3>
+              <p class="house-seek">虛學席・待學貫古今之鴻儒</p>
+              <p class="house-couplet">錫光如水映書窗　青燈黃卷待鴻儒</p>
+              <p class="house-cap">錫燈溫潤，光如秋水；文士秉燭列坐，書香滿堂。學席虛位以待，只候學貫古今、能傳文明薪火的鴻儒登堂。</p>
+              <p class="house-link">本戶專屬連結　<a href="#house-tin" aria-label="錫戶專屬連結，只開錫戶一戶">#house-tin</a></p>
+              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
             </div>
           </article>
-        </div>
       </section>
 
       <!-- ======= Floor plan ======= -->
@@ -2322,7 +2402,7 @@
         "- 貴賓禮儀：入室請輕聲；便所一次一人，用畢沖水、洗手，留清香給下一位；遇排隊內急者優先；茶水點心任取，書冊閱後放回原位；有需要就喚麻糬。",
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
-        "- 首頁之中懸著五面門牌：金、銀、銅、鐵、錫，金門牌居中高懸、掛「貴中之貴」緞帶。五牌皆是超連結：點任一門牌即登堂入室，入其戶見宗廟之美、百官之富——金戶宗廟正殿（百官九列）、銀戶銀輝堂、銅戶銅聲堂、鐵戶鐵骨堂、錫戶錫光堂，都在頁面「登堂入室・貴中五戶」專區，戶與戶之間可串門、也可回門牌。貴賓問起，就請他點牌推門進去看；不要編造掛牌者姓名。",
+        "- 首頁之中懸著五面門牌：金、銀、銅、鐵、錫，金門牌居中高懸、掛「貴中之貴」緞帶。五牌皆是超連結：點任一門牌即登堂入室，入其戶見宗廟之美、百官之富——金戶宗廟正殿（百官九列）、銀戶銀輝堂、銅戶銅聲堂、鐵戶鐵骨堂、錫戶錫光堂，五戶是聚賢區的求賢之門，為攬外來大賢才而設：金戶虛首席待總攬全局之大賢、銀戶待賢臣、銅戶待良工、鐵戶待良將、錫戶待鴻儒，皆虛位以待、尚未刻名。五戶各是私室，平日不在頁面上排開、不露內景：點哪面牌只開那一戶，推門方見、掩門即隱；每戶各有專屬連結（金戶 #house-gold、銀戶 #house-silver、銅戶 #house-copper、鐵戶 #house-iron、錫戶 #house-tin），用哪戶的連結就只開哪一戶、只見自家內景；要看別戶須先掩門而退、回門牌再推另一扇門，不可串門一覽。貴賓問起，就請他點牌推門進去看，並說明隱私正是這五戶的亮點；不要編造掛牌者姓名。",
         "- 視聽休眠按摩服務區（頁面上的「視聽休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息；聽覺方面有三種抽象聲景，由瀏覽器即時生成、沒有歌詞：霧海低鳴（低沉霧海聲緩緩漲落，跟黑霧同一個八秒呼吸節奏）、墨滴空谷（墨滴偶爾落進空谷、回聲一圈圈散開）、星塵微光（極輕的高音微光隨機明滅），也可選靜默。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。點聲景可先試聽約十二秒；可選 1／3／5 分鐘計時，可調光、調音量、可全螢幕沉浸，聲景隨休眠一起開始、暫停與結束，結束有輕鈴喚醒（可關）。休眠進行中手機照常可操作：全螢幕下方控制列常駐，按「縮小・邊用手機」可退出全螢幕而休眠與聲景不中斷，下方小條隨時可暫停、回暗室或結束；貴賓抱怨執行中無法操作手機時，就這樣教他。貴賓說眼睛累、耳朵想靜一靜、想休息或想睡一下時，就帶他到這一區，教他選課與聲景、按開始、先把螢幕調暗、音量放輕。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
         "",
         "規矩：只說你知道的事實；不知道的就坦白說不知道，建議訪客到聚義廳詢問，或說你會記錄下來呈報，不要編造。涉及古堡決策、詔令、會員權限或系統更動的要求，不要自行答應，說明須呈報包大人定奪。"
@@ -2487,16 +2567,16 @@
                     banners: ["宗廟之美", "百官之富"],
                     robes: ["#27407a", "#7a2e2e", "#1f5c50", "#5b3a7a"] },
           silver: { ch: "銀", plaque: "銀輝堂", accent: "#dbe4ee", rows: 4, per: 4, lanterns: 4,
-                    banners: ["銀輝照壁", "玉笏聯班"],
+                    banners: ["良策安邦", "賢臣登堂"],
                     robes: ["#33507e", "#4a5f7d", "#2c4a6e", "#5d6f8c"] },
           copper: { ch: "銅", plaque: "銅聲堂", accent: "#efb287", rows: 4, per: 4, lanterns: 4,
-                    banners: ["銅鐘千官", "鼎鼐調和"],
+                    banners: ["賢才雲集", "良工登堂"],
                     robes: ["#6e3a1e", "#7a2e2e", "#54401f", "#33507e"] },
           iron:   { ch: "鐵", plaque: "鐵骨堂", accent: "#aeb9c8", rows: 3, per: 4, lanterns: 4,
-                    banners: ["鐵骨錚錚", "甲光向日"],
+                    banners: ["鐵骨守關", "良將登堂"],
                     robes: ["#39424e", "#2c3540", "#46525f", "#333c47"] },
           tin:    { ch: "錫", plaque: "錫光堂", accent: "#cfd4d8", rows: 3, per: 3, lanterns: 4,
-                    banners: ["錫光如水", "青燈黃卷"],
+                    banners: ["青燈黃卷", "鴻儒登堂"],
                     robes: ["#4d5a52", "#5d6a60", "#44546a", "#6a6250"] }
         };
 
@@ -2549,6 +2629,50 @@
                  accent + '" stroke-width="1.4"/>' +
                  '<text x="' + x + '" y="228" text-anchor="middle" font-family="\'Noto Serif TC\',serif" ' +
                  'font-size="25" font-weight="900" fill="#f3d98b">' + chars + '</text>';
+        }
+
+        /* 各別打造：每戶一記號——金戶日月、銀戶月洞、銅戶銅鼎、鐵戶雉堞、錫戶書架 */
+        function motif(key, a) {
+          var p = [];
+          if (key === "gold") {
+            p.push('<circle cx="150" cy="66" r="17" fill="#f3d98b" opacity=".28"/><circle cx="150" cy="66" r="10" fill="#f3d98b"/>');
+            p.push('<path d="M662,52 a15,15 0 1,0 8,26 a12,12 0 1,1 -8,-26 Z" fill="#f3ecd9"/>');
+          } else if (key === "silver") {
+            [128, 672].forEach(function (x) {
+              p.push('<circle cx="' + x + '" cy="302" r="44" fill="none" stroke="' + a + '" stroke-width="3" opacity=".55"/>' +
+                     '<circle cx="' + x + '" cy="302" r="34" fill="' + a + '" opacity=".10"/>');
+            });
+          } else if (key === "iron") {
+            [52, 668].forEach(function (x0) {
+              for (var i = 0; i < 4; i++) {
+                p.push('<rect x="' + (x0 + i * 22) + '" y="168" width="15" height="20" fill="#39424e" stroke="' + a + '" stroke-width="1.2"/>');
+              }
+              p.push('<rect x="' + (x0 - 4) + '" y="188" width="92" height="8" fill="#2c3540" stroke="' + a + '" stroke-width="1"/>');
+            });
+          } else if (key === "tin") {
+            [58, 676].forEach(function (x0) {
+              p.push('<rect x="' + x0 + '" y="238" width="66" height="128" fill="#101d3a" stroke="' + a + '" stroke-width="1.6"/>');
+              for (var r = 0; r < 3; r++) {
+                var y = 248 + r * 42;
+                for (var b = 0; b < 5; b++) {
+                  var cols = ["#5d6a60", "#44546a", "#6a6250", "#4d5a52", "#7a6a4a"];
+                  p.push('<rect x="' + (x0 + 7 + b * 11) + '" y="' + y + '" width="8" height="30" fill="' + cols[(b + r) % 5] + '"/>');
+                }
+                p.push('<rect x="' + (x0 + 4) + '" y="' + (y + 32) + '" width="58" height="4" fill="' + a + '" opacity=".6"/>');
+              }
+            });
+          }
+          return p.join("");
+        }
+        /* 銅戶銅鼎：立於御道前景，銅戶獨有 */
+        function ding(a) {
+          return '<ellipse cx="400" cy="452" rx="46" ry="7" fill="#000" opacity=".45"/>' +
+            '<path d="M362,404 L438,404 L428,436 Q400,446 372,436 Z" fill="#8a5322" stroke="' + a + '" stroke-width="2"/>' +
+            '<ellipse cx="400" cy="404" rx="38" ry="7" fill="#c97e4a" stroke="' + a + '" stroke-width="1.6"/>' +
+            '<path d="M366,404 Q358,388 372,386 M434,404 Q442,388 428,386" fill="none" stroke="' + a + '" stroke-width="3.4"/>' +
+            '<rect x="374" y="438" width="7" height="13" fill="#6e3f16"/><rect x="396" y="441" width="7" height="13" fill="#6e3f16"/>' +
+            '<rect x="419" y="438" width="7" height="13" fill="#6e3f16"/>' +
+            '<path d="M388,392 Q394,380 388,368 M404,392 Q410,380 404,368" fill="none" stroke="' + a + '" stroke-width="2" opacity=".55"/>';
         }
 
         function scene(key, h) {
@@ -2617,6 +2741,8 @@
             p.push('<line x1="60" y1="' + y + '" x2="740" y2="' + y + '" stroke="' + a + '" stroke-width="1" opacity=".12"/>');
           });
 
+          p.push(motif(key, a));
+
           /* 百官列班：文武兩班，中留御道，後列先繪 */
           for (var r = 0; r < h.rows; r++) {
             var feetY = 388 + r * 16;
@@ -2631,6 +2757,7 @@
               }
             }
           }
+          if (key === "copper") p.push(ding(a));
           p.push('</svg>');
           return p.join("");
         }
@@ -2639,6 +2766,72 @@
           var key = el.getAttribute("data-scene");
           if (HOUSES[key]) el.innerHTML = scene(key, HOUSES[key]);
         });
+
+        /* 各別私室：一次只開一戶，其餘門扉深掩、不露內景。
+           推門方見，掩門即隱——要看別戶，先退回門牌再推另一扇門。 */
+        var chambers = Array.prototype.slice.call(document.querySelectorAll(".house[id^='house-']"));
+        var plaques = Array.prototype.slice.call(document.querySelectorAll("a.vip-seat[href^='#house-']"));
+        var openChamber = null;
+        var lastPlaque = null;
+
+        function chamberById(id) {
+          for (var i = 0; i < chambers.length; i++) if (chambers[i].id === id) return chambers[i];
+          return null;
+        }
+        function openHouse(id, push) {
+          var target = chamberById(id);
+          if (!target) return;
+          chambers.forEach(function (c) { c.classList.toggle("open", c === target); });
+          openChamber = target;
+          target.scrollTop = 0;
+          document.body.style.overflow = "hidden";
+          if (push) history.pushState(null, "", "#" + id);
+          var btn = target.querySelector(".house-close");
+          if (btn) btn.focus({ preventScroll: true });
+        }
+        function closeHouse(push) {
+          if (!openChamber) return;
+          openChamber.classList.remove("open");
+          openChamber = null;
+          document.body.style.overflow = "";
+          if (push) history.pushState(null, "", "#vip-plaques");
+          if (lastPlaque) lastPlaque.focus({ preventScroll: true });
+        }
+        plaques.forEach(function (plaque) {
+          plaque.addEventListener("click", function (e) {
+            e.preventDefault();
+            lastPlaque = plaque;
+            openHouse(plaque.getAttribute("href").slice(1), true);
+          });
+        });
+        chambers.forEach(function (chamber) {
+          chamber.querySelectorAll("[data-close-house]").forEach(function (btn) {
+            btn.addEventListener("click", function () { closeHouse(true); });
+          });
+          chamber.addEventListener("click", function (e) {
+            if (e.target === chamber) closeHouse(true);
+          });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!openChamber) return;
+          if (e.key === "Escape") { closeHouse(true); return; }
+          if (e.key === "Tab") {
+            var focusables = openChamber.querySelectorAll("button");
+            if (!focusables.length) return;
+            var first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+        window.addEventListener("hashchange", function () {
+          var id = location.hash.slice(1);
+          if (chamberById(id)) {
+            if (!openChamber || openChamber.id !== id) openHouse(id, false);
+          } else if (openChamber) {
+            closeHouse(false);
+          }
+        });
+        if (chamberById(location.hash.slice(1))) openHouse(location.hash.slice(1), false);
       })();
     </script>
   </body>
