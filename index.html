@@ -301,6 +301,16 @@
       }
       .chat-send:disabled { opacity: .55; cursor: wait; }
 
+      /* ---------- Return to hall ---------- */
+      .return-hall {
+        background: var(--navy); color: #f0e9d6; border-radius: 18px;
+        padding: 30px 28px; text-align: center; box-shadow: var(--shadow);
+        border: 1px solid var(--gold);
+      }
+      .return-hall h2 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 30px); letter-spacing: .1em; color: var(--gold-bright); }
+      .return-hall p { margin: 0 auto 20px; max-width: 560px; color: #d8d2bd; font-size: 16px; }
+      .return-hall .btn { font-size: 17px; padding: 12px 30px; }
+
       footer { margin-top: 64px; background: var(--navy-deep); color: #c9cfe0; }
       footer .wrap { padding-top: 30px; padding-bottom: 34px; text-align: center; }
       footer .f-title { font-family: "Noto Serif TC", serif; font-size: 20px; letter-spacing: .2em; color: var(--gold-bright); margin: 0 0 8px; }
@@ -321,6 +331,7 @@
         <div class="hero-actions">
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
           <a class="btn btn-ghost" href="#plan">查看平面圖</a>
+          <a class="btn btn-ghost" href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener">← 回聚義廳</a>
         </div>
       </div>
     </header>
@@ -452,10 +463,20 @@
                   <button class="btn btn-outline" id="occupyBtn" type="button">我進去了（掛使用中）</button>
                 </div>
                 <p class="flush-count">本頁已示範沖水 <b id="flushCount">0</b> 次 ・ 水箱隨沖隨滿，請放心使用</p>
+                <p style="margin-top:14px"><a href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener" style="font-weight:700">用畢洗手，點這裡回聚義廳 →</a></p>
               </div>
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <!-- ======= Return to 聚義廳 ======= -->
+      <section id="return" style="padding-top:28px">
+        <div class="return-hall">
+          <h2>辦完事了？回聚義廳去</h2>
+          <p>便所就在貴賓休息室裡面，聚義廳在門外等你。沖水、洗手、整理儀容後，點下面這顆鈕就能直接回到聚義廳，不會迷路。</p>
+          <a class="btn btn-gold" href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener">← 回聚義廳</a>
         </div>
       </section>
 
