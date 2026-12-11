@@ -924,6 +924,60 @@
       footer .f-title { font-family: "Noto Serif TC", serif; font-size: 20px; letter-spacing: .2em; color: var(--gold-bright); margin: 0 0 8px; }
       footer p { margin: 4px 0; font-size: 14.5px; }
       footer a { color: var(--gold-bright); text-decoration: none; border-bottom: 1px dotted var(--gold-bright); padding: 4px 2px; display: inline-block; min-height: 32px; }
+
+      /* ---------- 貴中五戶・超連結：點牌推門，登堂入室 ---------- */
+      a.vip-seat { display: block; text-decoration: none; cursor: pointer; }
+      @media (prefers-reduced-motion: no-preference) {
+        a.vip-seat { transition: transform .18s ease, box-shadow .18s ease; }
+        a.vip-seat:hover { transform: translateY(-4px); }
+        a.vip-seat:active { transform: translateY(-1px) scale(.98); }
+      }
+      .plaques-quote {
+        margin: 18px auto 0; text-align: center;
+        font-family: "Noto Serif TC", serif; font-weight: 700;
+        font-size: clamp(14.5px, 2.9vw, 17.5px); letter-spacing: .13em; color: #e8dfc8;
+      }
+      .plaques-quote b { color: var(--gold-bright); }
+
+      .houses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      @media (max-width: 760px) { .houses-grid { grid-template-columns: 1fr; } }
+      .house {
+        --metal: var(--gold-bright);
+        scroll-margin-top: 16px;
+        background: var(--navy-deep); color: #f0e9d6;
+        border: 1px solid rgba(201, 162, 74, .55); border-radius: 18px;
+        overflow: hidden; box-shadow: var(--shadow);
+      }
+      .house.chief-house { grid-column: 1 / -1; border: 2px solid var(--gold-bright); }
+      .house-silver { --metal: #dbe4ee; }
+      .house-copper { --metal: #efb287; }
+      .house-iron { --metal: #aeb9c8; }
+      .house-tin { --metal: #cfd4d8; }
+      .house:target { outline: 3px solid var(--metal); outline-offset: 3px; }
+      @media (prefers-reduced-motion: no-preference) {
+        .house:target { animation: houseGlow 1.5s ease 2; }
+        @keyframes houseGlow {
+          0%, 100% { box-shadow: var(--shadow); }
+          50% { box-shadow: 0 0 0 4px rgba(243, 217, 139, .55), 0 18px 44px rgba(0, 0, 0, .5); }
+        }
+      }
+      .house-scene svg { width: 100%; height: auto; display: block; }
+      .house-body { padding: 20px 24px 22px; text-align: center; }
+      .house-title {
+        margin: 0; font-size: clamp(23px, 4.5vw, 30px); font-weight: 900;
+        letter-spacing: .16em; text-indent: .16em; color: var(--metal);
+      }
+      .house-couplet {
+        margin: 8px 0 0; font-family: "Noto Serif TC", serif; font-weight: 700;
+        font-size: clamp(15px, 3.2vw, 18px); letter-spacing: .22em; color: #e8dfc8;
+      }
+      .house-cap { margin: 8px auto 0; max-width: 560px; font-size: 15px; color: #b9c2d8; }
+      .house-nav { margin: 14px 0 0; font-size: 15px; }
+      .house-nav a {
+        color: var(--metal); font-weight: 700; text-decoration: none;
+        border-bottom: 1px dotted var(--metal); padding: 6px 2px;
+        display: inline-block; min-height: 36px;
+      }
     </style>
   </head>
   <body>
@@ -938,30 +992,31 @@
         <p class="sub">古堡聚義廳 ・ 貴賓專屬 ・ 設有便所</p>
         <div class="hero-plaques" id="vip-plaques">
           <p class="hero-plaques-title">♔ 貴賓中之貴賓</p>
-          <div class="vip-seats" role="group" aria-label="五面金屬門牌：金、銀、銅、鐵、錫">
-            <div class="vip-seat metal-iron">
+          <nav class="vip-seats" aria-label="貴中五戶門牌：點牌推門，登堂入室">
+            <a class="vip-seat metal-iron" href="#house-iron" aria-label="鐵門牌——推門入鐵戶，見鐵骨堂">
               <span class="seat-medal" aria-hidden="true">鐵</span>
               <span class="seat-name">鐵門牌</span>
-            </div>
-            <div class="vip-seat metal-silver">
+            </a>
+            <a class="vip-seat metal-silver" href="#house-silver" aria-label="銀門牌——推門入銀戶，見銀輝堂">
               <span class="seat-medal" aria-hidden="true">銀</span>
               <span class="seat-name">銀門牌</span>
-            </div>
-            <div class="vip-seat chief metal-gold">
+            </a>
+            <a class="vip-seat chief metal-gold" href="#house-gold" aria-label="金門牌，貴中之貴——推門入金戶，見宗廟正殿">
               <span class="chief-crown" aria-hidden="true">♔</span>
               <span class="chief-ribbon">貴中之貴</span>
               <span class="seat-medal" aria-hidden="true">金</span>
               <span class="seat-name">金門牌</span>
-            </div>
-            <div class="vip-seat metal-copper">
+            </a>
+            <a class="vip-seat metal-copper" href="#house-copper" aria-label="銅門牌——推門入銅戶，見銅聲堂">
               <span class="seat-medal" aria-hidden="true">銅</span>
               <span class="seat-name">銅門牌</span>
-            </div>
-            <div class="vip-seat metal-tin">
+            </a>
+            <a class="vip-seat metal-tin" href="#house-tin" aria-label="錫門牌——推門入錫戶，見錫光堂">
               <span class="seat-medal" aria-hidden="true">錫</span>
               <span class="seat-name">錫門牌</span>
-            </div>
-          </div>
+            </a>
+          </nav>
+          <p class="plaques-quote">不登堂入室，未得見<b>宗廟之美、百官之富</b>——點牌推門</p>
         </div>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
@@ -986,6 +1041,62 @@
 
 
     <main class="wrap">
+
+      <!-- ======= 登堂入室・貴中五戶 ======= -->
+      <section id="houses">
+        <div class="sec-head">
+          <h2>登堂入室・貴中五戶</h2>
+          <p>不登堂入室，未得見宗廟之美、百官之富。首頁五面門牌皆是門——點牌推門，即入其戶。</p>
+          <div class="rule"></div>
+        </div>
+        <div class="houses-grid">
+          <article class="house chief-house house-gold" id="house-gold">
+            <div class="house-scene" data-scene="gold" role="img" aria-label="金戶宗廟正殿內景：重簷大殿、神龕居中，金燈高懸，百官分文武兩班九列肅立"></div>
+            <div class="house-body">
+              <h3 class="house-title">金戶・宗廟正殿</h3>
+              <p class="house-couplet">金殿九重開紫極　百官千品肅朝班</p>
+              <p class="house-cap">神龕居中，金燈高懸，百官分文武兩班、肅立九列。貴中之貴——登堂入室，方得見此景。</p>
+              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-silver">次訪銀戶 →</a></p>
+            </div>
+          </article>
+          <article class="house house-silver" id="house-silver">
+            <div class="house-scene" data-scene="silver" role="img" aria-label="銀戶銀輝堂內景：銀燭高燒，文官執笏列班"></div>
+            <div class="house-body">
+              <h3 class="house-title">銀戶・銀輝堂</h3>
+              <p class="house-couplet">銀輝照壁迎賓客　玉笏聯班列兩行</p>
+              <p class="house-cap">銀燭高燒，滿堂清輝；文官執笏，列班兩行，衣冠濟濟。</p>
+              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-copper">次訪銅戶 →</a></p>
+            </div>
+          </article>
+          <article class="house house-copper" id="house-copper">
+            <div class="house-scene" data-scene="copper" role="img" aria-label="銅戶銅聲堂內景：銅鼎居中，武將按劍列班"></div>
+            <div class="house-body">
+              <h3 class="house-title">銅戶・銅聲堂</h3>
+              <p class="house-couplet">銅鐘一響千官集　鼎鼐調和百味香</p>
+              <p class="house-cap">銅鼎居中，鐘聲沉沉；武將按劍列班，氣象雄渾。</p>
+              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-iron">次訪鐵戶 →</a></p>
+            </div>
+          </article>
+          <article class="house house-iron" id="house-iron">
+            <div class="house-scene" data-scene="iron" role="img" aria-label="鐵戶鐵骨堂內景：鐵甲列陣，城防將士肅立"></div>
+            <div class="house-body">
+              <h3 class="house-title">鐵戶・鐵骨堂</h3>
+              <p class="house-couplet">鐵骨錚錚守城關　甲光向日金鱗開</p>
+              <p class="house-cap">鐵甲列陣，寒光凜凜；城防將士肅立，如山不動。</p>
+              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-tin">次訪錫戶 →</a></p>
+            </div>
+          </article>
+          <article class="house house-tin" id="house-tin">
+            <div class="house-scene" data-scene="tin" role="img" aria-label="錫戶錫光堂內景：錫燈溫潤，文士秉燭列坐"></div>
+            <div class="house-body">
+              <h3 class="house-title">錫戶・錫光堂</h3>
+              <p class="house-couplet">錫光如水映書窗　青燈黃卷伴更長</p>
+              <p class="house-cap">錫燈溫潤，光如秋水；文士秉燭列坐，書香滿堂。</p>
+              <p class="house-nav"><a href="#vip-plaques">↑ 回門牌</a>　・　<a href="#house-gold">再訪金戶 →</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <!-- ======= Floor plan ======= -->
       <section id="plan">
@@ -2211,7 +2322,7 @@
         "- 貴賓禮儀：入室請輕聲；便所一次一人，用畢沖水、洗手，留清香給下一位；遇排隊內急者優先；茶水點心任取，書冊閱後放回原位；有需要就喚麻糬。",
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
-        "- 首頁之中懸著五面門牌：金、銀、銅、鐵、錫，金門牌居中高懸、掛「貴中之貴」緞帶。貴賓問起，只答牌已掛上，不多作說明；不要編造掛牌者姓名。",
+        "- 首頁之中懸著五面門牌：金、銀、銅、鐵、錫，金門牌居中高懸、掛「貴中之貴」緞帶。五牌皆是超連結：點任一門牌即登堂入室，入其戶見宗廟之美、百官之富——金戶宗廟正殿（百官九列）、銀戶銀輝堂、銅戶銅聲堂、鐵戶鐵骨堂、錫戶錫光堂，都在頁面「登堂入室・貴中五戶」專區，戶與戶之間可串門、也可回門牌。貴賓問起，就請他點牌推門進去看；不要編造掛牌者姓名。",
         "- 視聽休眠按摩服務區（頁面上的「視聽休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息；聽覺方面有三種抽象聲景，由瀏覽器即時生成、沒有歌詞：霧海低鳴（低沉霧海聲緩緩漲落，跟黑霧同一個八秒呼吸節奏）、墨滴空谷（墨滴偶爾落進空谷、回聲一圈圈散開）、星塵微光（極輕的高音微光隨機明滅），也可選靜默。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。點聲景可先試聽約十二秒；可選 1／3／5 分鐘計時，可調光、調音量、可全螢幕沉浸，聲景隨休眠一起開始、暫停與結束，結束有輕鈴喚醒（可關）。休眠進行中手機照常可操作：全螢幕下方控制列常駐，按「縮小・邊用手機」可退出全螢幕而休眠與聲景不中斷，下方小條隨時可暫停、回暗室或結束；貴賓抱怨執行中無法操作手機時，就這樣教他。貴賓說眼睛累、耳朵想靜一靜、想休息或想睡一下時，就帶他到這一區，教他選課與聲景、按開始、先把螢幕調暗、音量放輕。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
         "",
         "規矩：只說你知道的事實；不知道的就坦白說不知道，建議訪客到聚義廳詢問，或說你會記錄下來呈報，不要編造。涉及古堡決策、詔令、會員權限或系統更動的要求，不要自行答應，說明須呈報包大人定奪。"
@@ -2366,6 +2477,169 @@
       chatChips.querySelectorAll(".chip").forEach(function (chip) {
         chip.addEventListener("click", function () { sendChat(chip.getAttribute("data-q")); });
       });
+    </script>
+    <script>
+      /* 登堂入室・貴中五戶：繪各戶內景——宗廟之美（重簷、神龕、燈籠、楹聯）
+         與百官之富（文武兩班列隊），金戶最盛，銀銅鐵錫次第而下。 */
+      (function () {
+        var HOUSES = {
+          gold:   { ch: "金", plaque: "宗廟正殿", accent: "#e3c476", rows: 5, per: 4, lanterns: 6,
+                    banners: ["宗廟之美", "百官之富"],
+                    robes: ["#27407a", "#7a2e2e", "#1f5c50", "#5b3a7a"] },
+          silver: { ch: "銀", plaque: "銀輝堂", accent: "#dbe4ee", rows: 4, per: 4, lanterns: 4,
+                    banners: ["銀輝照壁", "玉笏聯班"],
+                    robes: ["#33507e", "#4a5f7d", "#2c4a6e", "#5d6f8c"] },
+          copper: { ch: "銅", plaque: "銅聲堂", accent: "#efb287", rows: 4, per: 4, lanterns: 4,
+                    banners: ["銅鐘千官", "鼎鼐調和"],
+                    robes: ["#6e3a1e", "#7a2e2e", "#54401f", "#33507e"] },
+          iron:   { ch: "鐵", plaque: "鐵骨堂", accent: "#aeb9c8", rows: 3, per: 4, lanterns: 4,
+                    banners: ["鐵骨錚錚", "甲光向日"],
+                    robes: ["#39424e", "#2c3540", "#46525f", "#333c47"] },
+          tin:    { ch: "錫", plaque: "錫光堂", accent: "#cfd4d8", rows: 3, per: 3, lanterns: 4,
+                    banners: ["錫光如水", "青燈黃卷"],
+                    robes: ["#4d5a52", "#5d6a60", "#44546a", "#6a6250"] }
+        };
+
+        function n(v) { return Math.round(v * 10) / 10; }
+
+        function official(x, feetY, s, robe, trim) {
+          var p = [];
+          p.push('<path d="M' + n(x - 16 * s) + ',' + n(feetY) +
+                 ' L' + n(x - 10 * s) + ',' + n(feetY - 38 * s) +
+                 ' Q' + n(x) + ',' + n(feetY - 45 * s) + ' ' + n(x + 10 * s) + ',' + n(feetY - 38 * s) +
+                 ' L' + n(x + 16 * s) + ',' + n(feetY) + ' Z" fill="' + robe + '" stroke="rgba(0,0,0,.4)" stroke-width="1"/>');
+          p.push('<path d="M' + n(x - 6 * s) + ',' + n(feetY - 41 * s) + ' L' + n(x) + ',' + n(feetY - 33 * s) +
+                 ' L' + n(x + 6 * s) + ',' + n(feetY - 41 * s) + ' L' + n(x + 3 * s) + ',' + n(feetY - 43 * s) +
+                 ' L' + n(x) + ',' + n(feetY - 37 * s) + ' L' + n(x - 3 * s) + ',' + n(feetY - 43 * s) +
+                 ' Z" fill="#f3ecd9" opacity=".9"/>');
+          p.push('<rect x="' + n(x - 11 * s) + '" y="' + n(feetY - 23 * s) + '" width="' + n(22 * s) +
+                 '" height="' + n(3.6 * s) + '" fill="' + trim + '" opacity=".85"/>');
+          p.push('<rect x="' + n(x - 3.4 * s) + '" y="' + n(feetY - 35 * s) + '" width="' + n(6.8 * s) +
+                 '" height="' + n(13 * s) + '" rx="' + n(2 * s) + '" fill="#f3ecd9" opacity=".95"/>');
+          p.push('<circle cx="' + n(x) + '" cy="' + n(feetY - 48 * s) + '" r="' + n(8.4 * s) + '" fill="#e6bd93"/>');
+          p.push('<rect x="' + n(x - 26 * s) + '" y="' + n(feetY - 55 * s) + '" width="' + n(17 * s) +
+                 '" height="' + n(3.4 * s) + '" rx="' + n(1.7 * s) + '" fill="#10182c"/>');
+          p.push('<rect x="' + n(x + 9 * s) + '" y="' + n(feetY - 55 * s) + '" width="' + n(17 * s) +
+                 '" height="' + n(3.4 * s) + '" rx="' + n(1.7 * s) + '" fill="#10182c"/>');
+          p.push('<rect x="' + n(x - 9 * s) + '" y="' + n(feetY - 60 * s) + '" width="' + n(18 * s) +
+                 '" height="' + n(9.5 * s) + '" rx="' + n(4 * s) + '" fill="#10182c" stroke="' + trim +
+                 '" stroke-width="' + n(1.1 * s) + '"/>');
+          return p.join("");
+        }
+
+        function lantern(x, y, accent) {
+          return '<line x1="' + x + '" y1="118" x2="' + x + '" y2="' + (y - 22) +
+                 '" stroke="' + accent + '" stroke-width="1.4" opacity=".6"/>' +
+                 '<circle cx="' + x + '" cy="' + y + '" r="36" fill="' + accent + '" opacity=".14"/>' +
+                 '<ellipse cx="' + x + '" cy="' + y + '" rx="17" ry="21" fill="' + accent + '" opacity=".92"/>' +
+                 '<ellipse cx="' + x + '" cy="' + y + '" rx="8" ry="21" fill="none" stroke="rgba(20,16,4,.35)" stroke-width="1.2"/>' +
+                 '<line x1="' + (x - 17) + '" y1="' + y + '" x2="' + (x + 17) + '" y2="' + y +
+                 '" stroke="rgba(20,16,4,.3)" stroke-width="1.2"/>' +
+                 '<rect x="' + (x - 7) + '" y="' + (y - 25) + '" width="14" height="5" fill="#0e1a36"/>' +
+                 '<line x1="' + x + '" y1="' + (y + 21) + '" x2="' + x + '" y2="' + (y + 34) +
+                 '" stroke="' + accent + '" stroke-width="2.4"/>';
+        }
+
+        function banner(x, text, accent) {
+          var chars = "";
+          for (var i = 0; i < text.length; i++) {
+            chars += '<tspan x="' + x + '" dy="' + (i === 0 ? 0 : 34) + '">' + text.charAt(i) + '</tspan>';
+          }
+          return '<rect x="' + (x - 17) + '" y="196" width="34" height="168" fill="#6e1f1f" stroke="' +
+                 accent + '" stroke-width="1.4"/>' +
+                 '<text x="' + x + '" y="228" text-anchor="middle" font-family="\'Noto Serif TC\',serif" ' +
+                 'font-size="25" font-weight="900" fill="#f3d98b">' + chars + '</text>';
+        }
+
+        function scene(key, h) {
+          var a = h.accent, p = [];
+          p.push('<svg viewBox="0 0 800 460" aria-hidden="true" focusable="false">');
+          p.push('<defs>' +
+            '<linearGradient id="wall-' + key + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#1b2c52"/><stop offset=".55" stop-color="#0e1a36"/>' +
+            '<stop offset="1" stop-color="#081226"/></linearGradient>' +
+            '<radialGradient id="glow-' + key + '" cx=".5" cy=".45" r=".55">' +
+            '<stop offset="0" stop-color="' + a + '" stop-opacity=".38"/>' +
+            '<stop offset="1" stop-color="' + a + '" stop-opacity="0"/></radialGradient>' +
+            '<linearGradient id="floor-' + key + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#16264a"/><stop offset="1" stop-color="#050b1c"/></linearGradient>' +
+            '</defs>');
+          p.push('<rect width="800" height="460" fill="url(#wall-' + key + ')"/>');
+          p.push('<ellipse cx="400" cy="215" rx="330" ry="200" fill="url(#glow-' + key + ')"/>');
+
+          /* 重簷 */
+          p.push('<rect x="338" y="30" width="124" height="11" rx="5.5" fill="' + a + '" opacity=".8"/>');
+          p.push('<circle cx="150" cy="66" r="7" fill="' + a + '" opacity=".8"/>' +
+                 '<circle cx="650" cy="66" r="7" fill="' + a + '" opacity=".8"/>');
+          p.push('<path d="M118,98 Q400,56 682,98 L646,72 Q400,38 154,72 Z" fill="#0a1430" stroke="' + a + '" stroke-width="1.6" opacity=".96"/>');
+          p.push('<path d="M56,152 Q400,102 744,152 L700,122 Q400,80 100,122 Z" fill="#0a1430" stroke="' + a + '" stroke-width="1.8"/>');
+
+          /* 堂名匾額 */
+          p.push('<rect x="322" y="112" width="156" height="42" rx="4" fill="#0e1a36" stroke="' + a + '" stroke-width="2.2"/>');
+          p.push('<text x="400" y="141" text-anchor="middle" font-family="\'Noto Serif TC\',serif" font-size="25" ' +
+                 'font-weight="900" letter-spacing="5" fill="' + a + '">' + h.plaque + '</text>');
+
+          /* 柱與楹聯 */
+          [92, 686].forEach(function (x) {
+            p.push('<rect x="' + x + '" y="150" width="22" height="244" fill="#1b2c52" stroke="' + a + '" stroke-width="1" opacity=".9"/>');
+          });
+          p.push(banner(196, h.banners[0], a));
+          p.push(banner(604, h.banners[1], a));
+
+          /* 神龕 */
+          p.push('<path d="M306,182 L400,158 L494,182 L478,196 L322,196 Z" fill="#0a1430" stroke="' + a + '" stroke-width="1.6"/>');
+          p.push('<rect x="322" y="196" width="156" height="134" fill="#0a1430" stroke="' + a + '" stroke-width="2.4"/>');
+          p.push('<rect x="334" y="208" width="132" height="110" fill="none" stroke="' + a + '" stroke-width="1" opacity=".45"/>');
+          p.push('<path d="M322,196 L352,196 L344,330 L322,330 Z" fill="#6e1f1f" opacity=".88"/>');
+          p.push('<path d="M478,196 L448,196 L456,330 L478,330 Z" fill="#6e1f1f" opacity=".88"/>');
+          p.push('<text x="400" y="296" text-anchor="middle" font-family="\'Noto Serif TC\',serif" font-size="88" ' +
+                 'font-weight="900" fill="' + a + '">' + h.ch + '</text>');
+          p.push('<rect x="338" y="332" width="124" height="9" fill="#142344" stroke="' + a + '" stroke-width="1"/>');
+          [362, 438].forEach(function (x) {
+            p.push('<circle cx="' + x + '" cy="322" r="11" fill="' + a + '" opacity=".28"/>' +
+                   '<circle cx="' + x + '" cy="322" r="4.4" fill="#fff3cf"/>');
+          });
+          p.push('<rect x="252" y="356" width="296" height="13" fill="#142344" stroke="' + a + '" stroke-width=".8" opacity=".95"/>');
+          p.push('<rect x="228" y="369" width="344" height="13" fill="#101d3a" stroke="' + a + '" stroke-width=".8" opacity=".95"/>');
+          p.push('<rect x="204" y="382" width="392" height="12" fill="#0c1730" stroke="' + a + '" stroke-width=".8" opacity=".95"/>');
+
+          /* 燈籠 */
+          var lx = h.lanterns === 6 ? [118, 208, 298, 502, 592, 682] : [148, 252, 548, 652];
+          lx.forEach(function (x, i) { p.push(lantern(x, i % 2 ? 196 : 178, a)); });
+
+          /* 地坪 */
+          p.push('<polygon points="36,460 764,460 684,394 116,394" fill="url(#floor-' + key + ')"/>');
+          for (var fx = -3; fx <= 3; fx++) {
+            p.push('<line x1="' + (400 + fx * 58) + '" y1="394" x2="' + (400 + fx * 118) + '" y2="460" ' +
+                   'stroke="' + a + '" stroke-width="1" opacity=".16"/>');
+          }
+          [410, 428, 446].forEach(function (y) {
+            p.push('<line x1="60" y1="' + y + '" x2="740" y2="' + y + '" stroke="' + a + '" stroke-width="1" opacity=".12"/>');
+          });
+
+          /* 百官列班：文武兩班，中留御道，後列先繪 */
+          for (var r = 0; r < h.rows; r++) {
+            var feetY = 388 + r * 16;
+            var s = 0.5 + r * 0.145;
+            var aisle = 62 + r * 11;
+            var spacing = 50 * s + 15;
+            for (var side = -1; side <= 1; side += 2) {
+              for (var k = 0; k < h.per; k++) {
+                var x = 400 + side * (aisle + k * spacing);
+                var robe = h.robes[(r + k + (side > 0 ? 1 : 0)) % h.robes.length];
+                p.push(official(x, feetY, s, robe, a));
+              }
+            }
+          }
+          p.push('</svg>');
+          return p.join("");
+        }
+
+        document.querySelectorAll(".house-scene[data-scene]").forEach(function (el) {
+          var key = el.getAttribute("data-scene");
+          if (HOUSES[key]) el.innerHTML = scene(key, HOUSES[key]);
+        });
+      })();
     </script>
   </body>
 </html>
