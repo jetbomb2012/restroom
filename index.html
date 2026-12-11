@@ -358,20 +358,60 @@
         background: rgba(201, 162, 74, .16);
       }
       .sleep-progress { height: 100%; width: 0; background: var(--gold-bright); transition: width .3s linear; }
-      .sleep-stage-controls {
-        position: absolute; right: 14px; bottom: 16px;
-        display: flex; gap: 8px;
-        opacity: 0; pointer-events: none; transition: opacity .35s ease;
+      /* 沉浸時控制列常駐畫面下方、大按鈕，不靠 hover、不自動消失，
+         手機上隨時摸得到：暫停、縮小邊用手機、結束、退出。 */
+      .sleep-stage-controls { display: none; }
+      .sleep-zone.immersive .sleep-stage-controls {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        padding: 34px 14px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: linear-gradient(180deg, rgba(2,3,6,0), rgba(2,3,6,.88) 42%);
+      }
+      .sleep-stage-hint {
+        flex: 1 1 100%; margin: 0; text-align: center;
+        font-size: 14px; letter-spacing: .08em; color: rgba(232, 223, 200, .82);
       }
       .sleep-stage-controls button {
-        min-height: 44px; padding: 8px 16px; border-radius: 999px;
-        border: 1px solid rgba(201, 162, 74, .55);
-        background: rgba(4, 6, 12, .72); color: #f0e9d6;
-        font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+        flex: 1 1 140px; max-width: 230px;
+        min-height: 56px; padding: 10px 14px; border-radius: 999px;
+        border: 1px solid rgba(201, 162, 74, .7);
+        background: rgba(10, 14, 26, .92); color: #f0e9d6;
+        font-family: inherit; font-size: 16.5px; font-weight: 700; cursor: pointer;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
       }
-      .sleep-zone.immersive .sleep-stage:hover .sleep-stage-controls,
-      .sleep-zone.immersive .sleep-stage:focus-within .sleep-stage-controls,
-      .sleep-zone.immersive.show-controls .sleep-stage-controls { opacity: 1; pointer-events: auto; }
+      .sleep-stage-controls button:active { background: rgba(201, 162, 74, .35); }
+      .sleep-stage-controls button:disabled { opacity: .38; cursor: default; }
+      .sleep-zone.immersive .sleep-guide { bottom: clamp(168px, 24%, 220px); }
+      .sleep-zone.immersive .sleep-progress-track { bottom: auto; top: 0; height: 4px; z-index: 3; }
+
+      /* 縮小模式：休眠照跑、聲景照播，手機照常操作（捲頁、聊天、切換其他事） */
+      .sleep-mini {
+        position: fixed; left: 12px; right: 12px; z-index: 90;
+        bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        max-width: 640px; margin: 0 auto;
+        display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+        padding: 12px 14px; border-radius: 16px;
+        background: rgba(8, 18, 38, .96); color: #f0e9d6;
+        border: 1px solid rgba(201, 162, 74, .75);
+        box-shadow: 0 16px 40px rgba(0,0,0,.5);
+      }
+      .sleep-mini.show { display: flex; }
+      .sleep-mini-text {
+        flex: 1 1 150px; margin: 0; font-size: 15.5px; font-weight: 700;
+        letter-spacing: .04em; font-variant-numeric: tabular-nums;
+      }
+      .sleep-mini button {
+        flex: 0 1 auto; min-height: 52px; padding: 9px 18px; border-radius: 999px;
+        border: 1px solid rgba(201, 162, 74, .7);
+        background: rgba(255,255,255,.06); color: #f0e9d6;
+        font-family: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      .sleep-mini button:active { background: rgba(201, 162, 74, .35); }
+      @media (max-width: 560px) {
+        .sleep-mini-text { flex: 1 1 100%; }
+        .sleep-mini button { flex: 1 1 0; padding: 9px 8px; }
+      }
 
       .sleep-controls {
         padding: 20px 22px 22px; display: grid; gap: 15px;
@@ -413,7 +453,7 @@
       .sleep-zone.immersive .sleep-desc,
       .sleep-zone.immersive .sleep-steps,
       .sleep-zone.immersive .sleep-note { display: none; }
-      /* 沉浸時整列控制藏起，只留黑畫面；暫停／退出在畫面右下，點一下畫面就出現 */
+      /* 沉浸時設定列藏起，只留黑畫面與下方常駐控制列，手機不被鎖住 */
       .sleep-zone.immersive .sleep-controls { display: none; }
 
 
@@ -1281,7 +1321,10 @@
             <p class="sleep-clock" id="sleepClock">03:00</p>
             <p class="sleep-guide" id="sleepGuide" aria-hidden="true">選一門課與聲景，按下開始，眼睛交給黑暗</p>
             <div class="sleep-stage-controls">
+              <p class="sleep-stage-hint">休眠中也可操作手機——按「縮小」，休眠與聲景繼續，畫面還給您</p>
               <button type="button" id="sleepStageBtn">開始休眠</button>
+              <button type="button" id="sleepMiniBtn">縮小・邊用手機</button>
+              <button type="button" id="sleepStageEndBtn">結束</button>
               <button type="button" id="sleepExitBtn">退出沉浸</button>
             </div>
             <div class="sleep-progress-track" aria-hidden="true"><div class="sleep-progress" id="sleepProgress"></div></div>
@@ -1335,8 +1378,14 @@
               <div class="sleep-step"><b>貳 ・ 跟著黑霧呼吸</b><span>不用用力看，目光停在暗處，聽聲景緩緩流動，眉心與肩膀一起鬆開。</span></div>
               <div class="sleep-step"><b>參 ・ 結束後遠望</b><span>輕鈴響後慢慢睜眼，看向最遠的地方一會兒，再回座。</span></div>
             </div>
-            <p class="sleep-note">全程無閃爍、無強光，亮度還可再往左調暗；聲景由瀏覽器即時生成，音量請先調小再慢慢加。覺得不適就停下來閉眼休息；這裡是放鬆體驗，不是醫療治療。</p>
+            <p class="sleep-note">全程無閃爍、無強光，亮度還可再往左調暗；聲景由瀏覽器即時生成，音量請先調小再慢慢加。休眠進行中想操作手機，不必結束：全螢幕時按下方「縮小・邊用手機」，或直接捲動頁面，休眠與聲景都會繼續，下方小條隨時可暫停、回暗室或結束。覺得不適就停下來閉眼休息；這裡是放鬆體驗，不是醫療治療。</p>
           </div>
+        </div>
+        <div class="sleep-mini" id="sleepMini" role="group" aria-label="休眠進行中控制">
+          <p class="sleep-mini-text" id="sleepMiniText">◐ 休眠進行中</p>
+          <button type="button" id="sleepMiniPauseBtn">暫停</button>
+          <button type="button" id="sleepMiniOpenBtn">回暗室</button>
+          <button type="button" id="sleepMiniEndBtn">結束</button>
         </div>
       </section>
 
@@ -1556,6 +1605,13 @@
         var endBtn = document.getElementById("sleepEndBtn");
         var fullBtn = document.getElementById("sleepFullBtn");
         var exitBtn = document.getElementById("sleepExitBtn");
+        var miniBtn = document.getElementById("sleepMiniBtn");
+        var stageEndBtn = document.getElementById("sleepStageEndBtn");
+        var miniBar = document.getElementById("sleepMini");
+        var miniText = document.getElementById("sleepMiniText");
+        var miniPauseBtn = document.getElementById("sleepMiniPauseBtn");
+        var miniOpenBtn = document.getElementById("sleepMiniOpenBtn");
+        var miniEndBtn = document.getElementById("sleepMiniEndBtn");
         var dimInput = document.getElementById("sleepDim");
         var soundBtn = document.getElementById("sleepSoundBtn");
         var volInput = document.getElementById("sleepVol");
@@ -1593,7 +1649,6 @@
         var immersive = false;
         var wasFullscreen = false;
         var visible = true;
-        var hideTimer = null;
         var W = 0, H = 0;
 
         var stars = [];
@@ -1726,6 +1781,14 @@
           }, 500);
         }
 
+        function updateMini() {
+          var active = (state === "running" || state === "paused");
+          miniBar.classList.toggle("show", active && !immersive);
+          miniText.textContent = "◐ " + MODES[mode].name
+            + (scape !== "off" ? "・" + SCAPES[scape].name : "")
+            + " " + fmt(remainingSec) + (state === "paused" ? "（已暫停）" : "");
+          miniPauseBtn.textContent = state === "paused" ? "繼續" : "暫停";
+        }
         function refreshButtons() {
           var label = state === "running" ? "暫停休眠"
                     : state === "paused" ? "繼續休眠"
@@ -1733,7 +1796,9 @@
           startBtn.textContent = "◐ " + label;
           stageBtn.textContent = label;
           endBtn.disabled = (state === "idle" || state === "done");
+          stageEndBtn.disabled = (state === "idle" || state === "done");
           minBtns.forEach(function (b) { b.disabled = (state === "running" || state === "paused"); });
+          updateMini();
         }
 
         function bell() {
@@ -1912,6 +1977,7 @@
           remainingSec = Math.max(0, (endAt - Date.now()) / 1000);
           updateClock();
           progressEl.style.width = ((1 - remainingSec / durationSec) * 100) + "%";
+          updateMini();
           var idx = Math.floor((durationSec - remainingSec) / 11) % PHRASES.length;
           if (idx !== phraseIdx) { phraseIdx = idx; setGuide(PHRASES[idx]); }
           if (remainingSec <= 0) complete();
@@ -1923,7 +1989,7 @@
           state = "running";
           clearPreview();
           if (scape !== "off") startScape(scape); else stopScape(0.8);
-          statusEl.textContent = "休眠進行中——" + MODES[mode].name + (scape !== "off" ? "＋" + SCAPES[scape].name : "") + "，" + fmt(durationSec) + "。放下手機，眼睛與耳朵一起交給黑暗。";
+          statusEl.textContent = "休眠進行中——" + MODES[mode].name + (scape !== "off" ? "＋" + SCAPES[scape].name : "") + "，" + fmt(durationSec) + "。想操作手機不必結束，捲動頁面或按縮小，休眠與聲景都會繼續。";
           tick();
           tickTimer = setInterval(tick, 200);
           refreshButtons();
@@ -1992,6 +2058,7 @@
             descEl.textContent = MODES[mode].desc;
             clearBlack();
             if (reduced || state === "paused") drawStatic();
+            updateMini();
             if (state === "running") statusEl.textContent = "已換成" + MODES[mode].name + "，還剩 " + fmt(remainingSec) + "，繼續放鬆。";
           });
         });
@@ -2021,6 +2088,7 @@
             scapeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
             scapeDescEl.textContent = SCAPES[scape].desc + ((state === "idle" || state === "done") ? "點聲景可先試聽。" : "");
             updateTag();
+            updateMini();
             if (state === "running") {
               if (scape === "off") stopScape(1.2); else startScape(scape);
               statusEl.textContent = scape === "off"
@@ -2050,16 +2118,11 @@
         });
 
         function resizeSoon() { requestAnimationFrame(resize); setTimeout(resize, 350); }
-        function showStageControls() {
-          zone.classList.add("show-controls");
-          if (hideTimer) clearTimeout(hideTimer);
-          hideTimer = setTimeout(function () { zone.classList.remove("show-controls"); }, 3500);
-        }
         function enterImmersive() {
           immersive = true;
           zone.classList.add("immersive");
           document.body.style.overflow = "hidden";
-          showStageControls();
+          updateMini();
           resizeSoon();
           if (zone.requestFullscreen) {
             try {
@@ -2074,14 +2137,37 @@
           wasFullscreen = false;
           zone.classList.remove("immersive", "show-controls");
           document.body.style.overflow = "";
+          updateMini();
           resizeSoon();
         }
-        fullBtn.addEventListener("click", enterImmersive);
-        exitBtn.addEventListener("click", function () {
+        function exitImmersive() {
           if (document.fullscreenElement) {
             var pr = document.exitFullscreen();
             if (pr && pr.catch) pr.catch(leaveImmersive);
+            /* fullscreenchange 也會呼叫 leaveImmersive；先同步一次，縮小條立刻出現 */
+            setTimeout(function () { if (immersive && !document.fullscreenElement) leaveImmersive(); }, 60);
           } else leaveImmersive();
+        }
+        fullBtn.addEventListener("click", enterImmersive);
+        exitBtn.addEventListener("click", exitImmersive);
+        /* 縮小：退出全螢幕、把手機還給貴賓，休眠與聲景不中斷 */
+        miniBtn.addEventListener("click", function () {
+          exitImmersive();
+          if (state === "running") {
+            statusEl.textContent = "已縮小——休眠與聲景繼續中，還剩 " + fmt(remainingSec) + "。手機照常操作，下方小條可隨時暫停、回暗室或結束。";
+          }
+        });
+        stageEndBtn.addEventListener("click", function () { endSession(); exitImmersive(); });
+        miniPauseBtn.addEventListener("click", startPause);
+        miniEndBtn.addEventListener("click", endSession);
+        miniOpenBtn.addEventListener("click", function () {
+          zone.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        });
+        /* 切去操作其他 App 再回來：計時以結束時刻為準自動校正，聲景接著播 */
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden || state !== "running") return;
+          if (actx && actx.state === "suspended") actx.resume();
+          tick();
         });
         document.addEventListener("fullscreenchange", function () {
           if (!document.fullscreenElement && immersive && wasFullscreen) leaveImmersive();
@@ -2090,12 +2176,7 @@
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && immersive && !document.fullscreenElement) leaveImmersive();
         });
-        stage.addEventListener("click", function (e) {
-          if (!immersive) return;
-          if (e.target.closest && e.target.closest("button")) return;
-          if (zone.classList.contains("show-controls")) zone.classList.remove("show-controls");
-          else showStageControls();
-        });
+        /* 控制列常駐，不再點畫面切換顯示——手機上不會找不到按鈕 */
 
         if (reduced) {
           statusEl.textContent = "偵測到減少動態設定：畫面改為靜止黑抽象，計時、引導與聲景照常。按下開始即可。";
@@ -2131,7 +2212,7 @@
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
         "- 首頁之中懸著五面門牌：金、銀、銅、鐵、錫，金門牌居中高懸、掛「貴中之貴」緞帶。貴賓問起，只答牌已掛上，不多作說明；不要編造掛牌者姓名。",
-        "- 視聽休眠按摩服務區（頁面上的「視聽休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息；聽覺方面有三種抽象聲景，由瀏覽器即時生成、沒有歌詞：霧海低鳴（低沉霧海聲緩緩漲落，跟黑霧同一個八秒呼吸節奏）、墨滴空谷（墨滴偶爾落進空谷、回聲一圈圈散開）、星塵微光（極輕的高音微光隨機明滅），也可選靜默。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。點聲景可先試聽約十二秒；可選 1／3／5 分鐘計時，可調光、調音量、可全螢幕沉浸，聲景隨休眠一起開始、暫停與結束，結束有輕鈴喚醒（可關）。貴賓說眼睛累、耳朵想靜一靜、想休息或想睡一下時，就帶他到這一區，教他選課與聲景、按開始、先把螢幕調暗、音量放輕。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
+        "- 視聽休眠按摩服務區（頁面上的「視聽休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息；聽覺方面有三種抽象聲景，由瀏覽器即時生成、沒有歌詞：霧海低鳴（低沉霧海聲緩緩漲落，跟黑霧同一個八秒呼吸節奏）、墨滴空谷（墨滴偶爾落進空谷、回聲一圈圈散開）、星塵微光（極輕的高音微光隨機明滅），也可選靜默。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。點聲景可先試聽約十二秒；可選 1／3／5 分鐘計時，可調光、調音量、可全螢幕沉浸，聲景隨休眠一起開始、暫停與結束，結束有輕鈴喚醒（可關）。休眠進行中手機照常可操作：全螢幕下方控制列常駐，按「縮小・邊用手機」可退出全螢幕而休眠與聲景不中斷，下方小條隨時可暫停、回暗室或結束；貴賓抱怨執行中無法操作手機時，就這樣教他。貴賓說眼睛累、耳朵想靜一靜、想休息或想睡一下時，就帶他到這一區，教他選課與聲景、按開始、先把螢幕調暗、音量放輕。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
         "",
         "規矩：只說你知道的事實；不知道的就坦白說不知道，建議訪客到聚義廳詢問，或說你會記錄下來呈報，不要編造。涉及古堡決策、詔令、會員權限或系統更動的要求，不要自行答應，說明須呈報包大人定奪。"
       ].join("\n");
