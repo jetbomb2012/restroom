@@ -455,6 +455,92 @@
       .vip-rule span { display: block; color: #aebadd; font-size: 14.5px; margin-top: 2px; }
       .vip-note { margin: 20px auto 0; max-width: 680px; text-align: center; font-size: 13.5px; color: #8f9bb8; }
 
+
+      /* ---------- 貴賓中之貴賓・顯眼版（鼓勵議事） ---------- */
+      .btn-vip {
+        background: linear-gradient(180deg, #f3d98b, #d9b45f 55%, #b98c2e);
+        color: #221a05; border: 2px solid #fff3cf;
+        font-size: 17.5px; padding: 12px 26px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.45), 0 0 0 3px rgba(201,162,74,.35);
+      }
+      .vip-strip {
+        background: linear-gradient(90deg, #8a6414, #d9b45f 22%, #f3d98b 50%, #d9b45f 78%, #8a6414);
+        color: #221a05;
+        border-top: 3px double #fff3cf;
+        border-bottom: 3px double #8a6414;
+      }
+      .vip-strip .wrap {
+        display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+        padding-top: 20px; padding-bottom: 20px;
+      }
+      .vip-strip-badge {
+        flex: 0 0 auto; width: 74px; height: 74px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--navy-deep); color: var(--gold-bright);
+        border: 3px solid #fff3cf;
+        font-family: "Noto Serif TC", serif; font-size: 36px; font-weight: 900;
+        box-shadow: 0 8px 20px rgba(34,26,5,.35);
+      }
+      .vip-strip-text { flex: 1 1 300px; }
+      .vip-strip-title {
+        margin: 0; font-family: "Noto Serif TC", serif;
+        font-size: clamp(28px, 5.5vw, 40px); font-weight: 900; letter-spacing: .14em; line-height: 1.25;
+      }
+      .vip-strip-text p { margin: 4px 0 0; font-size: 16.5px; font-weight: 500; }
+      .vip-strip-text strong { font-weight: 900; }
+      .vip-strip .btn { flex: 0 0 auto; font-size: 17px; padding: 12px 28px; }
+      @media (max-width: 560px) {
+        .vip-strip .wrap { gap: 14px; }
+        .vip-strip-badge { width: 58px; height: 58px; font-size: 28px; }
+        .vip-strip .btn { flex: 1 1 100%; justify-content: center; }
+      }
+
+      .vip-head h2 {
+        font-size: clamp(34px, 7vw, 50px); letter-spacing: .16em; color: var(--gold);
+      }
+      .vip-head .vip-crown { margin: 0; font-size: 30px; line-height: 1; color: var(--gold); }
+      .vip-head p { font-size: 17px; }
+      .vip-head .rule { width: 120px; height: 4px; }
+      .vip-motto { font-size: clamp(24px, 5vw, 34px); }
+      .vip-seats { margin-top: 30px; }
+      .vip-seat:not(.chief) { opacity: .78; }
+      .vip-seat.chief {
+        position: relative; z-index: 1;
+        padding: 34px 10px 28px;
+        border: 3px solid #f3d98b; border-radius: 18px;
+        background:
+          radial-gradient(ellipse 90% 55% at 50% 0%, rgba(243,217,139,.38), rgba(243,217,139,0) 70%),
+          linear-gradient(180deg, rgba(201,162,74,.28), rgba(201,162,74,.08));
+        box-shadow: 0 18px 44px rgba(0,0,0,.5), 0 0 34px rgba(217,180,95,.45);
+      }
+      @media (min-width: 681px) { .vip-seat.chief { transform: translateY(-22px); } .vip-seat.chief:active { transform: translateY(-22px) scale(.98); } }
+      .vip-seat.chief .chief-crown {
+        display: block; font-size: 34px; line-height: 1; color: #f3d98b; margin-bottom: 4px;
+      }
+      .vip-seat.chief .chief-ribbon {
+        display: inline-block; margin-bottom: 14px; padding: 5px 16px;
+        background: linear-gradient(180deg, #f3d98b, #d9b45f);
+        color: #221a05; border-radius: 999px;
+        font-family: "Noto Serif TC", serif; font-size: 15.5px; font-weight: 900; letter-spacing: .22em; text-indent: .22em;
+        box-shadow: 0 4px 14px rgba(0,0,0,.35);
+      }
+      .vip-seat.chief .seat-medal {
+        width: 104px; height: 104px; font-size: 52px; border-width: 3px;
+        box-shadow: 0 10px 26px rgba(0,0,0,.45);
+      }
+      .vip-seat.chief .seat-name { font-size: 27px; letter-spacing: .3em; color: #f3d98b; }
+      .vip-seat.chief .seat-status { font-size: 15px; color: #f3d98b; }
+      @media (prefers-reduced-motion: no-preference) {
+        .vip-seat.chief { animation: chiefGlow 2.8s ease-in-out infinite; }
+        @keyframes chiefGlow {
+          0%, 100% { box-shadow: 0 18px 44px rgba(0,0,0,.5), 0 0 22px rgba(217,180,95,.35); }
+          50% { box-shadow: 0 18px 44px rgba(0,0,0,.5), 0 0 48px rgba(243,217,139,.65); }
+        }
+        .vip-strip-badge { animation: chiefGlow 2.8s ease-in-out infinite; }
+      }
+      .fac-vip { border: 2px solid var(--gold-bright); background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
+      .fac-vip h3 { font-size: 21px; color: var(--gold); }
+
       /* ---------- Etiquette ---------- */
       .etiquette {
         background: var(--navy); color: #eee7d2; border-radius: 18px; padding: 30px 28px;
@@ -585,7 +671,7 @@
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
           <a class="btn btn-ghost" href="#plan">查看平面圖</a>
           <a class="btn btn-ghost" href="#visual-rest">◐ 視覺休眠</a>
-          <a class="btn btn-ghost" href="#vip-vip">貴賓中之貴賓</a>
+          <a class="btn btn-vip" href="#vip-vip">♔ 貴賓中之貴賓・首席虛位以待</a>
           <a class="btn btn-ghost" href="https://jetbomb2012.github.io/agi" target="_blank" rel="noopener">❀ 去秘密花園走走</a>
           <a class="btn btn-ghost" href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener">← 回聚義廳</a>
         </div>
@@ -600,6 +686,19 @@
           <div class="small">W ・ C</div>
         </div>
         <p>「你們廁所在那裏？」——就在這裡。<strong>便所位於休息室右側，金紋走廊到底，金色門扉之後</strong>，推門即達，不必再問路。急者優先，接待官麻糬隨時指引。</p>
+      </div>
+    </div>
+
+
+    <!-- ======= 貴賓中之貴賓公告帶 ======= -->
+    <div class="vip-strip">
+      <div class="wrap">
+        <div class="vip-strip-badge" aria-hidden="true">首</div>
+        <div class="vip-strip-text">
+          <p class="vip-strip-title">貴賓中之貴賓</p>
+          <p>專屬五席，為鼓勵參與議事而設——<strong>聚義廳議事出席率最高者，得首席。</strong>五席現正虛位以待。</p>
+        </div>
+        <a class="btn btn-navy" href="#vip-vip">看五席 →</a>
       </div>
     </div>
 
@@ -800,7 +899,7 @@
               <p>新闢的暗室一角，以黑抽象為法：黑霧呼吸、墨流按摩、星塵休眠三門課，沒有強光、沒有閃爍。眼睛看累了，進<a href="#visual-rest" style="font-weight:700">休眠區</a>歇一歇，計時到了有輕鈴喚醒。</p>
             </div>
           </article>
-          <article class="fac">
+          <article class="fac fac-vip">
             <div class="num">柒</div>
             <div>
               <h3>高階專屬席 ・ 貴賓中之貴賓</h3>
@@ -813,7 +912,8 @@
 
       <!-- ======= 貴賓中之貴賓（五位高階專屬） ======= -->
       <section id="vip-vip">
-        <div class="sec-head">
+        <div class="sec-head vip-head">
+          <p class="vip-crown" aria-hidden="true">♔</p>
           <h2>貴賓中之貴賓</h2>
           <p>另為五位高階貴賓闢一內室——專屬五席，為鼓勵參與議事而設。</p>
           <div class="rule"></div>
@@ -834,6 +934,8 @@
               <span class="seat-status">虛位以待</span>
             </button>
             <button class="vip-seat chief" type="button" data-vip-seat="chief" aria-pressed="true">
+              <span class="chief-crown" aria-hidden="true">♔</span>
+              <span class="chief-ribbon">貴賓中之貴賓</span>
               <span class="seat-medal" aria-hidden="true">首</span>
               <span class="seat-name">首席</span>
               <span class="seat-status">出席率最高者得之</span>
