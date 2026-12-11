@@ -224,6 +224,38 @@
         background: var(--bg-soft);
       }
 
+      /* ---------- Poem wall (便所詩牆) ---------- */
+      .poem-wall {
+        margin: 0 0 26px;
+        background: var(--navy-deep);
+        color: #f0e9d6;
+        border: 3px double var(--gold-bright);
+        border-radius: 12px;
+        padding: 26px 22px 22px;
+        text-align: center;
+        box-shadow: inset 0 0 0 1px rgba(201,162,74,.35);
+      }
+      .poem-wall .pw-label { margin: 0 0 4px; font-size: 13px; letter-spacing: .42em; color: #cfc39f; }
+      .poem-wall h4 { margin: 0 0 2px; font-family: "Noto Serif TC", serif; font-size: 26px; font-weight: 900; letter-spacing: .22em; color: var(--gold-bright); }
+      .poem-wall .pw-author { margin: 0 0 14px; font-size: 14px; letter-spacing: .3em; color: #aebadd; }
+      .poem-wall .pw-text { margin: 0; font-family: "Noto Serif TC", serif; font-size: clamp(19px, 3.4vw, 24px); font-weight: 700; line-height: 1.9; letter-spacing: .08em; }
+      .poem-wall .pw-note { margin: 14px 0 0; font-size: 13.5px; color: #b9c2d8; }
+
+      /* ---------- Poetry corner (閱讀角・詩文集) ---------- */
+      .poem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 900px) { .poem-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 560px) { .poem-grid { grid-template-columns: 1fr; } }
+      .poem-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 22px 20px 20px; box-shadow: var(--shadow); text-align: center;
+      }
+      .poem-card h3 { margin: 0 0 2px; font-size: 21px; letter-spacing: .14em; }
+      .poem-card .p-author { margin: 0 0 12px; font-size: 13.5px; letter-spacing: .24em; color: var(--gold); font-weight: 700; }
+      .poem-card .p-text { margin: 0; font-family: "Noto Serif TC", serif; font-size: 17.5px; line-height: 2; letter-spacing: .06em; }
+      .poem-card .p-text span { display: block; }
+      .poetry-note { margin: 18px auto 0; max-width: 640px; text-align: center; color: var(--ink-soft); font-size: 15px; }
+      .poetry-note a { font-weight: 700; }
+
       /* ---------- Etiquette ---------- */
       .etiquette {
         background: var(--navy); color: #eee7d2; border-radius: 18px; padding: 30px 28px;
@@ -425,7 +457,7 @@
           </div>
           <div class="plan-detail" aria-live="polite">
             <h3 id="roomTitle">便所</h3>
-            <p id="roomDesc">全室最重要的房間。大理石牆面、金框圓鏡、白瓷御座居中而設——出休息室沿金紋走廊右轉到底即達，專為內急的貴賓而開。</p>
+            <p id="roomDesc">全室最重要的房間。大理石牆面、金框圓鏡、白瓷御座居中而設，牆上還掛著曹操的〈短歌行〉——出休息室沿金紋走廊右轉到底即達，專為內急的貴賓而開。</p>
             <p class="hint">提示：點平面圖上的房間，這裡會換上該區的介紹。</p>
           </div>
         </div>
@@ -444,6 +476,14 @@
           <div class="wc-body">
             <h3>金扉之後，別有洞天</h3>
             <p class="lede">白大理石襯金紋，深藍鑲板環抱，白瓷御座居中而設，壁燈暖光如燭。進門先聞花香，出門神清氣爽——這不是廁所，這是貴賓的解憂閣。</p>
+
+            <div class="poem-wall" aria-label="便所牆上掛詩：短歌行">
+              <p class="pw-label">牆 上 掛 詩</p>
+              <h4>短歌行</h4>
+              <p class="pw-author">漢 ・ 曹 操</p>
+              <p class="pw-text">對酒當歌，人生幾何？<br />譬如朝露，去日苦多。</p>
+              <p class="pw-note">便所牆上也掛詩——坐下來抬頭可見，解憂之餘，添一點文學情境。想多讀幾首，閱讀角另設有詩文集小角落。</p>
+            </div>
 
             <ul class="amenities">
               <li><span class="dot">◆</span><div><b>白瓷御座</b><br /><span>溫座免治，久坐不冰，起身自動沖水</span></div></li>
@@ -529,7 +569,7 @@
             <div class="num">參</div>
             <div>
               <h3>閱讀角</h3>
-              <p>整牆書櫃，從古堡詔令到《古堡 VS 塔羅電子書》都在架上。挑一本，窩進窗邊的位置，時間會走得慢一點。</p>
+              <p>整牆書櫃，從古堡詔令到《古堡 VS 塔羅電子書》都在架上。小書架上另設一格<a href="#poetry" style="font-weight:700">詩文集</a>，收了靜夜思、春曉、登鸛雀樓等六首短詩。挑一本，窩進窗邊的位置，時間會走得慢一點。</p>
             </div>
           </article>
           <article class="fac">
@@ -540,6 +580,48 @@
             </div>
           </article>
         </div>
+      </section>
+
+      <!-- ======= Poetry corner ======= -->
+      <section id="poetry">
+        <div class="sec-head">
+          <h2>閱讀角 ・ 詩文集</h2>
+          <p>閱讀角的小書架上，專設一格詩文集——都是短的、常見的，坐下來就能唸完一首。</p>
+          <div class="rule"></div>
+        </div>
+        <div class="poem-grid">
+          <article class="poem-card">
+            <h3>靜夜思</h3>
+            <p class="p-author">唐 ・ 李白</p>
+            <p class="p-text"><span>床前明月光，疑是地上霜。</span><span>舉頭望明月，低頭思故鄉。</span></p>
+          </article>
+          <article class="poem-card">
+            <h3>春曉</h3>
+            <p class="p-author">唐 ・ 孟浩然</p>
+            <p class="p-text"><span>春眠不覺曉，處處聞啼鳥。</span><span>夜來風雨聲，花落知多少。</span></p>
+          </article>
+          <article class="poem-card">
+            <h3>登鸛雀樓</h3>
+            <p class="p-author">唐 ・ 王之渙</p>
+            <p class="p-text"><span>白日依山盡，黃河入海流。</span><span>欲窮千里目，更上一層樓。</span></p>
+          </article>
+          <article class="poem-card">
+            <h3>相思</h3>
+            <p class="p-author">唐 ・ 王維</p>
+            <p class="p-text"><span>紅豆生南國，春來發幾枝。</span><span>願君多采擷，此物最相思。</span></p>
+          </article>
+          <article class="poem-card">
+            <h3>江雪</h3>
+            <p class="p-author">唐 ・ 柳宗元</p>
+            <p class="p-text"><span>千山鳥飛絕，萬徑人蹤滅。</span><span>孤舟蓑笠翁，獨釣寒江雪。</span></p>
+          </article>
+          <article class="poem-card">
+            <h3>詠鵝</h3>
+            <p class="p-author">唐 ・ 駱賓王</p>
+            <p class="p-text"><span>鵝，鵝，鵝，曲項向天歌。</span><span>白毛浮綠水，紅掌撥清波。</span></p>
+          </article>
+        </div>
+        <p class="poetry-note">便所牆上另掛曹操〈短歌行〉，見<a href="#wc">御用便所</a>。想聽人唸，點右下角找麻糬——詩在哪裡、詩怎麼唸，他都說得出來。</p>
       </section>
 
       <!-- ======= Secret garden ======= -->
@@ -618,6 +700,8 @@
         <button class="chip" type="button" data-q="休息室有什麼設施？">休息室有什麼設施？</button>
         <button class="chip" type="button" data-q="貴賓禮儀有哪些？">貴賓禮儀有哪些？</button>
         <button class="chip" type="button" data-q="古堡花園在哪裡？">古堡花園在哪裡？</button>
+        <button class="chip" type="button" data-q="便所牆上掛什麼詩？">便所牆上掛什麼詩？</button>
+        <button class="chip" type="button" data-q="唸一首靜夜思給我聽">唸一首靜夜思</button>
       </div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="輸入訊息，Enter 送出" autocomplete="off" maxlength="500" aria-label="輸入訊息" />
@@ -629,10 +713,10 @@
       /* ---------- Floor plan ---------- */
       var rooms = {
         hall:     { title: "休息大廳", desc: "深藍絲絨扶手椅環著大理石壁爐，爐火終年不熄。議事累了來這裡靠一靠，是聚義廳裡最暖的一角。" },
-        reading:  { title: "閱讀角", desc: "整牆書櫃，古堡詔令與《古堡 VS 塔羅電子書》都在架上。挑一本窩進窗邊，時間會走得慢一點。" },
+        reading:  { title: "閱讀角", desc: "整牆書櫃，古堡詔令與《古堡 VS 塔羅電子書》都在架上。小書架另設詩文集一格，收靜夜思、春曉、登鸛雀樓、相思、江雪、詠鵝六首短詩。挑一本窩進窗邊，時間會走得慢一點。" },
         tea:      { title: "茶水吧", desc: "金壺瓷杯一字排開，茶葉、方糖、瓷罐點心任取。招呼麻糬一聲，熱茶就送到手邊。" },
         corridor: { title: "觀景長廊", desc: "石拱長窗望出去是古堡塔樓與晚霞。散步放空都好——走到長廊盡頭，就是便所與盥洗台。" },
-        wc:       { title: "便所", desc: "全室最重要的房間。大理石牆面、金框圓鏡、白瓷御座居中而設——出休息室沿金紋走廊右轉到底即達，專為內急的貴賓而開。" },
+        wc:       { title: "便所", desc: "全室最重要的房間。大理石牆面、金框圓鏡、白瓷御座居中而設，牆上還掛著曹操的〈短歌行〉——出休息室沿金紋走廊右轉到底即達，專為內急的貴賓而開。" },
         wash:     { title: "盥洗台", desc: "便所旁的大理石洗手台，溫水隨開隨有，金框圓鏡前整理儀容，體面地走回大廳。" }
       };
       var roomTitle = document.getElementById("roomTitle");
@@ -725,8 +809,17 @@
         "請用繁體中文、親切有禮的語氣回答，簡潔扼要（通常不超過 150 字），不要用過多格式符號。",
         "",
         "你知道的事實：",
-        "- 這裡是古堡聚義廳附設的貴賓休息室，設施有：休息大廳（深藍絲絨扶手椅、大理石壁爐，爐火終年不熄）、茶水吧（金壺瓷杯，茶葉、方糖、瓷罐點心任取）、閱讀角（整牆書櫃，有《古堡 VS 塔羅電子書》）、觀景長廊（石拱長窗望向古堡塔樓與晚霞）。",
+        "- 這裡是古堡聚義廳附設的貴賓休息室，設施有：休息大廳（深藍絲絨扶手椅、大理石壁爐，爐火終年不熄）、茶水吧（金壺瓷杯，茶葉、方糖、瓷罐點心任取）、閱讀角（整牆書櫃，有《古堡 VS 塔羅電子書》，小書架另設詩文集一格）、觀景長廊（石拱長窗望向古堡塔樓與晚霞）。",
         "- 便所（御用便所）是本室重點：位於休息室右側，沿金紋走廊走到盡頭，金色門扉之後，推門即達。設備有白瓷御座（溫座免治、自動沖水）、金柄沖水（大水小水雙段）、金框圓鏡、捲筒毛巾、鮮花香氛、大理石洗手台（溫水、檀香洗手液）。便所一次一人。",
+        "- 便所牆上掛著一首詩：曹操〈短歌行〉，就掛在便所裡面的牆上，坐下來抬頭可見。全文（節錄掛牆部分）：「對酒當歌，人生幾何？譬如朝露，去日苦多。」貴賓問起便所的詩、牆上掛什麼，帶他看這一首；他想聽，你就照原文唸給他聽。",
+        "- 閱讀角的小書架上設有「詩文集」小角落（頁面上的「閱讀角・詩文集」專區），收了六首短詩，貴賓問起詩文集在哪、有哪些詩，就這樣帶路並逐字唸出全文：",
+        "  〈靜夜思〉唐・李白：「床前明月光，疑是地上霜。舉頭望明月，低頭思故鄉。」",
+        "  〈春曉〉唐・孟浩然：「春眠不覺曉，處處聞啼鳥。夜來風雨聲，花落知多少。」",
+        "  〈登鸛雀樓〉唐・王之渙：「白日依山盡，黃河入海流。欲窮千里目，更上一層樓。」",
+        "  〈相思〉唐・王維：「紅豆生南國，春來發幾枝。願君多采擷，此物最相思。」",
+        "  〈江雪〉唐・柳宗元：「千山鳥飛絕，萬徑人蹤滅。孤舟蓑笠翁，獨釣寒江雪。」",
+        "  〈詠鵝〉唐・駱賓王：「鵝，鵝，鵝，曲項向天歌。白毛浮綠水，紅掌撥清波。」",
+        "- 唸詩時務必照上面原文一字不差，不要改字、不要增刪、不要自己續寫；貴賓只說「唸首詩」沒指定哪首時，可先推便所牆上的〈短歌行〉，或問他想聽哪一首。",
         "- 貴賓禮儀：入室請輕聲；便所一次一人，用畢沖水、洗手，留清香給下一位；遇排隊內急者優先；茶水點心任取，書冊閱後放回原位；有需要就喚麻糬。",
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
