@@ -307,47 +307,6 @@
       .etiquette li { margin: 8px 0; }
       .etiquette li::marker { color: var(--gold-bright); font-weight: 700; }
 
-      /* ---------- 酒令籤 ---------- */
-      var lots = [
-        { name: "飛花令", text: "說一句帶「花」字的詩句。接不上來，就替在座諸位斟一杯茶。" },
-        { name: "對酒當歌令", text: "把便所牆上〈短歌行〉的頭四句唸出來——「對酒當歌，人生幾何？譬如朝露，去日苦多。」唸得有氣勢者勝。" },
-        { name: "明月令", text: "說一句帶「月」字的詩。李白的月、蘇軾的月，古人的月亮隨你借。" },
-        { name: "敬酒令", text: "起身向在座諸位說一句吉祥話，先乾為敬——以茶代酒，心意不打折。" },
-        { name: "典故令", text: "講一個與酒有關的典故：煮酒論英雄、杯酒釋兵權、貴妃醉酒，任選其一，講得生動者勝。" },
-        { name: "背詩令", text: "到閱讀角詩文集裡挑一首，完整背出來。背不出，就把六首唸一遍再回來。" },
-        { name: "名酒令", text: "說出三款中國名酒的名字與產地——酒單上四款，答案全在眼前，說錯才好笑。" },
-        { name: "笑令", text: "講一件自己做過的趣事。逗不笑大家，就再抽一支籤，直到笑聲出來為止。" }
-      ];
-      var lotBtn = document.getElementById("lotBtn");
-      var lotSlip = document.getElementById("lotSlip");
-      var lotName = document.getElementById("lotName");
-      var lotText = document.getElementById("lotText");
-      var lotDrawing = false;
-      var lastLot = -1;
-      var lotNums = "一二三四五六七八";
-      lotBtn.addEventListener("click", function () {
-        if (lotDrawing) return;
-        lotDrawing = true;
-        lotBtn.disabled = true;
-        lotBtn.textContent = "籤筒搖晃中…";
-        lotSlip.classList.remove("reveal");
-        lotSlip.classList.add("drawing");
-        lotName.textContent = "……";
-        lotText.textContent = "籤筒沙沙作響，好籤馬上就來。";
-        setTimeout(function () {
-          var i;
-          do { i = Math.floor(Math.random() * lots.length); } while (lots.length > 1 && i === lastLot);
-          lastLot = i;
-          lotName.textContent = "第" + lotNums[i] + "籤 ・ " + lots[i].name;
-          lotText.textContent = lots[i].text;
-          lotSlip.classList.remove("drawing");
-          lotSlip.classList.add("reveal");
-          lotBtn.disabled = false;
-          lotBtn.textContent = "🍶 再抽一支";
-          lotDrawing = false;
-        }, 780);
-      });
-
       /* ---------- 麻糬 AI chat ---------- */
       .chat-fab {
         position: fixed; right: 18px; z-index: 60;
@@ -951,6 +910,47 @@
         doorSign.classList.toggle("busy", occupied);
         doorText.textContent = occupied ? "使用中 ・ 請稍候" : "空閒中 ・ 請進";
         occupyBtn.textContent = occupied ? "我出來了（掛空閒）" : "我進去了（掛使用中）";
+      });
+
+      /* ---------- 酒令籤（抽酒令籤） ---------- */
+      var lots = [
+        { name: "飛花令", text: "說一句帶「花」字的詩句。接不上來，就替在座諸位斟一杯茶。" },
+        { name: "對酒當歌令", text: "把便所牆上〈短歌行〉的頭四句唸出來——「對酒當歌，人生幾何？譬如朝露，去日苦多。」唸得有氣勢者勝。" },
+        { name: "明月令", text: "說一句帶「月」字的詩。李白的月、蘇軾的月，古人的月亮隨你借。" },
+        { name: "敬酒令", text: "起身向在座諸位說一句吉祥話，先乾為敬——以茶代酒，心意不打折。" },
+        { name: "典故令", text: "講一個與酒有關的典故：煮酒論英雄、杯酒釋兵權、貴妃醉酒，任選其一，講得生動者勝。" },
+        { name: "背詩令", text: "到閱讀角詩文集裡挑一首，完整背出來。背不出，就把六首唸一遍再回來。" },
+        { name: "名酒令", text: "說出三款中國名酒的名字與產地——酒單上四款，答案全在眼前，說錯才好笑。" },
+        { name: "笑令", text: "講一件自己做過的趣事。逗不笑大家，就再抽一支籤，直到笑聲出來為止。" }
+      ];
+      var lotBtn = document.getElementById("lotBtn");
+      var lotSlip = document.getElementById("lotSlip");
+      var lotName = document.getElementById("lotName");
+      var lotText = document.getElementById("lotText");
+      var lotDrawing = false;
+      var lastLot = -1;
+      var lotNums = "一二三四五六七八";
+      lotBtn.addEventListener("click", function () {
+        if (lotDrawing) return;
+        lotDrawing = true;
+        lotBtn.disabled = true;
+        lotBtn.textContent = "籤筒搖晃中…";
+        lotSlip.classList.remove("reveal");
+        lotSlip.classList.add("drawing");
+        lotName.textContent = "……";
+        lotText.textContent = "籤筒沙沙作響，好籤馬上就來。";
+        setTimeout(function () {
+          var i;
+          do { i = Math.floor(Math.random() * lots.length); } while (lots.length > 1 && i === lastLot);
+          lastLot = i;
+          lotName.textContent = "第" + lotNums[i] + "籤 ・ " + lots[i].name;
+          lotText.textContent = lots[i].text;
+          lotSlip.classList.remove("drawing");
+          lotSlip.classList.add("reveal");
+          lotBtn.disabled = false;
+          lotBtn.textContent = "🍶 再抽一支";
+          lotDrawing = false;
+        }, 780);
       });
 
       /* ---------- 麻糬 AI chat ---------- */
