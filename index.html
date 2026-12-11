@@ -297,6 +297,99 @@
       .poetry-note { margin: 18px auto 0; max-width: 640px; text-align: center; color: var(--ink-soft); font-size: 15px; }
       .poetry-note a { font-weight: 700; }
 
+
+      /* ---------- Visual sleep massage (視覺休眠按摩服務區・黑抽象) ---------- */
+      .sleep-zone {
+        background: #020306; color: #e8dfc8;
+        border: 1px solid rgba(201, 162, 74, .45); border-radius: 18px;
+        overflow: hidden; box-shadow: var(--shadow);
+      }
+      .sleep-stage { position: relative; aspect-ratio: 16 / 9; background: #020306; overflow: hidden; }
+      @media (max-width: 560px) { .sleep-stage { aspect-ratio: 3 / 4; max-height: 72vh; } }
+      .sleep-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .sleep-tag {
+        position: absolute; top: 16px; left: 20px; margin: 0;
+        font-size: 13px; letter-spacing: .34em; color: rgba(207, 195, 159, .75);
+      }
+      .sleep-clock {
+        position: absolute; top: 12px; right: 20px; margin: 0;
+        font-family: "Noto Serif TC", serif; font-size: 22px; font-weight: 700;
+        letter-spacing: .12em; color: rgba(232, 223, 200, .85);
+        font-variant-numeric: tabular-nums;
+      }
+      .sleep-guide {
+        position: absolute; left: 0; right: 0; bottom: clamp(72px, 12%, 110px);
+        margin: 0; padding: 0 24px; text-align: center;
+        font-family: "Noto Serif TC", serif;
+        font-size: clamp(19px, 3.6vw, 27px); font-weight: 700; letter-spacing: .14em;
+        color: rgba(240, 233, 214, .88); text-shadow: 0 2px 18px rgba(0,0,0,.9);
+        transition: opacity .9s ease; pointer-events: none;
+      }
+      .sleep-guide.fading { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) { .sleep-guide { transition: none; } }
+      .sleep-progress-track {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+        background: rgba(201, 162, 74, .16);
+      }
+      .sleep-progress { height: 100%; width: 0; background: var(--gold-bright); transition: width .3s linear; }
+      .sleep-stage-controls {
+        position: absolute; right: 14px; bottom: 16px;
+        display: flex; gap: 8px;
+        opacity: 0; pointer-events: none; transition: opacity .35s ease;
+      }
+      .sleep-stage-controls button {
+        min-height: 44px; padding: 8px 16px; border-radius: 999px;
+        border: 1px solid rgba(201, 162, 74, .55);
+        background: rgba(4, 6, 12, .72); color: #f0e9d6;
+        font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+      }
+      .sleep-zone.immersive .sleep-stage:hover .sleep-stage-controls,
+      .sleep-zone.immersive .sleep-stage:focus-within .sleep-stage-controls,
+      .sleep-zone.immersive.show-controls .sleep-stage-controls { opacity: 1; pointer-events: auto; }
+
+      .sleep-controls {
+        padding: 20px 22px 22px; display: grid; gap: 15px;
+        border-top: 1px solid rgba(201, 162, 74, .25); background: #05070d;
+      }
+      .sleep-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .sleep-label {
+        flex: 0 0 58px; font-family: "Noto Serif TC", serif;
+        font-size: 14.5px; font-weight: 700; letter-spacing: .26em; color: var(--gold-bright);
+      }
+      .sleep-seg {
+        min-height: 44px; padding: 8px 18px; border-radius: 999px;
+        border: 1px solid rgba(201, 162, 74, .5); background: transparent;
+        color: #d8d2bd; font-family: inherit; font-size: 15.5px; cursor: pointer;
+        transition: background .15s ease, color .15s ease;
+      }
+      .sleep-seg[aria-pressed="true"] {
+        background: linear-gradient(180deg, #d9b45f, #b98c2e);
+        border-color: #e9cd85; color: #221a05; font-weight: 700;
+      }
+      .sleep-seg:disabled { opacity: .38; cursor: default; }
+      .sleep-desc { margin: 0; color: #aebadd; font-size: 15px; }
+      .sleep-dim { flex: 1 1 140px; min-width: 120px; accent-color: var(--gold-bright); height: 44px; }
+      .btn-sleep-ghost { background: rgba(255,255,255,.04); color: #f0e9d6; border-color: rgba(201,162,74,.55); }
+      .btn-sleep-ghost:disabled { opacity: .38; cursor: default; }
+      .sleep-status { margin: 0; color: #cfc39f; font-size: 15px; }
+      .sleep-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 680px) { .sleep-steps { grid-template-columns: 1fr; gap: 10px; } }
+      .sleep-step { border-top: 1px solid rgba(201, 162, 74, .3); padding-top: 10px; }
+      .sleep-step b { font-family: "Noto Serif TC", serif; letter-spacing: .12em; color: var(--gold-bright); }
+      .sleep-step span { display: block; color: #aebadd; font-size: 14.5px; margin-top: 2px; }
+      .sleep-note { margin: 0; font-size: 13.5px; color: #8f9bb8; }
+
+      .sleep-zone.immersive {
+        position: fixed; inset: 0; z-index: 120; border-radius: 0; border: none;
+        display: flex; flex-direction: column;
+      }
+      .sleep-zone.immersive .sleep-stage { flex: 1; aspect-ratio: auto; max-height: none; min-height: 0; }
+      .sleep-zone.immersive .sleep-desc,
+      .sleep-zone.immersive .sleep-steps,
+      .sleep-zone.immersive .sleep-note { display: none; }
+      /* 沉浸時整列控制藏起，只留黑畫面；暫停／退出在畫面右下，點一下畫面就出現 */
+      .sleep-zone.immersive .sleep-controls { display: none; }
+
       /* ---------- Etiquette ---------- */
       .etiquette {
         background: var(--navy); color: #eee7d2; border-radius: 18px; padding: 30px 28px;
@@ -426,6 +519,7 @@
         <div class="hero-actions">
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
           <a class="btn btn-ghost" href="#plan">查看平面圖</a>
+          <a class="btn btn-ghost" href="#visual-rest">◐ 視覺休眠</a>
           <a class="btn btn-ghost" href="https://jetbomb2012.github.io/agi" target="_blank" rel="noopener">❀ 去秘密花園走走</a>
           <a class="btn btn-ghost" href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener">← 回聚義廳</a>
         </div>
@@ -633,6 +727,13 @@
               <p>就在茶水吧旁邊。四款中國名酒陳列——杜康、女兒紅、竹葉青、杏花村汾酒，還能抽一支<a href="#bar" style="font-weight:700">酒令籤</a>行令助興。酒是展示與氛圍，真要開席備酒，須呈報包大人定奪。</p>
             </div>
           </article>
+          <article class="fac">
+            <div class="num">陸</div>
+            <div>
+              <h3>視覺休眠按摩服務區</h3>
+              <p>新闢的暗室一角，以黑抽象為法：黑霧呼吸、墨流按摩、星塵休眠三門課，沒有強光、沒有閃爍。眼睛看累了，進<a href="#visual-rest" style="font-weight:700">休眠區</a>歇一歇，計時到了有輕鈴喚醒。</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -756,6 +857,67 @@
         </div>
       </section>
 
+
+      <!-- ======= 視覺休眠按摩服務區（黑抽象） ======= -->
+      <section id="visual-rest">
+        <div class="sec-head">
+          <h2>視覺休眠按摩服務區</h2>
+          <p>眼睛看累了，就到這裡歇一歇。以黑為底、抽象為法——沒有強光、沒有閃爍，只有緩緩流動的黑霧與墨影，陪眼睛慢慢鬆下來。</p>
+          <div class="rule"></div>
+        </div>
+
+        <div class="sleep-zone" id="sleepZone">
+          <div class="sleep-stage" id="sleepStage">
+            <canvas id="sleepCanvas" role="img" aria-label="黑抽象畫面：深藍黑霧、墨影或星塵在純黑底上緩緩流動"></canvas>
+            <p class="sleep-tag" id="sleepTag">黑抽象 ・ 黑霧呼吸</p>
+            <p class="sleep-clock" id="sleepClock">03:00</p>
+            <p class="sleep-guide" id="sleepGuide" aria-hidden="true">選一門課，按下開始，眼睛交給黑暗</p>
+            <div class="sleep-stage-controls">
+              <button type="button" id="sleepStageBtn">開始休眠</button>
+              <button type="button" id="sleepExitBtn">退出沉浸</button>
+            </div>
+            <div class="sleep-progress-track" aria-hidden="true"><div class="sleep-progress" id="sleepProgress"></div></div>
+          </div>
+
+          <div class="sleep-controls">
+            <div class="sleep-row" role="group" aria-label="選擇課程">
+              <span class="sleep-label">課程</span>
+              <button class="sleep-seg" type="button" data-sleep-mode="breath" aria-pressed="true">黑霧呼吸</button>
+              <button class="sleep-seg" type="button" data-sleep-mode="ink" aria-pressed="false">墨流按摩</button>
+              <button class="sleep-seg" type="button" data-sleep-mode="stars" aria-pressed="false">星塵休眠</button>
+            </div>
+            <p class="sleep-desc" id="sleepModeDesc">一團深藍黑霧緩緩脹縮，跟著它的節奏呼吸；眼睛只停在中心，不用追趕任何東西。</p>
+
+            <div class="sleep-row" role="group" aria-label="選擇時長">
+              <span class="sleep-label">時長</span>
+              <button class="sleep-seg" type="button" data-sleep-min="1" aria-pressed="false">1 分鐘</button>
+              <button class="sleep-seg" type="button" data-sleep-min="3" aria-pressed="true">3 分鐘</button>
+              <button class="sleep-seg" type="button" data-sleep-min="5" aria-pressed="false">5 分鐘</button>
+            </div>
+
+            <div class="sleep-row">
+              <label class="sleep-label" for="sleepDim">調光</label>
+              <input class="sleep-dim" id="sleepDim" type="range" min="20" max="100" step="5" value="70" aria-label="抽象畫面亮度，越左越暗" />
+              <button class="sleep-seg" type="button" id="sleepSoundBtn" aria-pressed="true">結束鈴聲：開</button>
+            </div>
+
+            <div class="sleep-row">
+              <button class="btn btn-gold" type="button" id="sleepStartBtn">◐ 開始休眠</button>
+              <button class="btn btn-sleep-ghost" type="button" id="sleepFullBtn">全螢幕沉浸</button>
+              <button class="btn btn-sleep-ghost" type="button" id="sleepEndBtn" disabled>結束</button>
+            </div>
+            <p class="sleep-status" id="sleepStatus" aria-live="polite">尚未開始——建議先把手機或螢幕亮度也調低一點，黑才夠黑。</p>
+
+            <div class="sleep-steps">
+              <div class="sleep-step"><b>壹 ・ 調暗螢幕</b><span>亮度調低、通知先放一邊，給眼睛一間暗室。</span></div>
+              <div class="sleep-step"><b>貳 ・ 跟著黑霧呼吸</b><span>不用用力看，目光放鬆地停在暗處，眉心與肩膀一起鬆開。</span></div>
+              <div class="sleep-step"><b>參 ・ 結束後遠望</b><span>輕鈴響後慢慢睜眼，看向最遠的地方一會兒，再回座。</span></div>
+            </div>
+            <p class="sleep-note">全程無閃爍、無強光，亮度還可再往左調暗。覺得眼睛不適就停下來閉眼休息；這裡是放鬆體驗，不是醫療治療。</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ======= Etiquette ======= -->
       <section id="etiquette">
         <div class="etiquette">
@@ -766,6 +928,7 @@
             <li>若遇排隊，內急者優先——這是本室第一禮讓。</li>
             <li>茶水點心任取，書冊閱後請放回原位。</li>
             <li>酒水吧的酒是陳列展示，淺酌行令只在籤上；真要備辦酒肉開席，先呈報包大人定奪。</li>
+            <li>視覺休眠按摩區請輕聲慢行，手機調暗；眼睛不適就先停下來休息。</li>
             <li>有任何需要，喚接待官麻糬，隨叫隨到。</li>
           </ol>
         </div>
@@ -813,6 +976,7 @@
         <button class="chip" type="button" data-q="便所牆上掛什麼詩？">便所牆上掛什麼詩？</button>
         <button class="chip" type="button" data-q="唸一首靜夜思給我聽">唸一首靜夜思</button>
         <button class="chip" type="button" data-q="酒水吧有什麼酒？">酒水吧有什麼酒？</button>
+        <button class="chip" type="button" data-q="視覺休眠按摩區怎麼用？">視覺休眠按摩區怎麼用？</button>
       </div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="輸入訊息，Enter 送出" autocomplete="off" maxlength="500" aria-label="輸入訊息" />
@@ -953,6 +1117,375 @@
         }, 780);
       });
 
+      /* ---------- 視覺休眠按摩服務區（黑抽象） ---------- */
+      (function () {
+        var zone = document.getElementById("sleepZone");
+        var stage = document.getElementById("sleepStage");
+        var canvas = document.getElementById("sleepCanvas");
+        var ctx = canvas.getContext("2d");
+        var tagEl = document.getElementById("sleepTag");
+        var clockEl = document.getElementById("sleepClock");
+        var guideEl = document.getElementById("sleepGuide");
+        var progressEl = document.getElementById("sleepProgress");
+        var descEl = document.getElementById("sleepModeDesc");
+        var statusEl = document.getElementById("sleepStatus");
+        var startBtn = document.getElementById("sleepStartBtn");
+        var stageBtn = document.getElementById("sleepStageBtn");
+        var endBtn = document.getElementById("sleepEndBtn");
+        var fullBtn = document.getElementById("sleepFullBtn");
+        var exitBtn = document.getElementById("sleepExitBtn");
+        var dimInput = document.getElementById("sleepDim");
+        var soundBtn = document.getElementById("sleepSoundBtn");
+        var modeBtns = zone.querySelectorAll("[data-sleep-mode]");
+        var minBtns = zone.querySelectorAll("[data-sleep-min]");
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var MODES = {
+          breath: { name: "黑霧呼吸", desc: "一團深藍黑霧緩緩脹縮，跟著它的節奏呼吸；眼睛只停在中心，不用追趕任何東西。" },
+          ink:    { name: "墨流按摩", desc: "幾道墨影在黑水裡慢慢流動，目光輕輕跟著走，像替眼球做一場慢按摩。" },
+          stars:  { name: "星塵休眠", desc: "極暗的星塵緩緩明滅，適合閉眼前的最後一程——越看越靜，越靜越睏。" }
+        };
+        var PHRASES = [
+          "跟著黑霧，慢慢吸氣",
+          "慢慢吐氣，肩膀放下",
+          "輕輕眨眼，讓眼皮休息",
+          "閉上眼睛三秒，再緩緩睜開",
+          "看向最暗的地方，不用用力看",
+          "眉心鬆開，下顎也放鬆",
+          "什麼都不想，只陪著黑暗"
+        ];
+
+        var mode = "breath";
+        var state = "idle";
+        var durationSec = 180;
+        var remainingSec = durationSec;
+        var endAt = 0;
+        var tickTimer = null;
+        var phraseIdx = -1;
+        var guideTimer = null;
+        var soundOn = true;
+        var immersive = false;
+        var wasFullscreen = false;
+        var visible = true;
+        var hideTimer = null;
+        var W = 0, H = 0;
+
+        var stars = [];
+        for (var i = 0; i < 120; i++) {
+          stars.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.7,
+                       phase: Math.random() * Math.PI * 2, tw: 0.25 + Math.random() * 0.5,
+                       drift: 0.4 + Math.random() * 0.8 });
+        }
+
+        function scale() { return Number(dimInput.value) / 100; }
+        function clearBlack() { ctx.fillStyle = "#020306"; ctx.fillRect(0, 0, W, H); }
+
+        function blob(x, y, r, rgb, alpha) {
+          var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, "rgba(" + rgb + "," + alpha + ")");
+          g.addColorStop(1, "rgba(" + rgb + ",0)");
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        function drawBreath(t, sc) {
+          var cx = W / 2, cy = H * 0.46, base = Math.min(W, H);
+          blob(W * (0.18 + 0.03 * Math.sin(t * 0.11)), H * (0.3 + 0.04 * Math.cos(t * 0.09)), base * 0.42, "70,86,130", 0.14 * sc);
+          blob(W * (0.84 + 0.03 * Math.cos(t * 0.08)), H * (0.68 + 0.04 * Math.sin(t * 0.1)), base * 0.38, "90,78,48", 0.12 * sc);
+          var breath = (Math.sin(t * Math.PI * 2 / 8 - Math.PI / 2) + 1) / 2;
+          var radius = base * (0.17 + 0.11 * breath);
+          blob(cx, cy, radius * 2.3, "96,118,170", 0.34 * sc);
+          blob(cx, cy, radius, "150,170,215", 0.16 * sc);
+          for (var k = 0; k < 3; k++) {
+            var phase = ((t / 8) + k / 3) % 1;
+            ctx.strokeStyle = "rgba(201,162,74," + ((1 - phase) * 0.26 * sc) + ")";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(cx, cy, base * (0.19 + 0.36 * phase), 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.fillStyle = "rgba(227,196,118," + (0.55 * sc) + ")";
+          ctx.beginPath(); ctx.arc(cx, cy, 2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        function ribbonPath(idx, t) {
+          var baseY = H * (0.2 + 0.15 * idx);
+          var amp = H * (0.045 + 0.012 * idx);
+          ctx.beginPath();
+          for (var x = -20; x <= W + 20; x += 14) {
+            var y = baseY
+              + Math.sin(x * 0.006 + t * (0.22 + 0.06 * idx) + idx * 1.7) * amp
+              + Math.sin(x * 0.0024 - t * 0.15 + idx) * amp * 0.7;
+            if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+        }
+
+        function drawInk(t, sc) {
+          var colors = ["201,162,74", "125,146,196", "91,111,158", "216,203,166", "70,86,130"];
+          ctx.lineCap = "round";
+          for (var k = 0; k < colors.length; k++) {
+            ribbonPath(k, t);
+            ctx.strokeStyle = "rgba(" + colors[k] + "," + (0.055 * sc) + ")";
+            ctx.lineWidth = 34 - k * 3;
+            ctx.stroke();
+            ribbonPath(k, t);
+            ctx.strokeStyle = "rgba(" + colors[k] + "," + (0.2 * sc) + ")";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          blob(W * (0.5 + 0.16 * Math.sin(t * 0.07)), H * 0.5, Math.min(W, H) * 0.5, "60,74,118", 0.1 * sc);
+        }
+
+        function drawStars(t, sc) {
+          var base = Math.min(W, H);
+          blob(W * (0.3 + 0.05 * Math.sin(t * 0.06)), H * (0.36 + 0.04 * Math.cos(t * 0.05)), base * 0.55, "80,96,150", 0.12 * sc);
+          blob(W * (0.74 + 0.04 * Math.cos(t * 0.05)), H * (0.66 + 0.05 * Math.sin(t * 0.07)), base * 0.46, "120,100,60", 0.09 * sc);
+          for (var k = 0; k < stars.length; k++) {
+            var st = stars[k];
+            var x = ((st.x + t * 0.0016 * st.drift) % 1) * W;
+            var y = st.y * H + Math.sin(t * 0.12 + st.phase) * 4;
+            var a = (0.2 + 0.8 * (Math.sin(t * st.tw + st.phase) * 0.5 + 0.5)) * 0.6 * sc;
+            ctx.fillStyle = "rgba(232,226,205," + a + ")";
+            ctx.beginPath(); ctx.arc(x, y, st.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        function draw(t) {
+          if (!W || !H) return;
+          ctx.fillStyle = "rgba(2,3,6,0.18)";
+          ctx.fillRect(0, 0, W, H);
+          if (mode === "breath") drawBreath(t, scale());
+          else if (mode === "ink") drawInk(t, scale());
+          else drawStars(t, scale());
+        }
+        function drawStatic() { clearBlack(); draw(12.3); draw(12.6); }
+
+        function resize() {
+          var rect = stage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = rect.width; H = rect.height;
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          clearBlack();
+          if (reduced || state === "paused") drawStatic();
+        }
+        window.addEventListener("resize", resize);
+        if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.04 }).observe(zone);
+        }
+        function frame(now) {
+          requestAnimationFrame(frame);
+          if (reduced || state === "paused") return;
+          if (!visible && !immersive) return;
+          draw(now / 1000);
+        }
+        requestAnimationFrame(frame);
+
+        function fmt(sec) {
+          var s = Math.max(0, Math.ceil(sec));
+          var m = Math.floor(s / 60), r = s % 60;
+          return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+        }
+        function updateClock() { clockEl.textContent = fmt(remainingSec); }
+
+        function setGuide(text) {
+          if (guideEl.textContent === text) return;
+          if (reduced) { guideEl.textContent = text; return; }
+          guideEl.classList.add("fading");
+          if (guideTimer) clearTimeout(guideTimer);
+          guideTimer = setTimeout(function () {
+            guideEl.textContent = text;
+            guideEl.classList.remove("fading");
+          }, 500);
+        }
+
+        function refreshButtons() {
+          var label = state === "running" ? "暫停休眠"
+                    : state === "paused" ? "繼續休眠"
+                    : state === "done" ? "再休眠一次" : "開始休眠";
+          startBtn.textContent = "◐ " + label;
+          stageBtn.textContent = label;
+          endBtn.disabled = (state === "idle" || state === "done");
+          minBtns.forEach(function (b) { b.disabled = (state === "running" || state === "paused"); });
+        }
+
+        function bell() {
+          if (!soundOn) return;
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            var ac = new AC();
+            if (ac.state === "suspended") ac.resume();
+            var now = ac.currentTime;
+            [[523.25, 0.045], [1046.5, 0.012]].forEach(function (pair) {
+              var osc = ac.createOscillator(), g = ac.createGain();
+              osc.type = "sine"; osc.frequency.value = pair[0];
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.exponentialRampToValueAtTime(pair[1], now + 0.08);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+              osc.connect(g); g.connect(ac.destination);
+              osc.start(now); osc.stop(now + 2.5);
+            });
+          } catch (e) { /* 鈴聲是加分項 */ }
+        }
+
+        function tick() {
+          remainingSec = Math.max(0, (endAt - Date.now()) / 1000);
+          updateClock();
+          progressEl.style.width = ((1 - remainingSec / durationSec) * 100) + "%";
+          var idx = Math.floor((durationSec - remainingSec) / 11) % PHRASES.length;
+          if (idx !== phraseIdx) { phraseIdx = idx; setGuide(PHRASES[idx]); }
+          if (remainingSec <= 0) complete();
+        }
+        function begin() {
+          remainingSec = durationSec;
+          endAt = Date.now() + durationSec * 1000;
+          phraseIdx = -1;
+          state = "running";
+          statusEl.textContent = "休眠進行中——" + MODES[mode].name + "，" + fmt(durationSec) + "。放下手機，眼睛交給黑暗。";
+          tick();
+          tickTimer = setInterval(tick, 200);
+          refreshButtons();
+        }
+        function complete() {
+          if (tickTimer) clearInterval(tickTimer);
+          tickTimer = null;
+          state = "done";
+          remainingSec = 0;
+          updateClock();
+          progressEl.style.width = "100%";
+          setGuide("慢慢睜開眼睛，看向遠方");
+          statusEl.textContent = "休眠完成。先看向最遠的地方一會兒，再慢慢回座——眼睛謝謝你。";
+          bell();
+          refreshButtons();
+        }
+        function startPause() {
+          if (state === "idle" || state === "done") { begin(); return; }
+          if (state === "running") {
+            remainingSec = Math.max(0, (endAt - Date.now()) / 1000);
+            if (tickTimer) clearInterval(tickTimer);
+            tickTimer = null;
+            state = "paused";
+            statusEl.textContent = "已暫停，停在 " + fmt(remainingSec) + "。眼睛先閉一會兒，想繼續再按繼續。";
+            refreshButtons();
+            return;
+          }
+          if (state === "paused") {
+            endAt = Date.now() + remainingSec * 1000;
+            state = "running";
+            statusEl.textContent = "繼續休眠——" + MODES[mode].name + "，還剩 " + fmt(remainingSec) + "。";
+            tickTimer = setInterval(tick, 200);
+            refreshButtons();
+          }
+        }
+        function endSession() {
+          if (tickTimer) clearInterval(tickTimer);
+          tickTimer = null;
+          state = "idle";
+          remainingSec = durationSec;
+          phraseIdx = -1;
+          updateClock();
+          progressEl.style.width = "0%";
+          setGuide("選一門課，按下開始，眼睛交給黑暗");
+          statusEl.textContent = "已結束。想再歇一會兒，隨時按下開始。";
+          clearBlack();
+          if (reduced) drawStatic();
+          refreshButtons();
+        }
+
+        startBtn.addEventListener("click", startPause);
+        stageBtn.addEventListener("click", startPause);
+        endBtn.addEventListener("click", endSession);
+
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            mode = btn.getAttribute("data-sleep-mode");
+            modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            tagEl.textContent = "黑抽象 ・ " + MODES[mode].name;
+            descEl.textContent = MODES[mode].desc;
+            clearBlack();
+            if (reduced || state === "paused") drawStatic();
+            if (state === "running") statusEl.textContent = "已換成" + MODES[mode].name + "，還剩 " + fmt(remainingSec) + "，繼續放鬆。";
+          });
+        });
+        minBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            durationSec = Number(btn.getAttribute("data-sleep-min")) * 60;
+            minBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            state = "idle";
+            remainingSec = durationSec;
+            updateClock();
+            progressEl.style.width = "0%";
+            statusEl.textContent = "時長設為 " + fmt(durationSec) + "。按下開始，眼睛交給黑暗。";
+            refreshButtons();
+          });
+        });
+        dimInput.addEventListener("input", function () {
+          if (reduced || state === "paused") drawStatic();
+        });
+        soundBtn.addEventListener("click", function () {
+          soundOn = !soundOn;
+          soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+          soundBtn.textContent = "結束鈴聲：" + (soundOn ? "開" : "關");
+        });
+
+        function resizeSoon() { requestAnimationFrame(resize); setTimeout(resize, 350); }
+        function showStageControls() {
+          zone.classList.add("show-controls");
+          if (hideTimer) clearTimeout(hideTimer);
+          hideTimer = setTimeout(function () { zone.classList.remove("show-controls"); }, 3500);
+        }
+        function enterImmersive() {
+          immersive = true;
+          zone.classList.add("immersive");
+          document.body.style.overflow = "hidden";
+          showStageControls();
+          resizeSoon();
+          if (zone.requestFullscreen) {
+            try {
+              var pr = zone.requestFullscreen();
+              wasFullscreen = true;
+              if (pr && pr.catch) pr.catch(function () { wasFullscreen = false; });
+            } catch (e) { wasFullscreen = false; }
+          }
+        }
+        function leaveImmersive() {
+          immersive = false;
+          wasFullscreen = false;
+          zone.classList.remove("immersive", "show-controls");
+          document.body.style.overflow = "";
+          resizeSoon();
+        }
+        fullBtn.addEventListener("click", enterImmersive);
+        exitBtn.addEventListener("click", function () {
+          if (document.fullscreenElement) {
+            var pr = document.exitFullscreen();
+            if (pr && pr.catch) pr.catch(leaveImmersive);
+          } else leaveImmersive();
+        });
+        document.addEventListener("fullscreenchange", function () {
+          if (!document.fullscreenElement && immersive && wasFullscreen) leaveImmersive();
+          else resizeSoon();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && immersive && !document.fullscreenElement) leaveImmersive();
+        });
+        stage.addEventListener("click", function (e) {
+          if (!immersive) return;
+          if (e.target.closest && e.target.closest("button")) return;
+          if (zone.classList.contains("show-controls")) zone.classList.remove("show-controls");
+          else showStageControls();
+        });
+
+        if (reduced) {
+          statusEl.textContent = "偵測到減少動態設定：畫面改為靜止黑抽象，計時與引導照常。按下開始即可。";
+        }
+        updateClock();
+        refreshButtons();
+        resize();
+      })();
+
       /* ---------- 麻糬 AI chat ---------- */
       var CHAT_API = "https://8890.28825252.xyz/v1/chat/completions";
       var CHAT_MODELS_API = "https://8890.28825252.xyz/v1/models";
@@ -978,6 +1511,7 @@
         "- 貴賓禮儀：入室請輕聲；便所一次一人，用畢沖水、洗手，留清香給下一位；遇排隊內急者優先；茶水點心任取，書冊閱後放回原位；有需要就喚麻糬。",
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
+        "- 視覺休眠按摩服務區（頁面上的「視覺休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。可選 1／3／5 分鐘計時，可調光、可全螢幕沉浸，結束有輕鈴喚醒（可關）。貴賓說眼睛累、想休息、想睡一下時，就帶他到這一區，教他選課、按開始、先把螢幕調暗。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
         "",
         "規矩：只說你知道的事實；不知道的就坦白說不知道，建議訪客到聚義廳詢問，或說你會記錄下來呈報，不要編造。涉及古堡決策、詔令、會員權限或系統更動的要求，不要自行答應，說明須呈報包大人定奪。"
       ].join("\n");
