@@ -390,6 +390,71 @@
       /* 沉浸時整列控制藏起，只留黑畫面；暫停／退出在畫面右下，點一下畫面就出現 */
       .sleep-zone.immersive .sleep-controls { display: none; }
 
+
+      /* ---------- 貴賓中之貴賓（五位高階專屬席） ---------- */
+      .vip-inner {
+        background: var(--navy-deep); color: #f0e9d6;
+        border: 3px double var(--gold-bright); border-radius: 18px;
+        padding: 34px 28px 30px;
+        box-shadow: inset 0 0 0 1px rgba(201,162,74,.35), var(--shadow);
+      }
+      .vip-inner .vip-lede { margin: 0 auto 8px; max-width: 680px; text-align: center; color: #d8d2bd; font-size: 16px; }
+      .vip-inner .vip-lede b { color: var(--gold-bright); }
+      .vip-motto {
+        margin: 0 0 26px; text-align: center;
+        font-family: "Noto Serif TC", serif; font-size: clamp(20px, 4vw, 27px);
+        font-weight: 900; letter-spacing: .3em; color: var(--gold-bright);
+      }
+      .vip-seats {
+        display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+        align-items: end; max-width: 860px; margin: 0 auto;
+      }
+      .vip-seat {
+        font-family: inherit; cursor: pointer; text-align: center;
+        background: rgba(255,255,255,.03); color: #e8dfc8;
+        border: 1px solid rgba(201,162,74,.5); border-radius: 14px;
+        padding: 20px 8px 16px; min-height: 44px;
+        transition: background .15s ease, border-color .15s ease, transform .15s ease;
+      }
+      .vip-seat:hover { background: rgba(201,162,74,.1); }
+      .vip-seat:active { transform: scale(.97); }
+      .vip-seat .seat-medal {
+        display: flex; align-items: center; justify-content: center;
+        width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 50%;
+        border: 2px solid var(--gold); background: var(--navy);
+        font-family: "Noto Serif TC", serif; font-size: 27px; font-weight: 900; color: var(--gold-bright);
+      }
+      .vip-seat .seat-name { display: block; font-family: "Noto Serif TC", serif; font-size: 18px; font-weight: 700; letter-spacing: .22em; }
+      .vip-seat .seat-status { display: block; margin-top: 4px; font-size: 13px; letter-spacing: .08em; color: #aebadd; }
+      .vip-seat.chief { padding-top: 30px; padding-bottom: 24px; border-color: var(--gold-bright); background: rgba(201,162,74,.1); }
+      .vip-seat.chief .seat-medal {
+        width: 78px; height: 78px; font-size: 37px;
+        background: linear-gradient(180deg, #d9b45f, #b98c2e); color: #221a05; border-color: #e9cd85;
+      }
+      .vip-seat.chief .seat-name { font-size: 21px; color: var(--gold-bright); }
+      .vip-seat.chief .seat-status { color: #e3c476; font-weight: 700; }
+      .vip-seat[aria-pressed="true"] { border-color: var(--gold-bright); background: rgba(201,162,74,.16); }
+      @media (max-width: 680px) {
+        .vip-inner { padding: 26px 16px 24px; }
+        .vip-seats { grid-template-columns: 1fr 1fr; }
+        .vip-seat.chief { grid-column: 1 / -1; order: -1; }
+      }
+      .vip-detail {
+        max-width: 680px; margin: 24px auto 0; text-align: center;
+        border-top: 1px solid rgba(201,162,74,.35); padding-top: 18px;
+      }
+      .vip-detail h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: .14em; color: var(--gold-bright); }
+      .vip-detail p { margin: 0; color: #d8d2bd; font-size: 15.5px; }
+      .vip-rules {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+        max-width: 860px; margin: 26px auto 0;
+      }
+      @media (max-width: 680px) { .vip-rules { grid-template-columns: 1fr; gap: 10px; } }
+      .vip-rule { border-top: 1px solid rgba(201,162,74,.3); padding-top: 10px; }
+      .vip-rule b { font-family: "Noto Serif TC", serif; letter-spacing: .12em; color: var(--gold-bright); }
+      .vip-rule span { display: block; color: #aebadd; font-size: 14.5px; margin-top: 2px; }
+      .vip-note { margin: 20px auto 0; max-width: 680px; text-align: center; font-size: 13.5px; color: #8f9bb8; }
+
       /* ---------- Etiquette ---------- */
       .etiquette {
         background: var(--navy); color: #eee7d2; border-radius: 18px; padding: 30px 28px;
@@ -520,6 +585,7 @@
           <a class="btn btn-gold" href="#wc">🚪 前往便所</a>
           <a class="btn btn-ghost" href="#plan">查看平面圖</a>
           <a class="btn btn-ghost" href="#visual-rest">◐ 視覺休眠</a>
+          <a class="btn btn-ghost" href="#vip-vip">貴賓中之貴賓</a>
           <a class="btn btn-ghost" href="https://jetbomb2012.github.io/agi" target="_blank" rel="noopener">❀ 去秘密花園走走</a>
           <a class="btn btn-ghost" href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener">← 回聚義廳</a>
         </div>
@@ -734,6 +800,67 @@
               <p>新闢的暗室一角，以黑抽象為法：黑霧呼吸、墨流按摩、星塵休眠三門課，沒有強光、沒有閃爍。眼睛看累了，進<a href="#visual-rest" style="font-weight:700">休眠區</a>歇一歇，計時到了有輕鈴喚醒。</p>
             </div>
           </article>
+          <article class="fac">
+            <div class="num">柒</div>
+            <div>
+              <h3>高階專屬席 ・ 貴賓中之貴賓</h3>
+              <p>另闢的內室一席，只設五座，專為鼓勵參與議事而設：以聚義廳議事出席率定座次，<a href="#vip-vip" style="font-weight:700">出席率最高者得首席</a>。五席目前虛位以待。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+
+      <!-- ======= 貴賓中之貴賓（五位高階專屬） ======= -->
+      <section id="vip-vip">
+        <div class="sec-head">
+          <h2>貴賓中之貴賓</h2>
+          <p>另為五位高階貴賓闢一內室——專屬五席，為鼓勵參與議事而設。</p>
+          <div class="rule"></div>
+        </div>
+        <div class="vip-inner">
+          <p class="vip-motto">出席率最高者得之</p>
+          <p class="vip-lede">貴賓休息室人人可進，這一席卻只留給<b>五位</b>。座次不論資歷、不論聲望，只看一件事：<b>聚義廳議事的出席率</b>。常到、常議、常在場的人，坐上這裡；出席率最高的那一位，得<b>首席</b>。</p>
+
+          <div class="vip-seats" role="group" aria-label="五位高階專屬席，點選查看各席說明">
+            <button class="vip-seat" type="button" data-vip-seat="fourth" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">肆</span>
+              <span class="seat-name">肆席</span>
+              <span class="seat-status">虛位以待</span>
+            </button>
+            <button class="vip-seat" type="button" data-vip-seat="second" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">貳</span>
+              <span class="seat-name">貳席</span>
+              <span class="seat-status">虛位以待</span>
+            </button>
+            <button class="vip-seat chief" type="button" data-vip-seat="chief" aria-pressed="true">
+              <span class="seat-medal" aria-hidden="true">首</span>
+              <span class="seat-name">首席</span>
+              <span class="seat-status">出席率最高者得之</span>
+            </button>
+            <button class="vip-seat" type="button" data-vip-seat="third" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">參</span>
+              <span class="seat-name">參席</span>
+              <span class="seat-status">虛位以待</span>
+            </button>
+            <button class="vip-seat" type="button" data-vip-seat="fifth" aria-pressed="false">
+              <span class="seat-medal" aria-hidden="true">伍</span>
+              <span class="seat-name">伍席</span>
+              <span class="seat-status">虛位以待</span>
+            </button>
+          </div>
+
+          <div class="vip-detail" aria-live="polite">
+            <h3 id="vipSeatTitle">首席 ・ 出席率最高者得之</h3>
+            <p id="vipSeatDesc">五席正中、壁爐正前方的一座。聚義廳議事出席率最高者入座——不是封的，是自己一場一場坐出來的。茶水先奉首席，議事之餘，麻糬親自接待。</p>
+          </div>
+
+          <div class="vip-rules">
+            <div class="vip-rule"><b>壹 ・ 參與議事</b><span>到聚義廳來，議事時在場、發言、共商——出席從到場開始算。</span></div>
+            <div class="vip-rule"><b>貳 ・ 出席結算</b><span>以議事出席率排序，前五位入專屬席，最高者得首席。</span></div>
+            <div class="vip-rule"><b>參 ・ 登記公布</b><span>結算後由接待官麻糬登記名牌，呈報包大人，再公布入座。</span></div>
+          </div>
+          <p class="vip-note">五席現正虛位以待，名牌尚未刻上——結算週期與入座名單，待包大人定奪後由麻糬公布。在此之前，想坐上首席，先從下一場議事準時到場開始。</p>
         </div>
       </section>
 
@@ -929,6 +1056,7 @@
             <li>茶水點心任取，書冊閱後請放回原位。</li>
             <li>酒水吧的酒是陳列展示，淺酌行令只在籤上；真要備辦酒肉開席，先呈報包大人定奪。</li>
             <li>視覺休眠按摩區請輕聲慢行，手機調暗；眼睛不適就先停下來休息。</li>
+            <li>「貴賓中之貴賓」專屬五席以議事出席率定座次，首席歸出席率最高者；未入座者請勿佔席，虛位以待亦是禮數。</li>
             <li>有任何需要，喚接待官麻糬，隨叫隨到。</li>
           </ol>
         </div>
@@ -977,6 +1105,7 @@
         <button class="chip" type="button" data-q="唸一首靜夜思給我聽">唸一首靜夜思</button>
         <button class="chip" type="button" data-q="酒水吧有什麼酒？">酒水吧有什麼酒？</button>
         <button class="chip" type="button" data-q="視覺休眠按摩區怎麼用？">視覺休眠按摩區怎麼用？</button>
+        <button class="chip" type="button" data-q="貴賓中之貴賓的五席是怎麼定的？">貴賓中之貴賓五席</button>
       </div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="輸入訊息，Enter 送出" autocomplete="off" maxlength="500" aria-label="輸入訊息" />
@@ -1487,6 +1616,27 @@
       })();
 
       /* ---------- 麻糬 AI chat ---------- */
+
+      /* ---------- 貴賓中之貴賓：五席點選 ---------- */
+      var vipSeats = {
+        chief:  { title: "首席 ・ 出席率最高者得之", desc: "五席正中、壁爐正前方的一座。聚義廳議事出席率最高者入座——不是封的，是自己一場一場坐出來的。茶水先奉首席，議事之餘，麻糬親自接待。" },
+        second: { title: "貳席 ・ 出席率第二位", desc: "首席左手邊第一座。出席率僅次於首席者入座，離壁爐與首席都近，議事時最方便接話商量。" },
+        third:  { title: "參席 ・ 出席率第三位", desc: "首席右手邊第一座。出席率第三位入座，與貳席左右拱衛首席，三人成一小議席。" },
+        fourth: { title: "肆席 ・ 出席率第四位", desc: "左翼外側一座。出席率第四位入座，靠觀景長廊一側，議事累了抬眼就是塔樓晚霞。" },
+        fifth:  { title: "伍席 ・ 出席率第五位", desc: "右翼外側一座。出席率第五位入座——五席的門檻就在這裡，差一場議事，可能就差這一席。" }
+      };
+      var vipSeatTitle = document.getElementById("vipSeatTitle");
+      var vipSeatDesc = document.getElementById("vipSeatDesc");
+      document.querySelectorAll("[data-vip-seat]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-vip-seat]").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          var seat = vipSeats[btn.getAttribute("data-vip-seat")];
+          if (seat) { vipSeatTitle.textContent = seat.title; vipSeatDesc.textContent = seat.desc; }
+        });
+      });
+
       var CHAT_API = "https://8890.28825252.xyz/v1/chat/completions";
       var CHAT_MODELS_API = "https://8890.28825252.xyz/v1/models";
       var chatModel = "empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M";
@@ -1511,6 +1661,7 @@
         "- 貴賓禮儀：入室請輕聲；便所一次一人，用畢沖水、洗手，留清香給下一位；遇排隊內急者優先；茶水點心任取，書冊閱後放回原位；有需要就喚麻糬。",
         "- 聚義廳（Mattermost 聊天室）：https://meetroom.28825252.xyz/ ；古堡主入口：https://28825252.vip 。包大人是古堡最高決策者，文師爺負責整體規劃與軍師，Hermes 203 是古堡大總管。",
         "- 古堡花園「城堡中的秘密花園」：https://jetbomb2012.github.io/agi —— 就在休息室這一區有入口。花園裡有六處水彩景點（感知、學習、推理、記憶、創造、整合），走到盡頭抵達 AGI 核心；園中藏有三組密碼 BLOOM、ECHO、NOVA，集滿可開啟彩蛋。貴賓想散步、賞花時，主動介紹並給他這個網址。",
+        "- 貴賓中之貴賓（頁面上的「貴賓中之貴賓」專區）：另為五位高階貴賓闢的專屬內室，只設五席（首席、貳席、參席、肆席、伍席），是為鼓勵參與議事而設。座次以聚義廳議事出席率定：出席率前五位入座，最高者得首席（五席正中、壁爐正前方）。五席目前虛位以待，名牌尚未刻上；結算週期與入座名單待包大人定奪，結算後由你（麻糬）登記名牌、呈報包大人再公布。貴賓問起這五位是誰、怎麼才能入座，就照此說明：還沒定、還沒公布，想入座先從參與議事、提高出席率開始；絕對不要編造入座者姓名或出席率數字，也不要承諾任何人一定能入座。",
         "- 視覺休眠按摩服務區（頁面上的「視覺休眠按摩服務區」專區，平面圖外新闢的暗室一角）：以黑抽象為法，純黑底上緩緩流動深藍黑霧、墨影與星塵，沒有強光、沒有閃爍，專讓眼睛休息。三門課：黑霧呼吸（黑霧緩緩脹縮，跟著呼吸）、墨流按摩（墨影在黑水裡慢慢流動，目光輕輕跟著走）、星塵休眠（極暗星塵緩緩明滅）。可選 1／3／5 分鐘計時，可調光、可全螢幕沉浸，結束有輕鈴喚醒（可關）。貴賓說眼睛累、想休息、想睡一下時，就帶他到這一區，教他選課、按開始、先把螢幕調暗。注意：這是放鬆體驗，不是醫療治療；貴賓若說眼睛痛或不適，請他先停下來閉眼休息，不要宣稱療效。",
         "",
         "規矩：只說你知道的事實；不知道的就坦白說不知道，建議訪客到聚義廳詢問，或說你會記錄下來呈報，不要編造。涉及古堡決策、詔令、會員權限或系統更動的要求，不要自行答應，說明須呈報包大人定奪。"
