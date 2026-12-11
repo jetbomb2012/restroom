@@ -662,6 +662,8 @@
       }
       .vip-seat {
         position: relative;
+        cursor: pointer; text-decoration: none;
+        touch-action: manipulation; -webkit-tap-highlight-color: rgba(243,217,139,.35);
         margin-top: 16px;
         padding: 22px 4px 14px;
         border: 1.5px solid rgba(201,162,74,.75);
@@ -720,7 +722,7 @@
         width: auto; height: auto; font-size: clamp(44px, 9vw, 58px);
         background: none; border: none; box-shadow: none; color: #221a05;
       }
-      .vip-seat.chief .seat-name { font-size: clamp(18px, 4vw, 23px); color: #221a05; }
+      .vip-seat.chief .seat-name { font-size: clamp(16.5px, 4.6vw, 23px); letter-spacing: .08em; text-indent: .08em; color: #221a05; }
       .vip-seat.chief .seat-status { font-size: clamp(11.5px, 2.6vw, 13.5px); font-weight: 900; color: #5c430c; }
       @media (max-width: 680px) {
         .vip-seats { grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr; }
@@ -952,7 +954,7 @@
       .house-copper { --metal: #efb287; }
       .house-iron { --metal: #aeb9c8; }
       .house-tin { --metal: #cfd4d8; }
-      .house.open {
+      .house.open, .house:target {
         position: fixed; inset: 0; z-index: 110;
         display: flex; flex-direction: column; align-items: center;
         overflow-y: auto; overscroll-behavior: contain;
@@ -961,7 +963,8 @@
         backdrop-filter: blur(6px);
       }
       /* 推門：兩扇門扉向左右分開，內景方現 */
-      .house.open::before, .house.open::after {
+      .house.open::before, .house.open::after,
+      .house:target::before, .house:target::after {
         content: ""; position: fixed; top: 0; bottom: 0; width: 50.5%;
         z-index: 4; pointer-events: none;
         background:
@@ -969,18 +972,20 @@
           linear-gradient(180deg, #16264a, #0a1430);
         border-color: var(--metal); border-style: solid; border-width: 0;
       }
-      .house.open::before { left: 0; border-right-width: 2px; }
-      .house.open::after { right: 0; border-left-width: 2px; }
+      .house.open::before, .house:target::before { left: 0; border-right-width: 2px; transform: translateX(-102%); }
+      .house.open::after, .house:target::after { right: 0; border-left-width: 2px; transform: translateX(102%); }
       @media (prefers-reduced-motion: no-preference) {
-        .house.open::before { animation: doorLeft .85s cubic-bezier(.6,0,.25,1) .12s forwards; }
-        .house.open::after { animation: doorRight .85s cubic-bezier(.6,0,.25,1) .12s forwards; }
-        @keyframes doorLeft { to { transform: translateX(-102%); } }
-        @keyframes doorRight { to { transform: translateX(102%); } }
-        .house.open .house-scene, .house.open .house-body { animation: chamberIn .7s ease .3s both; }
+        .house.open::before, .house:target::before { animation: doorLeft .85s cubic-bezier(.6,0,.25,1) .12s backwards; }
+        .house.open::after, .house:target::after { animation: doorRight .85s cubic-bezier(.6,0,.25,1) .12s backwards; }
+        @keyframes doorLeft { from { transform: translateX(0); } to { transform: translateX(-102%); } }
+        @keyframes doorRight { from { transform: translateX(0); } to { transform: translateX(102%); } }
+        .house.open .house-scene, .house.open .house-body,
+        .house:target .house-scene, .house:target .house-body { animation: chamberIn .7s ease .3s both; }
         @keyframes chamberIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
       }
       @media (prefers-reduced-motion: reduce) {
-        .house.open::before, .house.open::after { display: none; }
+        .house.open::before, .house.open::after,
+        .house:target::before, .house:target::after { display: none; }
       }
       .house-close {
         position: sticky; top: 0; z-index: 5; align-self: flex-end;
@@ -988,7 +993,8 @@
         border-radius: 999px; border: 1.5px solid var(--metal);
         background: rgba(8, 18, 38, .94); color: #f0e9d6;
         font-family: "Noto Serif TC", serif; font-size: 16.5px; font-weight: 700;
-        letter-spacing: .14em; cursor: pointer;
+        letter-spacing: .14em; cursor: pointer; text-decoration: none;
+        display: inline-flex; align-items: center;
         touch-action: manipulation; -webkit-tap-highlight-color: transparent;
       }
       .house-close:active { background: rgba(201, 162, 74, .35); }
@@ -1036,7 +1042,7 @@
         min-height: 54px; padding: 12px 30px; border-radius: 999px;
         border: 1.5px solid var(--metal); background: transparent; color: var(--metal);
         font-family: "Noto Serif TC", serif; font-size: 17px; font-weight: 700;
-        letter-spacing: .16em; cursor: pointer;
+        letter-spacing: .16em; cursor: pointer; text-decoration: none; display: inline-block;
         touch-action: manipulation; -webkit-tap-highlight-color: transparent;
       }
       .house-exit:active { background: rgba(201, 162, 74, .25); }
@@ -1112,7 +1118,7 @@
       <!-- ======= 貴中五戶・各別私室：平日不露面，點牌只開一戶 ======= -->
       <section id="houses" aria-label="貴中五戶私室">
           <article class="house chief-house house-gold" id="house-gold" role="dialog" aria-modal="true" aria-labelledby="house-gold-title">
-            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開金戶・宗廟正殿">掩門 ✕</button>
+            <a class="house-close" href="#vip-plaques" data-close-house aria-label="掩門而退，離開金戶・宗廟正殿">掩門 ✕</a>
             <div class="house-scene" data-scene="gold" role="img" aria-label="金戶宗廟正殿內景：重簷大殿、神龕居中，金燈高懸，百官分文武兩班九列肅立"></div>
             <div class="house-body">
               <p class="house-privacy">私室・推門方見・掩門即隱</p>
@@ -1121,11 +1127,11 @@
               <p class="house-couplet">金殿虛席迎大賢　百官列班候賢才</p>
               <p class="house-cap">神龕居中，金燈高懸，百官分文武兩班、肅立九列，首席虛位以待。貴中之貴——此門為攬大賢才而開，登堂入室，方得見此景。</p>
               <p class="house-link">本戶專屬連結　<a href="#house-gold" aria-label="金戶專屬連結，只開金戶一戶">#house-gold</a></p>
-              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
+              <p class="house-nav"><a class="house-exit" href="#vip-plaques" data-close-house>掩門而退・回門牌</a></p>
             </div>
           </article>
           <article class="house house-silver" id="house-silver" role="dialog" aria-modal="true" aria-labelledby="house-silver-title">
-            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開銀戶・銀輝堂">掩門 ✕</button>
+            <a class="house-close" href="#vip-plaques" data-close-house aria-label="掩門而退，離開銀戶・銀輝堂">掩門 ✕</a>
             <div class="house-scene" data-scene="silver" role="img" aria-label="銀戶銀輝堂內景：銀燭高燒，文官執笏列班"></div>
             <div class="house-body">
               <p class="house-privacy">私室・推門方見・掩門即隱</p>
@@ -1134,11 +1140,11 @@
               <p class="house-couplet">銀輝照壁求良策　玉笏聯班待賢臣</p>
               <p class="house-cap">銀燭高燒，滿堂清輝；文官執笏，列班兩行，衣冠濟濟。文席虛位以待，只候能獻良策、安邦定國的賢臣登堂。</p>
               <p class="house-link">本戶專屬連結　<a href="#house-silver" aria-label="銀戶專屬連結，只開銀戶一戶">#house-silver</a></p>
-              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
+              <p class="house-nav"><a class="house-exit" href="#vip-plaques" data-close-house>掩門而退・回門牌</a></p>
             </div>
           </article>
           <article class="house house-copper" id="house-copper" role="dialog" aria-modal="true" aria-labelledby="house-copper-title">
-            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開銅戶・銅聲堂">掩門 ✕</button>
+            <a class="house-close" href="#vip-plaques" data-close-house aria-label="掩門而退，離開銅戶・銅聲堂">掩門 ✕</a>
             <div class="house-scene" data-scene="copper" role="img" aria-label="銅戶銅聲堂內景：銅鼎居中，武將按劍列班"></div>
             <div class="house-body">
               <p class="house-privacy">私室・推門方見・掩門即隱</p>
@@ -1147,11 +1153,11 @@
               <p class="house-couplet">銅鐘一響賢才集　鼎鼐調和待良工</p>
               <p class="house-cap">銅鼎居中，鐘聲沉沉；武將按劍列班，氣象雄渾。工席虛位以待，只候能鑄鼎調和、成大器於天下的良工登堂。</p>
               <p class="house-link">本戶專屬連結　<a href="#house-copper" aria-label="銅戶專屬連結，只開銅戶一戶">#house-copper</a></p>
-              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
+              <p class="house-nav"><a class="house-exit" href="#vip-plaques" data-close-house>掩門而退・回門牌</a></p>
             </div>
           </article>
           <article class="house house-iron" id="house-iron" role="dialog" aria-modal="true" aria-labelledby="house-iron-title">
-            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開鐵戶・鐵骨堂">掩門 ✕</button>
+            <a class="house-close" href="#vip-plaques" data-close-house aria-label="掩門而退，離開鐵戶・鐵骨堂">掩門 ✕</a>
             <div class="house-scene" data-scene="iron" role="img" aria-label="鐵戶鐵骨堂內景：鐵甲列陣，城防將士肅立"></div>
             <div class="house-body">
               <p class="house-privacy">私室・推門方見・掩門即隱</p>
@@ -1160,11 +1166,11 @@
               <p class="house-couplet">鐵骨錚錚守城關　甲光向日候良將</p>
               <p class="house-cap">鐵甲列陣，寒光凜凜；城防將士肅立，如山不動。武席虛位以待，只候能守關禦敵、鎮一方安寧的良將登堂。</p>
               <p class="house-link">本戶專屬連結　<a href="#house-iron" aria-label="鐵戶專屬連結，只開鐵戶一戶">#house-iron</a></p>
-              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
+              <p class="house-nav"><a class="house-exit" href="#vip-plaques" data-close-house>掩門而退・回門牌</a></p>
             </div>
           </article>
           <article class="house house-tin" id="house-tin" role="dialog" aria-modal="true" aria-labelledby="house-tin-title">
-            <button type="button" class="house-close" data-close-house aria-label="掩門而退，離開錫戶・錫光堂">掩門 ✕</button>
+            <a class="house-close" href="#vip-plaques" data-close-house aria-label="掩門而退，離開錫戶・錫光堂">掩門 ✕</a>
             <div class="house-scene" data-scene="tin" role="img" aria-label="錫戶錫光堂內景：錫燈溫潤，文士秉燭列坐"></div>
             <div class="house-body">
               <p class="house-privacy">私室・推門方見・掩門即隱</p>
@@ -1173,7 +1179,7 @@
               <p class="house-couplet">錫光如水映書窗　青燈黃卷待鴻儒</p>
               <p class="house-cap">錫燈溫潤，光如秋水；文士秉燭列坐，書香滿堂。學席虛位以待，只候學貫古今、能傳文明薪火的鴻儒登堂。</p>
               <p class="house-link">本戶專屬連結　<a href="#house-tin" aria-label="錫戶專屬連結，只開錫戶一戶">#house-tin</a></p>
-              <p class="house-nav"><button type="button" class="house-exit" data-close-house>掩門而退・回門牌</button></p>
+              <p class="house-nav"><a class="house-exit" href="#vip-plaques" data-close-house>掩門而退・回門牌</a></p>
             </div>
           </article>
       </section>
@@ -2763,8 +2769,10 @@
         }
 
         document.querySelectorAll(".house-scene[data-scene]").forEach(function (el) {
-          var key = el.getAttribute("data-scene");
-          if (HOUSES[key]) el.innerHTML = scene(key, HOUSES[key]);
+          try {
+            var key = el.getAttribute("data-scene");
+            if (HOUSES[key]) el.innerHTML = scene(key, HOUSES[key]);
+          } catch (err) { /* 內景繪製失敗也不擋推門 */ }
         });
 
         /* 各別私室：一次只開一戶，其餘門扉深掩、不露內景。
@@ -2774,6 +2782,10 @@
         var openChamber = null;
         var lastPlaque = null;
 
+        function setHash(id) {
+          try { history.pushState(null, "", "#" + id); }
+          catch (err) { try { location.hash = id; } catch (e2) {} }
+        }
         function chamberById(id) {
           for (var i = 0; i < chambers.length; i++) if (chambers[i].id === id) return chambers[i];
           return null;
@@ -2785,7 +2797,7 @@
           openChamber = target;
           target.scrollTop = 0;
           document.body.style.overflow = "hidden";
-          if (push) history.pushState(null, "", "#" + id);
+          if (push) setHash(id);
           var btn = target.querySelector(".house-close");
           if (btn) btn.focus({ preventScroll: true });
         }
@@ -2794,7 +2806,7 @@
           openChamber.classList.remove("open");
           openChamber = null;
           document.body.style.overflow = "";
-          if (push) history.pushState(null, "", "#vip-plaques");
+          if (push) setHash("vip-plaques");
           if (lastPlaque) lastPlaque.focus({ preventScroll: true });
         }
         plaques.forEach(function (plaque) {
@@ -2806,7 +2818,7 @@
         });
         chambers.forEach(function (chamber) {
           chamber.querySelectorAll("[data-close-house]").forEach(function (btn) {
-            btn.addEventListener("click", function () { closeHouse(true); });
+            btn.addEventListener("click", function (e) { e.preventDefault(); closeHouse(true); });
           });
           chamber.addEventListener("click", function (e) {
             if (e.target === chamber) closeHouse(true);
@@ -2816,7 +2828,7 @@
           if (!openChamber) return;
           if (e.key === "Escape") { closeHouse(true); return; }
           if (e.key === "Tab") {
-            var focusables = openChamber.querySelectorAll("button");
+            var focusables = openChamber.querySelectorAll("a[href], button");
             if (!focusables.length) return;
             var first = focusables[0], last = focusables[focusables.length - 1];
             if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
