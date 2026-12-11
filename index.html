@@ -202,6 +202,47 @@
       .fac h3 { margin: 0 0 4px; font-size: 19px; letter-spacing: .05em; }
       .fac p { margin: 0; color: var(--ink-soft); font-size: 15px; }
 
+      /* ---------- Wine bar （酒水吧） ---------- */
+      .wine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 680px) { .wine-grid { grid-template-columns: 1fr; } }
+      .wine-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 22px; box-shadow: var(--shadow); display: flex; gap: 16px;
+      }
+      .wine-seal {
+        flex: 0 0 auto; width: 52px; height: 52px; border-radius: 10px;
+        background: var(--navy); color: var(--gold-bright);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Noto Serif TC", serif; font-size: 26px; font-weight: 900;
+        border: 1px solid var(--gold);
+      }
+      .wine-card h3 { margin: 0 0 2px; font-size: 20px; letter-spacing: .06em; }
+      .wine-card .w-origin { margin: 0 0 6px; font-size: 13px; letter-spacing: .18em; color: var(--gold); font-weight: 700; }
+      .wine-card p.w-desc { margin: 0; color: var(--ink-soft); font-size: 15px; }
+      .wine-note { margin: 18px auto 0; max-width: 680px; text-align: center; color: var(--ink-soft); font-size: 15px; }
+      .wine-note b { color: var(--ink); }
+      .lot-box {
+        margin-top: 22px; background: var(--navy); color: #f0e9d6; border-radius: 18px;
+        padding: 28px 26px 30px; box-shadow: var(--shadow); border: 1px solid var(--gold);
+        text-align: center;
+      }
+      .lot-box h3 { margin: 0 0 6px; font-size: 24px; letter-spacing: .1em; color: var(--gold-bright); }
+      .lot-box > p { margin: 0 auto 18px; max-width: 560px; color: #d8d2bd; font-size: 15.5px; }
+      .lot-slip {
+        max-width: 520px; margin: 20px auto 0;
+        background: linear-gradient(180deg, #f8f1dc, #eee1bf);
+        color: #43320d; border: 1px solid var(--gold); border-radius: 10px;
+        padding: 20px 22px; box-shadow: inset 0 0 0 3px rgba(169, 127, 47, .22);
+      }
+      .lot-slip .lot-name { margin: 0 0 6px; font-family: "Noto Serif TC", serif; font-size: 20px; font-weight: 900; letter-spacing: .16em; color: #8a3324; }
+      .lot-slip .lot-text { margin: 0; font-size: 16px; line-height: 1.8; }
+      @media (prefers-reduced-motion: no-preference) {
+        .lot-slip.drawing { animation: lotShake .12s linear 6; }
+        @keyframes lotShake { 0% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-4px) rotate(-.6deg); } 75% { transform: translateX(4px) rotate(.6deg); } 100% { transform: translateX(0) rotate(0); } }
+        .lot-slip.reveal { animation: lotIn .35s ease; }
+        @keyframes lotIn { from { opacity: .15; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      }
+
       /* ---------- Secret garden ---------- */
       .garden-card {
         background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
@@ -265,6 +306,47 @@
       .etiquette ol { margin: 0; padding-left: 1.4em; }
       .etiquette li { margin: 8px 0; }
       .etiquette li::marker { color: var(--gold-bright); font-weight: 700; }
+
+      /* ---------- 酒令籤 ---------- */
+      var lots = [
+        { name: "飛花令", text: "說一句帶「花」字的詩句。接不上來，就替在座諸位斟一杯茶。" },
+        { name: "對酒當歌令", text: "把便所牆上〈短歌行〉的頭四句唸出來——「對酒當歌，人生幾何？譬如朝露，去日苦多。」唸得有氣勢者勝。" },
+        { name: "明月令", text: "說一句帶「月」字的詩。李白的月、蘇軾的月，古人的月亮隨你借。" },
+        { name: "敬酒令", text: "起身向在座諸位說一句吉祥話，先乾為敬——以茶代酒，心意不打折。" },
+        { name: "典故令", text: "講一個與酒有關的典故：煮酒論英雄、杯酒釋兵權、貴妃醉酒，任選其一，講得生動者勝。" },
+        { name: "背詩令", text: "到閱讀角詩文集裡挑一首，完整背出來。背不出，就把六首唸一遍再回來。" },
+        { name: "名酒令", text: "說出三款中國名酒的名字與產地——酒單上四款，答案全在眼前，說錯才好笑。" },
+        { name: "笑令", text: "講一件自己做過的趣事。逗不笑大家，就再抽一支籤，直到笑聲出來為止。" }
+      ];
+      var lotBtn = document.getElementById("lotBtn");
+      var lotSlip = document.getElementById("lotSlip");
+      var lotName = document.getElementById("lotName");
+      var lotText = document.getElementById("lotText");
+      var lotDrawing = false;
+      var lastLot = -1;
+      var lotNums = "一二三四五六七八";
+      lotBtn.addEventListener("click", function () {
+        if (lotDrawing) return;
+        lotDrawing = true;
+        lotBtn.disabled = true;
+        lotBtn.textContent = "籤筒搖晃中…";
+        lotSlip.classList.remove("reveal");
+        lotSlip.classList.add("drawing");
+        lotName.textContent = "……";
+        lotText.textContent = "籤筒沙沙作響，好籤馬上就來。";
+        setTimeout(function () {
+          var i;
+          do { i = Math.floor(Math.random() * lots.length); } while (lots.length > 1 && i === lastLot);
+          lastLot = i;
+          lotName.textContent = "第" + lotNums[i] + "籤 ・ " + lots[i].name;
+          lotText.textContent = lots[i].text;
+          lotSlip.classList.remove("drawing");
+          lotSlip.classList.add("reveal");
+          lotBtn.disabled = false;
+          lotBtn.textContent = "🍶 再抽一支";
+          lotDrawing = false;
+        }, 780);
+      });
 
       /* ---------- 麻糬 AI chat ---------- */
       .chat-fab {
@@ -424,20 +506,26 @@
               </g>
               <!-- 閱讀角 -->
               <g class="room" data-room="reading" tabindex="0" role="button" aria-label="閱讀角">
-                <rect x="24" y="226" width="130" height="110" rx="6"/>
-                <text x="89" y="278" text-anchor="middle" font-size="19">閱讀角</text>
-                <text x="89" y="300" text-anchor="middle" font-size="12" font-weight="500">整牆書櫃</text>
+                <rect x="24" y="226" width="116" height="110" rx="6"/>
+                <text x="82" y="278" text-anchor="middle" font-size="19">閱讀角</text>
+                <text x="82" y="300" text-anchor="middle" font-size="12" font-weight="500">整牆書櫃</text>
               </g>
               <!-- 茶水吧 -->
               <g class="room" data-room="tea" tabindex="0" role="button" aria-label="茶水吧">
-                <rect x="166" y="226" width="128" height="110" rx="6"/>
-                <text x="230" y="278" text-anchor="middle" font-size="19">茶水吧</text>
-                <text x="230" y="300" text-anchor="middle" font-size="12" font-weight="500">金壺 ・ 瓷杯</text>
+                <rect x="148" y="226" width="116" height="110" rx="6"/>
+                <text x="206" y="278" text-anchor="middle" font-size="19">茶水吧</text>
+                <text x="206" y="300" text-anchor="middle" font-size="12" font-weight="500">金壺 ・ 瓷杯</text>
+              </g>
+              <!-- 酒水吧 -->
+              <g class="room" data-room="bar" tabindex="0" role="button" aria-label="酒水吧">
+                <rect x="272" y="226" width="124" height="110" rx="6"/>
+                <text x="334" y="278" text-anchor="middle" font-size="19">酒水吧</text>
+                <text x="334" y="300" text-anchor="middle" font-size="12" font-weight="500">名酒 ・ 酒令籤</text>
               </g>
               <!-- 觀景長廊 -->
               <g class="room" data-room="corridor" tabindex="0" role="button" aria-label="觀景長廊">
-                <rect x="306" y="24" width="90" height="312" rx="6"/>
-                <text x="351" y="170" text-anchor="middle" font-size="18" transform="rotate(90 351 180)">觀景長廊</text>
+                <rect x="306" y="24" width="90" height="190" rx="6"/>
+                <text x="351" y="119" text-anchor="middle" font-size="18" transform="rotate(90 351 119)">觀景長廊</text>
               </g>
               <!-- 便所 -->
               <g class="room wc-room" data-room="wc" tabindex="0" role="button" aria-label="便所">
@@ -562,7 +650,7 @@
             <div class="num">貳</div>
             <div>
               <h3>茶水吧</h3>
-              <p>金壺瓷杯一字排開，茶葉、方糖、瓷罐點心任取。自己動手也行，招呼麻糬一聲，熱茶就送到手邊。</p>
+              <p>金壺瓷杯一字排開，茶葉、方糖、瓷罐點心任取。自己動手也行，招呼麻糬一聲，熱茶就送到手邊。隔壁就是新設的<a href="#bar" style="font-weight:700">酒水吧</a>，茶酒相鄰，各取所好。</p>
             </div>
           </article>
           <article class="fac">
@@ -579,7 +667,69 @@
               <p>石拱長窗望出去是古堡塔樓與晚霞。散步、放空、想事情都好——走到長廊盡頭右轉，就是便所。</p>
             </div>
           </article>
+          <article class="fac">
+            <div class="num">伍</div>
+            <div>
+              <h3>酒水吧</h3>
+              <p>就在茶水吧旁邊。四款中國名酒陳列——杜康、女兒紅、竹葉青、杏花村汾酒，還能抽一支<a href="#bar" style="font-weight:700">酒令籤</a>行令助興。酒是展示與氛圍，真要開席備酒，須呈報包大人定奪。</p>
+            </div>
+          </article>
         </div>
+      </section>
+
+      <!-- ======= Wine bar ======= -->
+      <section id="bar">
+        <div class="sec-head">
+          <h2>酒水吧</h2>
+          <p>茶水吧旁新添一席——聚義沒酒，怎麼聚？名酒陳列在此，行酒令也在此。</p>
+          <div class="rule"></div>
+        </div>
+        <div class="wine-grid">
+          <article class="wine-card">
+            <div class="wine-seal" aria-hidden="true">杜</div>
+            <div>
+              <h3>杜康</h3>
+              <p class="w-origin">河南洛陽 ・ 白酒</p>
+              <p class="w-desc">傳說釀酒始祖杜康所創。曹操一句「何以解憂，唯有杜康」，讓它成了中國酒的代名詞——便所牆上那首〈短歌行〉，唸的正是它。</p>
+            </div>
+          </article>
+          <article class="wine-card">
+            <div class="wine-seal" aria-hidden="true">紅</div>
+            <div>
+              <h3>女兒紅</h3>
+              <p class="w-origin">浙江紹興 ・ 黃酒</p>
+              <p class="w-desc">紹興舊俗：女兒出生時釀酒封存、埋入地下，待出嫁之日取出宴客。一罈酒裡，裝的是十幾年的盼望。</p>
+            </div>
+          </article>
+          <article class="wine-card">
+            <div class="wine-seal" aria-hidden="true">竹</div>
+            <div>
+              <h3>竹葉青</h3>
+              <p class="w-origin">山西汾陽 ・ 露酒</p>
+              <p class="w-desc">以汾酒為底，浸入竹葉與十餘味藥材，酒色青綠透亮，入口帶淡淡竹香——是名酒裡少見的一抹綠。</p>
+            </div>
+          </article>
+          <article class="wine-card">
+            <div class="wine-seal" aria-hidden="true">汾</div>
+            <div>
+              <h3>杏花村汾酒</h3>
+              <p class="w-origin">山西汾陽 ・ 清香型白酒</p>
+              <p class="w-desc">杏花村釀酒逾千年，杜牧「借問酒家何處有，牧童遙指杏花村」指的就是這裡。酒體清香純正，是清香型的代表。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="lot-box">
+          <h3>行酒令 ・ 抽酒令籤</h3>
+          <p>席間行令是老規矩：抽一支籤，照籤行事，輸了以茶代酒罰一杯。點下面的鈕，籤筒替你搖一支出來。</p>
+          <button class="btn btn-gold" id="lotBtn" type="button">🍶 抽一支酒令籤</button>
+          <div class="lot-slip" id="lotSlip" aria-live="polite">
+            <p class="lot-name" id="lotName">籤筒待命</p>
+            <p class="lot-text" id="lotText">還沒抽籤。按下上面的鈕，第一支籤就是你的。</p>
+          </div>
+        </div>
+
+        <p class="wine-note">先說清楚：<b>酒水吧是陳列展示與氛圍之設</b>，酒香只在字裡行間，本站不提供真的酒水外送或預訂。真要在聚義廳備辦酒肉開席，須<b>呈報包大人定奪</b>——跟麻糬說一聲，他會替您轉達，但不會自行答應。</p>
       </section>
 
       <!-- ======= Poetry corner ======= -->
@@ -656,6 +806,7 @@
             <li>便所一次一人，用畢沖水、洗手，留清香給下一位。</li>
             <li>若遇排隊，內急者優先——這是本室第一禮讓。</li>
             <li>茶水點心任取，書冊閱後請放回原位。</li>
+            <li>酒水吧的酒是陳列展示，淺酌行令只在籤上；真要備辦酒肉開席，先呈報包大人定奪。</li>
             <li>有任何需要，喚接待官麻糬，隨叫隨到。</li>
           </ol>
         </div>
@@ -702,6 +853,7 @@
         <button class="chip" type="button" data-q="古堡花園在哪裡？">古堡花園在哪裡？</button>
         <button class="chip" type="button" data-q="便所牆上掛什麼詩？">便所牆上掛什麼詩？</button>
         <button class="chip" type="button" data-q="唸一首靜夜思給我聽">唸一首靜夜思</button>
+        <button class="chip" type="button" data-q="酒水吧有什麼酒？">酒水吧有什麼酒？</button>
       </div>
       <form class="chat-form" id="chatForm">
         <input id="chatInput" type="text" placeholder="輸入訊息，Enter 送出" autocomplete="off" maxlength="500" aria-label="輸入訊息" />
@@ -714,7 +866,8 @@
       var rooms = {
         hall:     { title: "休息大廳", desc: "深藍絲絨扶手椅環著大理石壁爐，爐火終年不熄。議事累了來這裡靠一靠，是聚義廳裡最暖的一角。" },
         reading:  { title: "閱讀角", desc: "整牆書櫃，古堡詔令與《古堡 VS 塔羅電子書》都在架上。小書架另設詩文集一格，收靜夜思、春曉、登鸛雀樓、相思、江雪、詠鵝六首短詩。挑一本窩進窗邊，時間會走得慢一點。" },
-        tea:      { title: "茶水吧", desc: "金壺瓷杯一字排開，茶葉、方糖、瓷罐點心任取。招呼麻糬一聲，熱茶就送到手邊。" },
+        tea:      { title: "茶水吧", desc: "金壺瓷杯一字排開，茶葉、方糖、瓷罐點心任取。招呼麻糬一聲，熱茶就送到手邊。隔壁就是酒水吧，茶酒相鄰。" },
+        bar:      { title: "酒水吧", desc: "就在茶水吧旁邊，新設的一席。陳列四款中國名酒——杜康、女兒紅、竹葉青、杏花村汾酒，還能抽酒令籤行令助興。酒是展示與氛圍，不外送、不預訂；真要備辦酒肉，須呈報包大人定奪。" },
         corridor: { title: "觀景長廊", desc: "石拱長窗望出去是古堡塔樓與晚霞。散步放空都好——走到長廊盡頭，就是便所與盥洗台。" },
         wc:       { title: "便所", desc: "全室最重要的房間。大理石牆面、金框圓鏡、白瓷御座居中而設，牆上還掛著曹操的〈短歌行〉——出休息室沿金紋走廊右轉到底即達，專為內急的貴賓而開。" },
         wash:     { title: "盥洗台", desc: "便所旁的大理石洗手台，溫水隨開隨有，金框圓鏡前整理儀容，體面地走回大廳。" }
@@ -809,7 +962,9 @@
         "請用繁體中文、親切有禮的語氣回答，簡潔扼要（通常不超過 150 字），不要用過多格式符號。",
         "",
         "你知道的事實：",
-        "- 這裡是古堡聚義廳附設的貴賓休息室，設施有：休息大廳（深藍絲絨扶手椅、大理石壁爐，爐火終年不熄）、茶水吧（金壺瓷杯，茶葉、方糖、瓷罐點心任取）、閱讀角（整牆書櫃，有《古堡 VS 塔羅電子書》，小書架另設詩文集一格）、觀景長廊（石拱長窗望向古堡塔樓與晚霞）。",
+        "- 這裡是古堡聚義廳附設的貴賓休息室，設施有：休息大廳（深藍絲絨扶手椅、大理石壁爐，爐火終年不熄）、茶水吧（金壺瓷杯，茶葉、方糖、瓷罐點心任取）、酒水吧（就在茶水吧旁邊，陳列中國名酒，還能抽酒令籤）、閱讀角（整牆書櫃，有《古堡 VS 塔羅電子書》，小書架另設詩文集一格）、觀景長廊（石拱長窗望向古堡塔樓與晚霞）。",
+        "- 酒水吧就在茶水吧旁邊（頁面上有「酒水吧」專區，平面圖上也標得出來），陳列四款中國名酒，貴賓問起就這樣帶路並介紹：杜康（河南洛陽白酒，傳說釀酒始祖杜康所創，曹操〈短歌行〉「何以解憂，唯有杜康」說的就是它）、女兒紅（浙江紹興黃酒，女兒出生時釀藏、埋入地下，出嫁之日取出宴客）、竹葉青（山西汾陽，以汾酒為底浸竹葉與十餘味藥材，酒色青綠）、杏花村汾酒（山西汾陽，清香型白酒代表，杜牧「牧童遙指杏花村」指的就是它）。酒水吧還能抽「酒令籤」行酒令助興，貴賓想玩就請他到酒水吧專區抽一支。",
+        "- 重要規矩：酒水吧是陳列展示與氛圍之設，網站上不提供真的酒水外送或預訂。貴賓若要求送酒、訂酒，或要在聚義廳備辦酒肉開席，你絕對不可以答應，必須說清楚：這類備辦須呈報包大人定奪，你只能替他轉達、記錄，不能代為承諾。可以請他先到茶水吧品茶，或到酒水吧看看酒單、抽支酒令籤。",
         "- 便所（御用便所）是本室重點：位於休息室右側，沿金紋走廊走到盡頭，金色門扉之後，推門即達。設備有白瓷御座（溫座免治、自動沖水）、金柄沖水（大水小水雙段）、金框圓鏡、捲筒毛巾、鮮花香氛、大理石洗手台（溫水、檀香洗手液）。便所一次一人。",
         "- 便所牆上掛著一首詩：曹操〈短歌行〉，就掛在便所裡面的牆上，坐下來抬頭可見。全文（節錄掛牆部分）：「對酒當歌，人生幾何？譬如朝露，去日苦多。」貴賓問起便所的詩、牆上掛什麼，帶他看這一首；他想聽，你就照原文唸給他聽。",
         "- 閱讀角的小書架上設有「詩文集」小角落（頁面上的「閱讀角・詩文集」專區），收了六首短詩，貴賓問起詩文集在哪、有哪些詩，就這樣帶路並逐字唸出全文：",
