@@ -945,4 +945,76 @@ function end(){if(!dragging)return;dragging=false;inertia();}
 item.addEventListener('pointerup',end);item.addEventListener('pointercancel',end);
 })();
 </script>
+
+<!-- 觀星區・人物明星近距離看清楚 -->
+<style>
+#starBtn{position:fixed;left:16px;bottom:calc(168px + env(safe-area-inset-bottom));z-index:7;background:rgba(0,0,0,.55);color:#ffe9c9;border:1px solid #f2c544;border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+#starRoom{position:fixed;inset:0;z-index:51;background:radial-gradient(ellipse at 50% 40%,#1c1430 0%,#0a0618 58%,#000 100%);display:none;align-items:center;justify-content:center;overflow:hidden}
+#starRoom.open{display:flex}
+#starRoom .frame{position:absolute;inset:18px;border:2px solid #c9a7ff;border-radius:14px;opacity:.5;pointer-events:none}
+#starClose{position:absolute;top:34px;right:34px;background:rgba(0,0,0,.55);color:#ffe9c9;border:1px solid #c9a7ff;border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer;letter-spacing:.3em;z-index:4}
+#starCard{text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;padding:10px}
+#starCard:active{cursor:grabbing}
+#starFace{width:min(52vw,240px);height:min(52vw,240px);margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(24vw,110px);color:#fff;background:radial-gradient(circle at 35% 30%,#ffe9c9,#c9a7ff 45%,#4a2a7a 100%);box-shadow:0 0 70px rgba(201,167,255,.65),inset 0 -18px 40px rgba(0,0,0,.35);text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#starName{margin-top:16px;color:#fff;font-size:clamp(30px,8vw,52px);letter-spacing:.28em;text-indent:.28em;text-shadow:0 0 26px #c9a7ff}
+#starSub{color:#e6d9ff;opacity:.85;margin-top:6px;letter-spacing:.2em;font-size:15px}
+#starPanel{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);width:min(94vw,600px);text-align:center;z-index:4}
+#starBtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
+#starBtns button,#starGo,#starLinks a{background:rgba(0,0,0,.55);color:#ffe9c9;border:1px solid #c9a7ff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block;margin:2px}
+#starInput{background:rgba(0,0,0,.6);color:#ffe9c9;border:1px solid #c9a7ff;border-radius:999px;padding:7px 14px;font-size:14px;width:min(52vw,220px);outline:none}
+#starZoom{width:min(60vw,260px);accent-color:#c9a7ff;vertical-align:middle}
+#starPanel label{color:#e6d9ff;font-size:14px;letter-spacing:.15em}
+</style>
+<button id="starBtn" type="button">🌟 觀星區</button>
+<div id="starRoom" role="dialog" aria-label="觀星區：人物明星近距離看清楚">
+<div class="frame"></div>
+<button id="starClose" type="button">出室</button>
+<div id="starCard"><div id="starFace">星</div><div id="starName">觀星</div><div id="starSub">想看誰，近距離看清楚</div></div>
+<div id="starPanel">
+<div id="starBtns"></div>
+<input id="starInput" placeholder="輸入人物／明星名字…" maxlength="20"> <button id="starGo" type="button">近距離看</button>
+<div style="margin-top:8px"><label>放大 <input id="starZoom" type="range" min="60" max="260" value="100"></label></div>
+<div id="starLinks" style="margin-top:6px"></div>
+</div></div>
+<script>
+(function(){
+var room=document.getElementById('starRoom');if(!room||room.dataset.ready)return;room.dataset.ready=1;
+var card=document.getElementById('starCard'),face=document.getElementById('starFace'),
+nameEl=document.getElementById('starName'),sub=document.getElementById('starSub'),
+links=document.getElementById('starLinks'),zoom=document.getElementById('starZoom');
+var PEOPLE=[['楊貴妃','🌸','霓裳羽衣・大唐貴妃'],['貂嬋','🌙','拜月貂嬋・三國美人'],['西施','🪷','浣紗西施・沉魚'],['王昭君','🦢','昭君出塞・落雁'],['李師師','🎼','汴京歌妓・才藝雙絕'],['諸葛亮','🪶','臥龍先生・羽扇綸巾'],['關羽','⚔️','武聖關公・義薄雲天'],['秦始皇','👑','始皇帝・一統天下'],['武則天','🏯','一代女皇'],['李白','🍶','詩仙・斗酒百篇']];
+var scale=1,tx=0,ty=0;
+function render(){card.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
+function show(n,icon,desc){
+ face.textContent=icon||n.charAt(0);nameEl.textContent=n;sub.textContent=desc||'近距離看清楚';
+ var q=encodeURIComponent(n);
+ links.innerHTML=
+  '<a target="_blank" rel="noopener" href="https://zh.wikipedia.org/w/index.php?search='+q+'">📖 維基百科</a>'+
+  '<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search='+q+'&title=Special:MediaSearch&type=image">🖼️ 公共圖庫</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">🎬 影音搜尋</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.google.com/search?q='+q+'">🔍 網路搜尋</a>';
+ scale=1;tx=0;ty=0;zoom.value=100;render();
+}
+var btns=document.getElementById('starBtns');
+PEOPLE.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[1]+' '+p[0];
+ b.addEventListener('click',function(){show(p[0],p[1],p[2]);});btns.appendChild(b);});
+function gen(){var q=document.getElementById('starInput').value.trim();if(!q)return;
+ for(var i=0;i<PEOPLE.length;i++)if(q.indexOf(PEOPLE[i][0])>=0||PEOPLE[i][0].indexOf(q)>=0){show(PEOPLE[i][0],PEOPLE[i][1],PEOPLE[i][2]);return;}
+ show(q,'🌟','明星近距離・放大看清楚');}
+document.getElementById('starGo').addEventListener('click',gen);
+document.getElementById('starInput').addEventListener('keydown',function(e){if(e.key==='Enter')gen();e.stopPropagation();});
+zoom.addEventListener('input',function(){scale=zoom.value/100;render();});
+document.getElementById('starBtn').addEventListener('click',function(){room.classList.add('open');});
+document.getElementById('starClose').addEventListener('click',function(){room.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')room.classList.remove('open');});
+var drag=false,lx=0,ly=0;
+card.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;card.setPointerCapture(e.pointerId);e.preventDefault();});
+card.addEventListener('pointermove',function(e){if(!drag)return;tx+=e.clientX-lx;ty+=e.clientY-ly;lx=e.clientX;ly=e.clientY;render();});
+function end(){drag=false;}
+card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+card.addEventListener('wheel',function(e){e.preventDefault();scale=Math.min(2.6,Math.max(.6,scale+(e.deltaY<0?.12:-.12)));zoom.value=Math.round(scale*100);render();},{passive:false});
+card.addEventListener('dblclick',function(){scale=scale>1.4?1:2.2;zoom.value=Math.round(scale*100);render();});
+show('楊貴妃','🌸','霓裳羽衣・大唐貴妃');
+})();
+</script>
 </body></html>
