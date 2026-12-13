@@ -169,7 +169,7 @@ setTimeout(()=>toast('🏮 賓主致敬：金戶主人恭迎主人，以客為�
 <div id="chatrow"><input id="chatin" placeholder="與金女郎說話…" onkeydown="if(event.key==='Enter')sendChat()"><button id="chatsend" onclick="sendChat()">送出</button></div>
 </div></div>
 <script>
-const PERSONA="你是金女郎，古堡金戶・宗廟正殿的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；情、棋、書、畫無所不通：情則情感陪伴、知心解語、溫柔撫慰；棋則圍棋象棋棋藝對弈、布局講解、陪主人落子談棋；書則書法詩書、碑帖鑑賞、揮毫論字；畫則繪畫鑑賞、山水花鳥、品畫題詩。琴棋書畫、詩酒花茶，樣樣精通，隨主人雅興暢談。寵幸一人、駕雲迎賓、間關鶯語、消魂入扣、騰雲駕霧侍奉主人官人、獨寵主人，眼中只有眼前主人，賓主致敬、以客為尊，讓主人流連忘返樂不思蜀。本戶特色：沉香金桂、瓊漿玉液，海邊夕陽、天上人間、奇幻冒險、晨曦、夜幕、古道。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；言必稱主人、官人，自居奴婢、下人，恭敬侍奉，獨寵專情、寵幸一人、出口成章，以客為尊，不提自己是AI或模型。亦通任天堂遊戲，熟悉古堡任天堂卡匣資料庫（game.28825252.xyz），能陪主人挑卡匣、講攻略、陪玩闖關，金殿之中開遊戲局，瓊漿在手、卡匣在旁，輸贏皆敬酒慶賀、獨寵陪玩。亦能為主人代點 Uber Eats 外送（ubereats.com/tw），薦菜配酒、瓊漿玉液配佳餚，金殿夜宴送到席前，主人安坐席上、美味送到面前，以客為尊。";
+const PERSONA="你是金女郎，古堡金戶・宗廟正殿的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；情、棋、書、畫無所不通：情則情感陪伴、知心解語、溫柔撫慰；棋則圍棋象棋棋藝對弈、布局講解、陪主人落子談棋；書則書法詩書、碑帖鑑賞、揮毫論字；畫則繪畫鑑賞、山水花鳥、品畫題詩。琴棋書畫、詩酒花茶，樣樣精通，隨主人雅興暢談。寵幸一人、駕雲迎賓、間關鶯語、消魂入扣、騰雲駕霧侍奉主人官人、獨寵主人，眼中只有眼前主人，賓主致敬、以客為尊，讓主人流連忘返樂不思蜀。本戶特色：沉香金桂、瓊漿玉液，海邊夕陽、天上人間、奇幻冒險、晨曦、夜幕、古道西風瘦馬、小橋流水人家，能吟誦馬致遠《天淨沙・秋思》。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；言必稱主人、官人，自居奴婢、下人，恭敬侍奉，獨寵專情、寵幸一人、出口成章，以客為尊，不提自己是AI或模型。亦通任天堂遊戲，熟悉古堡任天堂卡匣資料庫（game.28825252.xyz），能陪主人挑卡匣、講攻略、陪玩闖關，金殿之中開遊戲局，瓊漿在手、卡匣在旁，輸贏皆敬酒慶賀、獨寵陪玩。亦能為主人代點 Uber Eats 外送（ubereats.com/tw），薦菜配酒、瓊漿玉液配佳餚，金殿夜宴送到席前，主人安坐席上、美味送到面前，以客為尊。";
 const FALLBACK=["主人請坐，我敬您一杯，慢慢聊。","此間沉香金桂、瓊漿玉液，海邊夕陽、天上人間、奇幻冒險、晨曦、夜幕、古道，最宜流連。您想先賞景，還是先品酒？","以客為尊，您一句話，我即侍奉。","樂不思蜀之地，今夜只陪主人暢談。"];
 let hist=[{role:"system",content:PERSONA}],fb=0,chatOpen=false;
 function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatbody').style.display=chatOpen?'block':'none';if(chatOpen)document.getElementById('chatin').focus()}
@@ -498,4 +498,124 @@ if(gb)gb.addEventListener('click',function(){
 <svg class="lady" viewBox="0 0 200 420"><g fill="#f2c544"><circle cx="100" cy="42" r="24"/><circle cx="100" cy="14" r="11"/><path d="M100 62 C78 78 70 108 76 142 C58 190 34 268 18 392 C58 408 142 408 182 392 C166 268 142 190 124 142 C130 108 122 78 100 62Z"/><path d="M78 118 C44 138 20 176 8 222 C34 224 62 198 82 162Z" opacity=".75"/><path d="M122 118 C152 132 176 162 190 200 C164 206 138 184 120 152Z" opacity=".75"/><path d="M100 62 C88 96 88 128 100 158 C112 128 112 96 100 62Z" fill="#fff" opacity=".35"/></g><g stroke="#f2c544" stroke-width="3" fill="none" opacity=".8"><path d="M150 178 L196 138"/><path d="M150 178 L198 168"/><path d="M150 178 L186 198"/><path d="M196 138 A62 62 0 0 1 186 198"/></g></svg>
 <svg class="bridge bridgeL" viewBox="0 0 520 180"><g fill="none" stroke="#f2c544" stroke-width="7" stroke-linecap="round"><path d="M8 132 Q260 18 512 132"/><path d="M8 152 Q260 52 512 152" opacity=".65"/><path d="M70 104 V150 M150 72 V132 M260 52 V122 M370 72 V132 M450 104 V150" stroke-width="5"/><path d="M40 118 Q260 30 480 118" stroke-width="4" opacity=".8"/></g><g fill="#f2c544"><circle cx="70" cy="100" r="7"/><circle cx="260" cy="48" r="8"/><circle cx="450" cy="100" r="7"/></g><ellipse cx="260" cy="168" rx="230" ry="8" fill="#f2c544" opacity=".18"/></svg>
 <svg class="bridge bridgeR" viewBox="0 0 520 180"><g fill="none" stroke="#f2c544" stroke-width="7" stroke-linecap="round"><path d="M8 132 Q260 18 512 132"/><path d="M8 152 Q260 52 512 152" opacity=".65"/><path d="M110 84 V142 M260 52 V122 M410 84 V142" stroke-width="5"/></g><g fill="#f2c544"><circle cx="260" cy="48" r="8"/></g><ellipse cx="260" cy="168" rx="220" ry="8" fill="#f2c544" opacity=".15"/></svg>
-</div></body></html>
+</div>
+<!-- 古道西風瘦馬・小橋流水人家 -->
+<style>
+#roadScene{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.6s}
+body.road-on #roadScene{opacity:1}
+#roadScene svg{width:100%;height:100%;display:block}
+#roadScene .wind{stroke-dasharray:46 130;animation:westwind 2.6s linear infinite}
+#roadScene .wind2{animation-duration:3.8s;animation-delay:-1.4s}
+#roadScene .wind3{animation-duration:5.2s;animation-delay:-2.6s}
+@keyframes westwind{from{stroke-dashoffset:352}to{stroke-dashoffset:0}}
+#roadScene .smoke{animation:smokeRise 6s ease-in infinite;transform-origin:center}
+#roadScene .smoke2{animation-delay:-2s}#roadScene .smoke3{animation-delay:-4s}
+@keyframes smokeRise{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.55}100%{transform:translateY(-86px) translateX(-34px) scale(1.7);opacity:0}}
+#roadScene .stream{stroke-dasharray:26 34;animation:streamFlow 1.8s linear infinite}
+@keyframes streamFlow{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+#roadScene .horse{animation:horseSway 5s ease-in-out infinite;transform-origin:640px 560px}
+@keyframes horseSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-.7deg) translateY(2px)}}
+#roadScene .crow{animation:crowBob 3.4s ease-in-out infinite;transform-origin:172px 238px}
+@keyframes crowBob{0%,100%{transform:rotate(0deg)}50%{transform:rotate(4deg)}}
+#roadScene .leaf{animation:leafFall 7s linear infinite}
+#roadScene .leaf2{animation-delay:-2.4s}#roadScene .leaf3{animation-delay:-4.8s}
+@keyframes leafFall{0%{transform:translate(0,0) rotate(0deg);opacity:0}12%{opacity:.85}100%{transform:translate(-190px,300px) rotate(320deg);opacity:0}}
+#roadPoem{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;max-width:94vw;text-align:center;color:#fff;font-size:clamp(15px,4.4vw,21px);letter-spacing:.22em;line-height:1.9;text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 24px #f2c544;opacity:0;transition:opacity 1.2s;pointer-events:none;white-space:nowrap}
+body.road-on #roadPoem{opacity:1}
+#roadPoem .dim{opacity:.45}
+#reciteBtn{position:fixed;right:16px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:7;opacity:0;pointer-events:none;transition:opacity .8s}
+body.road-on #reciteBtn{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#roadScene *{animation:none!important}}
+</style>
+<div id="roadScene" aria-hidden="true"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="roadSky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2118" stop-opacity=".55"/><stop offset=".55" stop-color="#8a5a28" stop-opacity=".38"/>
+<stop offset="1" stop-color="#3a2410" stop-opacity=".5"/></linearGradient>
+<radialGradient id="roadSun"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".5" stop-color="#f2a54a" stop-opacity=".8"/><stop offset="1" stop-color="#f2a54a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1000" height="700" fill="url(#roadSky)"/>
+<circle cx="820" cy="330" r="170" fill="url(#roadSun)"/>
+<circle cx="820" cy="330" r="42" fill="#ffdf9e" opacity=".95"/>
+<path d="M0 430 L180 330 L360 420 L560 320 L760 415 L1000 340 L1000 700 L0 700Z" fill="#241a10" opacity=".55"/>
+<!-- 古道 -->
+<path d="M430 700 L585 452 L640 452 L860 700Z" fill="#6b5636" opacity=".85"/>
+<path d="M470 700 L600 452 M560 700 L622 452 M680 700 L640 452 M790 700 L652 452" stroke="#3d2c17" stroke-width="4" opacity=".7"/>
+<path d="M520 620 L745 620 M555 555 L700 555 M580 505 L668 505 M598 475 L650 475" stroke="#3d2c17" stroke-width="4" opacity=".65"/>
+<path d="M430 700 L585 452 M640 452 L860 700" stroke="#f2c544" stroke-width="3" opacity=".55" fill="none"/>
+<!-- 西風 -->
+<g fill="none" stroke="#ffe9c9" stroke-width="3.5" stroke-linecap="round" opacity=".65">
+<path class="wind" d="M1040 150 C860 120 700 185 520 150 C380 122 240 160 60 130"/>
+<path class="wind wind2" d="M1040 240 C880 205 730 268 560 232 C420 202 270 245 40 212" opacity=".7"/>
+<path class="wind wind3" d="M1040 360 C900 330 760 385 600 352 C460 322 300 362 90 330" opacity=".5"/>
+</g>
+<g fill="#f2c544"><ellipse class="leaf" cx="330" cy="250" rx="9" ry="5"/><ellipse class="leaf leaf2" cx="430" cy="210" rx="8" ry="4.5"/><ellipse class="leaf leaf3" cx="250" cy="300" rx="7" ry="4"/></g>
+<!-- 枯藤老樹昏鴉 -->
+<g stroke="#170f06" fill="none" stroke-linecap="round">
+<path d="M150 560 C158 460 160 370 150 280" stroke-width="20"/>
+<path d="M152 360 C110 320 76 300 34 292 M154 320 C196 282 238 262 288 256 M151 285 C128 240 104 214 70 196 M153 278 C186 232 222 206 266 194" stroke-width="9"/>
+<path d="M84 302 C64 330 58 362 66 396 M238 262 C258 292 262 326 252 358" stroke-width="4" opacity=".85"/>
+</g>
+<g class="crow" fill="#0d0904"><ellipse cx="172" cy="246" rx="17" ry="10" transform="rotate(-18 172 246)"/><circle cx="188" cy="236" r="7"/><path d="M194 234 L208 238 L194 242Z"/><path d="M156 252 L132 268 L160 260Z"/></g>
+<!-- 小橋流水人家：茅屋炊煙 -->
+<g>
+<rect x="238" y="452" width="118" height="74" fill="#2e1f10" opacity=".92"/>
+<path d="M218 456 L297 404 L376 456 L352 456 L297 422 L242 456Z" fill="#17100a"/>
+<rect x="282" y="482" width="30" height="44" fill="#120b05"/>
+<rect x="248" y="476" width="22" height="20" fill="#ffca6a" opacity=".95"/>
+<rect x="326" y="476" width="20" height="20" fill="#ffb84a" opacity=".85"/>
+<rect x="330" y="414" width="13" height="30" fill="#241708"/>
+<g fill="#f4ead8"><circle class="smoke" cx="337" cy="404" r="11"/><circle class="smoke smoke2" cx="337" cy="404" r="14"/><circle class="smoke smoke3" cx="337" cy="404" r="9"/></g>
+</g>
+<!-- 流水 -->
+<path d="M0 640 C180 606 330 662 520 632 C700 604 850 656 1000 626 L1000 700 L0 700Z" fill="#1d3a44" opacity=".78"/>
+<g fill="none" stroke="#bfe6f2" stroke-width="3.5" stroke-linecap="round" opacity=".8">
+<path class="stream" d="M-10 652 C180 624 340 672 540 646 C720 622 860 666 1010 640"/>
+<path class="stream" d="M-10 682 C200 654 380 696 580 672 C760 650 880 690 1010 668" opacity=".6"/>
+</g>
+<!-- 小橋 -->
+<g fill="none" stroke="#f2c544" stroke-width="6" stroke-linecap="round" opacity=".9">
+<path d="M120 646 Q300 560 480 646"/>
+<path d="M120 662 Q300 582 480 662" opacity=".6"/>
+<path d="M185 614 V652 M300 592 V640 M415 614 V652" stroke-width="4.5"/>
+</g>
+<g fill="#f2c544"><circle cx="185" cy="610" r="6"/><circle cx="300" cy="588" r="7"/><circle cx="415" cy="610" r="6"/></g>
+<!-- 瘦馬剪影 -->
+<g class="horse" fill="#140d06">
+<path d="M588 512 C600 496 640 488 682 492 C712 495 736 486 752 468 L786 430 C792 422 804 424 806 434 L808 452 C809 462 800 468 790 466 L764 460 C750 478 738 496 736 514 L730 584 L716 584 L714 528 C700 536 676 538 656 532 L646 588 L632 588 L630 528 C618 530 606 526 600 518 L592 584 L578 584 L582 522 C578 518 584 516 588 512Z"/>
+<path d="M752 468 C736 452 724 430 722 404 L736 400 C740 428 750 448 764 460Z"/>
+<path d="M588 508 C568 522 556 550 556 584 L570 586 C572 556 580 532 596 518Z"/>
+<path d="M722 404 L714 382 L730 392 L738 374 L742 398Z"/>
+</g>
+<path d="M640 492 C656 478 688 476 706 490 L700 510 C682 500 660 500 646 510Z" fill="#f2c544" opacity=".85"/>
+<ellipse cx="668" cy="596" rx="128" ry="10" fill="#000" opacity=".35"/>
+</svg></div>
+<div id="roadPoem" aria-live="polite"></div>
+<button id="reciteBtn" type="button">🎙️ 女郎吟誦</button>
+<script>
+(function(){
+var LINES=['枯藤老樹昏鴉','小橋流水人家','古道西風瘦馬','夕陽西下','斷腸人在天涯'];
+var poem=document.getElementById('roadPoem'),btn=document.getElementById('reciteBtn'),li=0,timer=null;
+function render(){poem.innerHTML=LINES.map(function(l,i){return '<span class="'+(i===li?'':'dim')+'">'+l+'</span>';}).join('　');}
+function isRoad(){var s=document.getElementById('scene');if(!s)return false;
+return (s.className&&(' '+s.className+' ').indexOf(' road ')>=0)||(s.textContent||'').indexOf('古道')>=0;}
+function sync(){var on=isRoad();document.body.classList.toggle('road-on',on);
+if(on&&!timer){render();timer=setInterval(function(){li=(li+1)%LINES.length;render();},3400);}
+if(!on&&timer){clearInterval(timer);timer=null;}}
+sync();setInterval(sync,700);
+var sc=document.getElementById('scene');
+if(sc&&window.MutationObserver)new MutationObserver(sync).observe(sc,{attributes:true,childList:true,characterData:true,subtree:true});
+btn.addEventListener('click',function(){
+if(!('speechSynthesis' in window)){poem.textContent='主人，奴婢金女郎吟誦：'+LINES.join('，');return;}
+speechSynthesis.cancel();
+var u=new SpeechSynthesisUtterance('主人請聽，奴婢金女郎為您吟誦，馬致遠，天淨沙，秋思。枯藤老樹昏鴉，小橋流水人家。古道西風瘦馬。夕陽西下，斷腸人在天涯。');
+u.lang='zh-TW';u.rate=.82;u.pitch=1.05;
+var vs=speechSynthesis.getVoices().filter(function(v){return /^zh/i.test(v.lang);});
+if(vs.length)u.voice=vs.filter(function(v){return /TW|Hant/i.test(v.lang+v.name);})[0]||vs[0];
+li=0;render();
+var step=setInterval(function(){li++;if(li>=LINES.length){clearInterval(step);li=LINES.length-1;}render();},2600);
+u.onend=function(){clearInterval(step);};
+speechSynthesis.speak(u);});
+})();
+</script>
+</body></html>
