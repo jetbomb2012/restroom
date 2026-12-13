@@ -64,7 +64,7 @@ body>div[style*="max-width:640px"]{display:none!important}
 <div class="door"><div class="door"><div class="door"><div id="scene" style="font-size:28px"></div><p id="poem"></p></div></div></div>
 <div id="btns"></div><p><button onclick="explore()">✨ 探索</button><button onclick="sound()">🔊 音景</button></p>
 <p id="timer">流連 0 秒</p></div><script>
-const S=[["🌧️ 煙雨江南","linear-gradient(180deg,#12261e,#2f5a48 55%,#9fc4ae)","煙雨濛濛杏花天，錫壺香茗潤心田。",165],["🌉 小橋流水","linear-gradient(180deg,#0e2018,#35604e 60%,#b5d4c2)","小橋流水人家，古道西風，溫潤如玉。",196],["🪷 採蓮曲","linear-gradient(180deg,#16281c,#3d6a4a 60%,#c4dcc0)","江南可採蓮，蓮葉何田田，女郎輕歌。",247]];let i=0,ctx,osc,gain,t0=Date.now();
+const S=[["🌧️ 煙雨江南","linear-gradient(180deg,#12261e,#2f5a48 55%,#9fc4ae)","煙雨濛濛杏花天，錫壺香茗潤心田。",165],["🌉 小橋流水","linear-gradient(180deg,#0e2018,#35604e 60%,#b5d4c2)","小橋流水人家，古道西風，溫潤如玉。",196],["🪷 採蓮曲","linear-gradient(180deg,#16281c,#3d6a4a 60%,#c4dcc0)","江南可採蓮，蓮葉何田田，女郎輕歌。",247,["🌅 晨曦江南", "linear-gradient(180deg,#24383a,#6a9a8a 48%,#f2d8a8 78%,#fff6e0)", "晨曦江南霧，奴婢錫女郎奉香茗，主人看小橋流水、曉煙初起。", 349],["🌌 夜幕錫河", "linear-gradient(180deg,#04141a,#0e2e3a 55%,#2e6a72)", "夜幕錫河靜，漁火點點，奴婢軟語陪主人，聽絲竹細雨。", 262],["🛤️ 古道石橋", "linear-gradient(180deg,#1a2a22,#3f5f4a 55%,#9ab8a0)", "古道石橋畔，柳絲垂水，奴婢扶主人慢行，採蓮曲裡話江南。", 311]]];let i=0,ctx,osc,gain,t0=Date.now();
 function show(){document.getElementById('b').style.background=S[i][1];document.getElementById('scene').textContent=S[i][0];document.getElementById('poem').textContent=S[i][2];
 if(osc)osc.frequency.value=S[i][3];}
 S.forEach((s,j)=>{let b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{i=j;show()};document.getElementById('btns').appendChild(b)});

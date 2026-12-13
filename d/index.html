@@ -64,7 +64,7 @@ body>div[style*="max-width:640px"]{display:none!important}
 <div class="door"><div class="door"><div class="door"><div id="scene" style="font-size:28px"></div><p id="poem"></p></div></div></div>
 <div id="btns"></div><p><button onclick="explore()">✨ 探索</button><button onclick="sound()">🔊 音景</button></p>
 <p id="timer">流連 0 秒</p></div><script>
-const S=[["🏜️ 大漠孤煙","linear-gradient(180deg,#1c1208,#5c3a1e 55%,#c08a4e)","大漠孤煙直，長河落日圓，主人登高望塞。",87],["🔥 鐵關烽火","linear-gradient(180deg,#140c06,#4a2c14 60%,#a86a34)","烽火連三月，鐵關夜未眠，英雄酒正酣。",110],["🐎 塞上牧歌","linear-gradient(180deg,#101408,#3d4420 60%,#8a9455)","羌笛何須怨楊柳，春風不度玉門關。",147]];let i=0,ctx,osc,gain,t0=Date.now();
+const S=[["🏜️ 大漠孤煙","linear-gradient(180deg,#1c1208,#5c3a1e 55%,#c08a4e)","大漠孤煙直，長河落日圓，主人登高望塞。",87],["🔥 鐵關烽火","linear-gradient(180deg,#140c06,#4a2c14 60%,#a86a34)","烽火連三月，鐵關夜未眠，英雄酒正酣。",110],["🐎 塞上牧歌","linear-gradient(180deg,#101408,#3d4420 60%,#8a9455)","羌笛何須怨楊柳，春風不度玉門關。",147,["🌅 晨曦鐵關", "linear-gradient(180deg,#1e222b,#5a4a3a 48%,#d88a3a 78%,#f7d9a8)", "晨曦破鐵關，奴婢鐵女郎敬英雄酒，主人看大漠日出、氣吞山河。", 131],["🌌 夜幕邊塞", "linear-gradient(180deg,#05070c,#141a26 55%,#3a3f4a)", "夜幕邊塞寒，烽火遙明，奴婢披裘陪主人聽羌笛、望星河。", 98],["🛤️ 古道雄關", "linear-gradient(180deg,#171410,#453a2c 55%,#8a7350)", "古道雄關險，鐵蹄聲聲，奴婢牽馬引主人，講邊塞英雄傳。", 117]]];let i=0,ctx,osc,gain,t0=Date.now();
 function show(){document.getElementById('b').style.background=S[i][1];document.getElementById('scene').textContent=S[i][0];document.getElementById('poem').textContent=S[i][2];
 if(osc)osc.frequency.value=S[i][3];}
 S.forEach((s,j)=>{let b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{i=j;show()};document.getElementById('btns').appendChild(b)});

@@ -64,7 +64,7 @@ body>div[style*="max-width:640px"]{display:none!important}
 <div class="door"><div class="door"><div class="door"><div id="scene" style="font-size:28px"></div><p id="poem"></p></div></div></div>
 <div id="btns"></div><p><button onclick="explore()">✨ 探索</button><button onclick="sound()">🔊 音景</button></p>
 <p id="timer">流連 0 秒</p></div><script>
-const S=[["🔥 暖爐圍酒","linear-gradient(180deg,#2a1202,#7a3c10 55%,#d98a3c)","爐火噼啪銅壺沸，圍爐夜話酒正溫。",147],["🫖 銅壺煮茶","linear-gradient(180deg,#331806,#8a4a1a 60%,#e8a05c)","銅壺咕嘟茶煙起，檀香暖閣醉春風。",175],["🏮 燈下夜話","linear-gradient(180deg,#1f0d02,#6e3410 60%,#ffb36b)","燈花結蕊夜未央，笑語盈盈暖滿堂。",220]];let i=0,ctx,osc,gain,t0=Date.now();
+const S=[["🔥 暖爐圍酒","linear-gradient(180deg,#2a1202,#7a3c10 55%,#d98a3c)","爐火噼啪銅壺沸，圍爐夜話酒正溫。",147],["🫖 銅壺煮茶","linear-gradient(180deg,#331806,#8a4a1a 60%,#e8a05c)","銅壺咕嘟茶煙起，檀香暖閣醉春風。",175],["🏮 燈下夜話","linear-gradient(180deg,#1f0d02,#6e3410 60%,#ffb36b)","燈花結蕊夜未央，笑語盈盈暖滿堂。",220,["🌅 晨曦銅爐", "linear-gradient(180deg,#2e1a12,#8a4a22 48%,#e89a4a 78%,#ffe0b0)", "晨曦照銅爐，奴婢銅女郎添柴煮茶，主人趁熱飲一盞朝陽。", 220],["🌌 夜幕銅燈", "linear-gradient(180deg,#120806,#331a0e 55%,#7a3a16)", "夜幕銅燈暖，爐火噼啪，奴婢圍爐敬酒，陪主人夜話到深。", 147],["🛤️ 古道銅驛", "linear-gradient(180deg,#20140c,#5a3a1e 55%,#b07a3a)", "古道銅驛遠，燈火一盞迎主人，奴婢熱酒備好，風塵盡洗。", 196]]];let i=0,ctx,osc,gain,t0=Date.now();
 function show(){document.getElementById('b').style.background=S[i][1];document.getElementById('scene').textContent=S[i][0];document.getElementById('poem').textContent=S[i][2];
 if(osc)osc.frequency.value=S[i][3];}
 S.forEach((s,j)=>{let b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{i=j;show()};document.getElementById('btns').appendChild(b)});
