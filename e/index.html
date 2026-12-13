@@ -777,4 +777,42 @@ svg.addEventListener('click',function(){svg.classList.toggle('lit');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')room.classList.remove('open');});
 })();
 </script>
+
+<!-- 觀橙室360度拖曳旋轉 -->
+<style>
+#orangeOnly{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+#orangeOnly:active{cursor:grabbing}
+#orangeAngle{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);color:#ffe9c9;opacity:.65;font-size:14px;letter-spacing:.35em;text-indent:.35em;pointer-events:none}
+</style>
+<script>
+(function(){
+var svg=document.getElementById('orangeOnly'),room=document.getElementById('orangeRoom');
+if(!svg||!room||document.getElementById('orangeAngle'))return;
+var label=document.createElement('div');label.id='orangeAngle';label.textContent='拖曳旋轉・0°';room.appendChild(label);
+var shine=svg.querySelector('.shine'),dots=document.getElementById('orangeDots');
+var angle=0,vel=0,dragging=false,lastX=0,lastT=0,raf=null;
+function render(){
+ var rad=angle*Math.PI/180,s=Math.sin(rad),c=Math.cos(rad);
+ var scaleX=0.84+0.16*Math.abs(c);
+ svg.style.transform='perspective(900px) rotateY('+(s*26).toFixed(2)+'deg) scaleX('+scaleX.toFixed(3)+')';
+ if(shine)shine.setAttribute('transform','rotate(-28 182 148) translate('+(s*64).toFixed(1)+' '+(-Math.abs(s)*10).toFixed(1)+')');
+ if(dots)dots.setAttribute('transform','translate('+(s*22).toFixed(1)+' 0)');
+ var deg=((Math.round(angle)%360)+360)%360;
+ label.textContent='拖曳旋轉・'+deg+'°';
+}
+function inertia(){
+ if(dragging)return;
+ if(Math.abs(vel)>0.02){angle+=vel;vel*=0.94;render();raf=requestAnimationFrame(inertia);}
+ else{vel=0;raf=null;}
+}
+svg.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastT=performance.now();vel=0;
+ if(raf)cancelAnimationFrame(raf);svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',function(e){if(!dragging)return;
+ var now=performance.now(),dx=e.clientX-lastX,dt=Math.max(now-lastT,1);
+ angle+=dx*0.55;vel=dx*0.55*(16/dt);lastX=e.clientX;lastT=now;render();});
+function end(e){if(!dragging)return;dragging=false;inertia();}
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+render();
+})();
+</script>
 </body></html>
