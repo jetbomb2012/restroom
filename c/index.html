@@ -730,45 +730,51 @@ speechSynthesis.speak(u);});
 })();
 </script>
 
-<!-- 觀橙・單橙特寫 -->
+
+<!-- 觀橙室・單橙居中別無他物 -->
 <style>
-#oneOrange{margin-top:18px;padding-top:16px;border-top:1px dashed #e89a4a;text-align:center}
-#oneOrange .frame{display:inline-block;padding:14px;background:#100c06;border:6px solid #e89a4a;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.65),inset 0 0 0 2px rgba(0,0,0,.6),0 0 34px #e89a4a;cursor:pointer}
-#oneOrange svg{width:min(78vw,380px);height:auto;display:block}
-#oneOrange .halo{animation:orangeHalo 5s ease-in-out infinite}
+#orangeRoomBtn{position:fixed;left:16px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:7}
+#orangeRoom{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 46%,#241a0e 0%,#0d0906 58%,#000 100%);display:none;align-items:center;justify-content:center}
+#orangeRoom.open{display:flex}
+#orangeRoom .roomFrame{position:absolute;inset:18px;border:2px solid #e89a4a;border-radius:14px;opacity:.55;pointer-events:none}
+#orangeRoom svg{width:min(72vw,420px);height:auto;display:block;cursor:pointer}
+#orangeRoom .halo{animation:orangeHalo 5s ease-in-out infinite}
 @keyframes orangeHalo{0%,100%{opacity:.5}50%{opacity:.95}}
-#oneOrange .shine{transition:transform 1.2s ease;transform-origin:230px 190px}
-#oneOrange .frame:hover .shine,#oneOrange .frame.lit .shine{transform:translate(26px,-14px)}
-#oneOrange h3{color:#fff;font-size:clamp(22px,6vw,32px);letter-spacing:.6em;text-indent:.6em;margin:14px 0 4px;text-shadow:0 0 20px #f28c1d}
-#oneOrange p{color:#f5e6c8;letter-spacing:.18em;line-height:1.9;font-size:15px}
-@media (prefers-reduced-motion:reduce){#oneOrange *{animation:none!important}}
+#orangeRoom .shine{transition:transform 1.2s ease}
+#orangeRoom svg.lit .shine{transform:translate(26px,-14px)}
+#orangeRoomClose{position:absolute;top:34px;right:34px;background:rgba(0,0,0,.55);color:#ffe9c9;border:1px solid #e89a4a;border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer;letter-spacing:.3em}
+@media (prefers-reduced-motion:reduce){#orangeRoom *{animation:none!important}}
 </style>
+<button id="orangeRoomBtn" type="button">🍊 觀橙室</button>
+<div id="orangeRoom" role="dialog" aria-label="觀橙室：單橙居中，別無他物">
+<div class="roomFrame"></div>
+<button id="orangeRoomClose" type="button">出室</button>
+<svg id="orangeOnly" viewBox="0 0 460 430" aria-label="一橙">
+<defs><radialGradient id="roomOrangeBody" cx=".36" cy=".3" r=".85">
+<stop offset="0" stop-color="#ffd76a"/><stop offset=".38" stop-color="#f7a51d"/><stop offset=".78" stop-color="#e8760a"/><stop offset="1" stop-color="#b35004"/></radialGradient>
+<radialGradient id="roomOrangeHalo"><stop offset="0" stop-color="#f7a51d" stop-opacity=".55"/><stop offset="1" stop-color="#f7a51d" stop-opacity="0"/></radialGradient></defs>
+<circle class="halo" cx="230" cy="215" r="196" fill="url(#roomOrangeHalo)"/>
+<ellipse cx="230" cy="362" rx="138" ry="20" fill="#000" opacity=".6"/>
+<circle cx="230" cy="215" r="132" fill="url(#roomOrangeBody)"/>
+<g id="orangeDots"></g>
+<ellipse class="shine" cx="182" cy="148" rx="52" ry="30" fill="#fff3cf" opacity=".55" transform="rotate(-28 182 148)"/>
+<path d="M230 84 C226 66 232 50 246 40" stroke="#4a5a1d" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M246 42 C286 12 336 14 362 34 C336 68 284 76 246 42Z" fill="#3f7a2a"/>
+<path d="M252 44 C292 34 328 34 356 36" stroke="#2c5a1c" stroke-width="3.5" fill="none"/>
+<circle cx="230" cy="86" r="7" fill="#8a5a10"/>
+</svg>
+</div>
 <script>
 (function(){
-var hall=document.getElementById('hall-gallery');if(!hall||document.getElementById('oneOrange'))return;
-var d=document.createElement('div');d.id='oneOrange';
-var dots='';
-for(var i=0;i<90;i++){var a=Math.random()*6.283,r=Math.sqrt(Math.random())*118;
-dots+='<circle cx="'+(230+Math.cos(a)*r).toFixed(1)+'" cy="'+(215+Math.sin(a)*r*.96).toFixed(1)+'" r="'+(1.4+Math.random()*2.2).toFixed(1)+'" fill="#c96a08" opacity="'+(0.18+Math.random()*0.3).toFixed(2)+'"/>';}
-d.innerHTML='<div class="frame" id="orangeFrame" title="點一點，移光觀橙"><svg viewBox="0 0 460 430" aria-label="觀橙：單橙特寫畫作">'
-+'<defs><radialGradient id="orangeBody" cx=".36" cy=".3" r=".85">'
-+'<stop offset="0" stop-color="#ffd76a"/><stop offset=".38" stop-color="#f7a51d"/><stop offset=".78" stop-color="#e8760a"/><stop offset="1" stop-color="#b35004"/></radialGradient>'
-+'<radialGradient id="orangeHalo"><stop offset="0" stop-color="#f7a51d" stop-opacity=".55"/><stop offset="1" stop-color="#f7a51d" stop-opacity="0"/></radialGradient>'
-+'<linearGradient id="orangeBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1710"/><stop offset="1" stop-color="#060403"/></linearGradient></defs>'
-+'<rect width="460" height="430" fill="url(#orangeBg)"/>'
-+'<circle class="halo" cx="230" cy="215" r="196" fill="url(#orangeHalo)"/>'
-+'<ellipse cx="230" cy="362" rx="138" ry="20" fill="#000" opacity=".6"/>'
-+'<circle cx="230" cy="215" r="132" fill="url(#orangeBody)"/>'
-+dots
-+'<ellipse class="shine" cx="182" cy="148" rx="52" ry="30" fill="#fff3cf" opacity=".55" transform="rotate(-28 182 148)"/>'
-+'<path d="M230 84 C226 66 232 50 246 40" stroke="#4a5a1d" stroke-width="8" fill="none" stroke-linecap="round"/>'
-+'<path d="M246 42 C286 12 336 14 362 34 C336 68 284 76 246 42Z" fill="#3f7a2a"/>'
-+'<path d="M252 44 C292 34 328 34 356 36" stroke="#2c5a1c" stroke-width="3.5" fill="none"/>'
-+'<circle cx="230" cy="86" r="7" fill="#8a5a10"/>'
-+'</svg></div>'
-+'<h3>觀橙</h3><p>別出心裁，只放一橙。<br>奴婢銅女郎陪主人觀橙——一橙一世界，圓滿即是福。</p>';
-hall.appendChild(d);
-document.getElementById('orangeFrame').addEventListener('click',function(){this.classList.toggle('lit');});
+var room=document.getElementById('orangeRoom'),svg=document.getElementById('orangeOnly'),dots=document.getElementById('orangeDots'),ns='http://www.w3.org/2000/svg';
+for(var i=0;i<90;i++){var a=Math.random()*6.283,r=Math.sqrt(Math.random())*118,c=document.createElementNS(ns,'circle');
+c.setAttribute('cx',(230+Math.cos(a)*r).toFixed(1));c.setAttribute('cy',(215+Math.sin(a)*r*.96).toFixed(1));
+c.setAttribute('r',(1.4+Math.random()*2.2).toFixed(1));c.setAttribute('fill','#c96a08');
+c.setAttribute('opacity',(0.18+Math.random()*0.3).toFixed(2));dots.appendChild(c);}
+document.getElementById('orangeRoomBtn').addEventListener('click',function(){room.classList.add('open');});
+document.getElementById('orangeRoomClose').addEventListener('click',function(){room.classList.remove('open');});
+svg.addEventListener('click',function(){svg.classList.toggle('lit');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')room.classList.remove('open');});
 })();
 </script>
 </body></html>
