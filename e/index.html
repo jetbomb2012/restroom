@@ -815,4 +815,81 @@ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
 render();
 })();
 </script>
+
+<!-- 觀物區・多物可觀想看即有 -->
+<style>
+#viewPanel{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:min(92vw,560px);text-align:center;z-index:3}
+#viewBtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
+#viewBtns button,#viewGo{background:rgba(0,0,0,.55);color:#ffe9c9;border:1px solid #f2c544;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+#viewBtns button.on{background:#f2c544;color:#241a0e}
+#viewInput{background:rgba(0,0,0,.6);color:#ffe9c9;border:1px solid #f2c544;border-radius:999px;padding:7px 14px;font-size:14px;width:min(56vw,240px);outline:none}
+#viewItem{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:min(38vw,200px);line-height:1;display:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 18px 34px rgba(0,0,0,.75)) drop-shadow(0 0 44px rgba(242,197,68,.35));z-index:2}
+#viewItem:active{cursor:grabbing}
+#viewName{position:absolute;left:50%;top:calc(44% + min(24vw,128px));transform:translateX(-50%);color:#ffe9c9;font-size:20px;letter-spacing:.4em;text-indent:.4em;display:none;z-index:2;text-shadow:0 2px 12px #000}
+</style>
+<script>
+(function(){
+var room=document.getElementById('orangeRoom'),svg=document.getElementById('orangeOnly');
+if(!room||document.getElementById('viewPanel'))return;
+var btn=document.getElementById('orangeRoomBtn');if(btn)btn.textContent='🏺 觀物區';
+room.setAttribute('aria-label','觀物區：橙、古物、兵器多物可觀，想看什麼就有什麼');
+var ITEMS=[
+ ['橙','🍊',['橙','橘','柑']],['青銅鼎','🏺',['鼎','青銅','古物','文物']],['玉璧','⭕',['玉璧','璧']],
+ ['劍','⚔️',['劍','宝剑','寶劍']],['槍','🔱',['槍','矛']],['弓','🏹',['弓','箭']],
+ ['玉佩','📿',['玉佩','玉']],['銅鏡','🪞',['鏡','銅鏡']],['刀','🗡️',['刀']],
+ ['戟','⚜️',['戟']],['古琴','🎼',['琴','箏']],['酒壺','🍶',['壺','酒']],
+ ['龍','🐉',['龍']],['鳳','🦚',['鳳']],['馬','🐴',['馬']],['獅','🦁',['獅']],
+ ['山','⛰️',['山']],['海','🌊',['海']],['月','🌙',['月']],['星','⭐',['星']],
+ ['花','🌸',['花']],['茶','🍵',['茶']],['書','📜',['書','卷']],['畫','🖼️',['畫']],
+ ['棋','♟️',['棋']],['燈','🏮',['燈']],['扇','🪭',['扇']],['傘','☂️',['傘']],
+ ['船','⛵',['船']],['城','🏯',['城','堡']],['冠','👑',['冠','冕']],['珠','🔮',['珠','寶']],
+ ['金','🪙',['金','幣']],['銀','🥈',['銀']],['銅','🥉',['銅']],['鐵','⚙️',['鐵']],
+ ['錫','🫙',['錫']],['蘋果','🍎',['蘋果']],['桃','🍑',['桃']],['葡萄','🍇',['葡萄']],
+ ['魚','🐟',['魚']],['鳥','🕊️',['鳥']],['虎','🐯',['虎']],['龜','🐢',['龜']],
+ ['鶴','🦢',['鶴']],['梅','🌺',['梅']],['蘭','🪷',['蘭','蓮']],['竹','🎋',['竹']],['松','🌲',['松']]
+];
+var panel=document.createElement('div');panel.id='viewPanel';
+panel.innerHTML='<div id="viewBtns"></div><input id="viewInput" placeholder="想看什麼？如：青銅鼎、劍、龍…" maxlength="20"> <button id="viewGo" type="button">生成展示</button>';
+room.appendChild(panel);
+var item=document.createElement('div');item.id='viewItem';room.appendChild(item);
+var name=document.createElement('div');name.id='viewName';room.appendChild(name);
+var btns=panel.querySelector('#viewBtns');
+function show(n,icon){
+ if(n==='橙'){item.style.display='none';name.style.display='none';if(svg)svg.style.visibility='visible';}
+ else{item.textContent=icon;item.style.display='block';name.textContent=n;name.style.display='block';if(svg)svg.style.visibility='hidden';}
+ angle=0;render();
+ Array.prototype.forEach.call(btns.children,function(b){b.classList.toggle('on',b.dataset.n===n);});
+}
+ITEMS.slice(0,12).forEach(function(it){
+ var b=document.createElement('button');b.type='button';b.textContent=it[1]+' '+it[0];b.dataset.n=it[0];
+ b.addEventListener('click',function(){show(it[0],it[1]);});btns.appendChild(b);
+});
+function gen(){
+ var q=panel.querySelector('#viewInput').value.trim();if(!q)return;
+ for(var i=0;i<ITEMS.length;i++){var it=ITEMS[i];
+  if(q.indexOf(it[0])>=0||it[2].some(function(k){return q.indexOf(k)>=0;})){show(it[0],it[1]);return;}}
+ var pool=['✨','🔮','🏺','🪭','🎐','🧿','🪔','🎭'],h=0;
+ for(var j=0;j<q.length;j++)h=(h*31+q.charCodeAt(j))>>>0;
+ show(q,pool[h%pool.length]);
+}
+panel.querySelector('#viewGo').addEventListener('click',gen);
+panel.querySelector('#viewInput').addEventListener('keydown',function(e){if(e.key==='Enter')gen();e.stopPropagation();});
+var angle=0,vel=0,dragging=false,lastX=0,lastT=0,raf=null;
+function render(){
+ var rad=angle*Math.PI/180,s=Math.sin(rad),c=Math.cos(rad);
+ item.style.transform='translate(-50%,-50%) perspective(900px) rotateY('+(s*38).toFixed(2)+'deg) scaleX('+(0.82+0.18*Math.abs(c)).toFixed(3)+')';
+ var lab=document.getElementById('orangeAngle');
+ if(lab&&item.style.display==='block')lab.textContent='拖曳旋轉・'+(((Math.round(angle)%360)+360)%360)+'°';
+}
+function inertia(){if(dragging)return;
+ if(Math.abs(vel)>0.02){angle+=vel;vel*=0.94;render();raf=requestAnimationFrame(inertia);}else vel=0;}
+item.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastT=performance.now();vel=0;
+ if(raf)cancelAnimationFrame(raf);item.setPointerCapture(e.pointerId);e.preventDefault();});
+item.addEventListener('pointermove',function(e){if(!dragging)return;
+ var now=performance.now(),dx=e.clientX-lastX,dt=Math.max(now-lastT,1);
+ angle+=dx*0.55;vel=dx*0.55*(16/dt);lastX=e.clientX;lastT=now;render();});
+function end(){if(!dragging)return;dragging=false;inertia();}
+item.addEventListener('pointerup',end);item.addEventListener('pointercancel',end);
+})();
+</script>
 </body></html>
