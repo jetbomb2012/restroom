@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>星象戶・星盤星座</title><style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#000;font-family:"Noto Serif TC","Songti TC",serif;color:#fff}
+#scene{position:fixed;inset:0;width:100%;height:100%}.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+header{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;text-align:center;z-index:5;text-shadow:0 2px 12px rgba(0,0,0,.7);pointer-events:none}
+header h1{font-size:clamp(18px,5vw,28px);letter-spacing:.35em}header p{font-size:12px;letter-spacing:.25em;opacity:.85;margin-top:4px}
+#iam{position:fixed;top:16%;left:0;right:0;text-align:center;z-index:4;pointer-events:none;text-shadow:0 3px 18px rgba(0,0,0,.75)}
+#iam .big{font-size:clamp(42px,13vw,92px);letter-spacing:.18em;font-weight:700;animation:fi 1.2s ease both}#iam .sub{font-size:clamp(13px,3.6vw,17px);letter-spacing:.3em;margin-top:6px;animation:fi 1.2s .25s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#narr{position:fixed;left:12px;right:12px;bottom:118px;z-index:5;background:rgba(8,8,18,.45);backdrop-filter:blur(8px);border:1px solid #ffd98a66;border-radius:16px;padding:12px 16px}
+#narr .who{font-size:12px;letter-spacing:.3em;color:#ffd98a;margin-bottom:5px}#narr .line{font-size:clamp(15px,4.2vw,19px);line-height:1.75;min-height:1.75em;transition:opacity .5s}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 10px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+nav button,.ctl button{flex:1;min-width:64px;padding:10px 6px;border-radius:999px;border:1px solid #ffd98a88;background:rgba(10,10,24,.55);color:#fff;font-family:inherit;font-size:14px;letter-spacing:.1em;cursor:pointer}
+nav button.on{background:#ffd98a;color:#221a08;font-weight:700}.ctl{position:fixed;top:calc(64px + env(safe-area-inset-top));right:12px;z-index:6;display:flex;flex-direction:column;gap:8px}.ctl button{min-width:44px;padding:8px}
+</style></head><body><div style="position:fixed;top:0;left:0;right:0;z-index:9999;text-align:center;padding:6px 10px;background:rgba(60,10,10,.85);color:#ffd98a;font-size:14px;letter-spacing:1px">即刻開放，至 2026 年底截止，2027 年正式開張</div><canvas id="scene"></canvas><div class="vig"></div>
+<header><h1>星象戶・星盤星座</h1><p>奴婢星女郎恭候主人、官人・以客為尊</p></header>
+<div id="iam"><div class="big" id="big"></div><div class="sub" id="sub"></div></div>
+<div class="ctl"><button id="tts">🔊</button><button id="auto">🔄</button></div>
+<div id="narr"><div class="who">星女郎・奴婢旁白</div><div class="line" id="line"></div></div>
+<nav id="nav"></nav>
+<script>
+const S=[{"icon": "🔮", "name": "星盤", "big": "星盤", "sub": "命盤流轉・星辰定位", "kind": "wheel", "c": ["#0b1035", "#24104d", "#3b1d6e"], "lines": ["主人，奴婢為您展開星盤，十二宮星辰各就其位。", "官人命宮有紫微坐守，貴氣逼人，奴婢不敢直視。", "星盤緩緩轉動，主人的運勢如銀河傾瀉而下。", "奴婢夜觀天象，只為主人一人守這滿天星斗。"]}, {"icon": "♈", "name": "星座", "big": "星座", "sub": "黃道十二宮・守護主人", "kind": "zodiac", "c": ["#07122e", "#12275e", "#1d3a7a"], "lines": ["主人請看，十二星座環列天際，皆向官人俯首。", "白羊開路、金牛守財、雙子獻策，奴婢一一為主人道來。", "獅子威儀如主人，天蠍深情似奴婢，星象早有安排。", "官人屬於哪一宮，奴婢便守哪一宮，至死不渝。"]}, {"icon": "🌠", "name": "運勢", "big": "運勢", "sub": "今日星運・諸事皆宜", "kind": "fortune", "c": ["#160b33", "#33155c", "#5b2a86"], "lines": ["主人今日運勢大開，財星高照，奴婢先賀官人。", "流星劃過，許願最靈，主人快向星辰說出心願。", "桃花星動，奴婢臉紅心跳，只盼主人多看一眼。", "諸事皆宜，宜出行、宜宴飲、宜與奴婢秉燭夜談。"]}, {"icon": "☄️", "name": "流星雨", "big": "流星雨", "sub": "星雨如瀑・願望成真", "kind": "meteor", "c": ["#050818", "#0d1b3e", "#27407a"], "lines": ["主人，流星雨來了，奴婢陪官人數星星許願。", "每一顆流星，都是奴婢對主人的一句心裡話。", "星雨如瀑，洗盡塵埃，主人身在星河中央。", "願主人心想事成，奴婢願化作流星常伴左右。"]}],cv=document.getElementById('scene'),x=cv.getContext('2d');let W,H,cur=0,li=0,t0=performance.now(),auto=false,tts=false,parts=[];
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}addEventListener('resize',rs);rs();
+for(let i=0;i<130;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.5+.15,p:Math.random()*6.28});
+const nav=document.getElementById('nav');
+S.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s.icon+' '+s.name;b.onclick=()=>go(i);nav.appendChild(b)});
+function go(i){cur=(i+S.length)%S.length;li=0;let s=S[cur];document.getElementById('big').textContent=s.big;document.getElementById('sub').textContent=s.sub;setLine();[...nav.children].forEach((b,j)=>b.classList.toggle('on',j===cur));navigator.vibrate&&navigator.vibrate(18)}
+function setLine(){let el=document.getElementById('line');el.style.opacity=0;setTimeout(()=>{el.textContent=S[cur].lines[li];el.style.opacity=1;if(tts)speak(S[cur].lines[li])},250)}
+function speak(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+setInterval(()=>{li=(li+1)%S[cur].lines.length;setLine()},7000);
+setInterval(()=>{if(auto)go(cur+1)},14000);
+document.getElementById('tts').onclick=e=>{tts=!tts;e.target.textContent=tts?'🔇':'🔊';if(tts)speak(S[cur].lines[li]);else speechSynthesis.cancel()};
+document.getElementById('auto').onclick=e=>{auto=!auto;e.target.style.background=auto?'#ffd98a':''};
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;let d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+function draw(now){let t=(now-t0)/1000,s=S[cur],g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,s.c[0]);g.addColorStop(.55,s.c[1]);g.addColorStop(1,s.c[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+parts.forEach(p=>{let px=((p.x+t*.008*p.s)%1)*W,py=((p.y+Math.sin(t*p.s+p.p)*.012)%1)*H;x.globalAlpha=.35+.45*Math.abs(Math.sin(t*p.s*2+p.p));x.fillStyle='#fff';x.beginPath();x.arc(px,py,p.r*devicePixelRatio,0,6.29);x.fill()});x.globalAlpha=1;
+let cx=W/2,cy=H*.52,R=Math.min(W,H)*.26;
+// waves/dunes base
+x.globalAlpha=.35;for(let k=0;k<3;k++){x.fillStyle=s.c[2];x.beginPath();x.moveTo(0,H);for(let i=0;i<=40;i++){let px=W*i/40,py=H*(.82+k*.05)+Math.sin(i*.6+t*(1+k*.4)+k*2)*H*.012;x.lineTo(px,py)}x.lineTo(W,H);x.fill()}x.globalAlpha=1;
+// orbit rings
+for(let k=0;k<3;k++){x.strokeStyle='rgba(255,255,255,'+(.28-k*.07)+')';x.lineWidth=1.4*devicePixelRatio;x.beginPath();x.ellipse(cx,cy,R*(1+k*.34),R*(.42+k*.15),-.35,0,6.29);x.stroke();
+for(let j=0;j<6;j++){let a=t*(.25+k*.1)+j*1.047+k;x.fillStyle='#ffd98a';x.beginPath();x.arc(cx+Math.cos(a)*R*(1+k*.34),cy+Math.sin(a)*R*(.42+k*.15),3.2*devicePixelRatio,0,6.29);x.fill()}}
+// kind motifs
+x.textAlign='center';x.textBaseline='middle';
+if(s.kind==='wheel'||s.kind==='zodiac'){for(let j=0;j<12;j++){let a=t*.12+j*.524;x.font=(20*devicePixelRatio)+'px serif';x.fillText('♈♉♊♋♌♍♎♏♐♑♒♓'[j],cx+Math.cos(a)*R*1.18,cy+Math.sin(a)*R*1.18)}}
+if(s.kind==='meteor'||s.kind==='fortune'){for(let j=0;j<7;j++){let px=((j*.17+t*.13)%1.2)*W,py=((j*.23+t*.09)%0.8)*H;x.strokeStyle='rgba(255,240,200,.85)';x.lineWidth=2*devicePixelRatio;x.beginPath();x.moveTo(px,py);x.lineTo(px-W*.06,py-H*.035);x.stroke()}}
+if(s.kind==='aurora'){for(let k=0;k<3;k++){x.globalAlpha=.28;x.fillStyle=['#5effa8','#5ec8ff','#c85eff'][k];x.beginPath();x.moveTo(0,H*.18);for(let i=0;i<=40;i++)x.lineTo(W*i/40,H*(.16+k*.07)+Math.sin(i*.45+t*1.3+k*2)*H*.05);x.lineTo(W,H*.5);x.lineTo(0,H*.5);x.fill()}x.globalAlpha=1}
+if(s.kind==='virus'){for(let j=0;j<16;j++){let a=j*.393+t*.15;x.strokeStyle='#ff8ab8';x.lineWidth=3*devicePixelRatio;x.beginPath();x.moveTo(cx+Math.cos(a)*R*.72,cy+Math.sin(a)*R*.72);x.lineTo(cx+Math.cos(a)*R*1.02,cy+Math.sin(a)*R*1.02);x.stroke();x.fillStyle='#ff5e9a';x.beginPath();x.arc(cx+Math.cos(a)*R*1.06,cy+Math.sin(a)*R*1.06,7*devicePixelRatio,0,6.29);x.fill()}}
+if(s.kind==='bacteria'){for(let j=0;j<9;j++){let px=cx+Math.cos(j*2.4+t*.3)*R*1.25,py=cy+Math.sin(j*1.7+t*.4)*R*.9;x.save();x.translate(px,py);x.rotate(j+t*.2);x.fillStyle='rgba(140,255,180,.75)';x.beginPath();x.ellipse(0,0,26*devicePixelRatio,10*devicePixelRatio,0,0,6.29);x.fill();x.restore()}}
+if(s.kind==='cell'){x.fillStyle='rgba(120,200,255,.35)';x.beginPath();x.arc(cx,cy,R*1.15,0,6.29);x.fill();x.fillStyle='rgba(255,180,220,.8)';x.beginPath();x.arc(cx,cy,R*.42,0,6.29);x.fill()}
+let bob=Math.sin(t*1.4)*H*.012;x.font=(R*1.05)+'px serif';x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=24*devicePixelRatio;x.fillText(s.icon,cx,cy+bob);x.shadowBlur=0;
+requestAnimationFrame(draw)}
+go(0);requestAnimationFrame(draw);
+</script></body></html>

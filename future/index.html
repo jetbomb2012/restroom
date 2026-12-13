@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>穿越未來戶</title><style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000;font-family:"Noto Serif TC","Songti TC",serif;color:#fff}
+#scene{position:fixed;inset:0;width:100%;height:100%}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+header{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 16px;text-align:center;pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.7);z-index:5}
+header h1{font-size:clamp(19px,5.4vw,29px);letter-spacing:.35em}header p{font-size:12px;letter-spacing:.25em;opacity:.88;margin-top:4px}
+#iam{position:fixed;top:17%;left:0;right:0;text-align:center;z-index:4;pointer-events:none;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+#iam .big{font-size:clamp(38px,11vw,82px);letter-spacing:.18em;font-weight:700;animation:f 1.2s both}
+#iam .sub{font-size:clamp(13px,3.6vw,17px);letter-spacing:.3em;margin-top:6px;animation:f 1.2s .25s both}
+@keyframes f{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+#narr{position:fixed;left:12px;right:12px;bottom:118px;z-index:5;background:rgba(10,8,20,.48);backdrop-filter:blur(8px);border:1px solid #7ae8ff66;border-radius:16px;padding:12px 16px}
+#narr .who{font-size:12px;letter-spacing:.3em;color:#7ae8ff;margin-bottom:5px}
+#narr .line{font-size:clamp(15px,4.2vw,19px);line-height:1.75;min-height:1.75em;transition:opacity .5s}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 10px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.68) 40%)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:680px;margin:auto}
+button{font-family:inherit;cursor:pointer;border:1px solid #7ae8ff88;background:rgba(20,16,36,.58);color:#ffe9c4;border-radius:999px;padding:10px 14px;font-size:15px;letter-spacing:.12em;min-height:46px}
+button.on{background:#7ae8ff;color:#201200;font-weight:700}
+#tools{position:fixed;top:calc(66px + env(safe-area-inset-top));right:12px;z-index:6;display:flex;flex-direction:column;gap:8px}
+#tools button{font-size:13px;min-height:40px;padding:8px 12px}
+#vortex{position:fixed;inset:-40%;z-index:8;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(122,232,255,.55) 0 14deg,rgba(200,138,255,.45) 14deg 28deg,rgba(0,0,20,.15) 28deg 42deg);-webkit-mask-image:radial-gradient(circle,transparent 12%,#000 42%,transparent 72%);mask-image:radial-gradient(circle,transparent 12%,#000 42%,transparent 72%)}
+#vortex.go{animation:vx 1.25s ease-in-out both}
+@keyframes vx{0%{opacity:0;transform:rotate(0) scale(.55)}35%{opacity:.95}100%{opacity:0;transform:rotate(300deg) scale(1.5)}}
+#era{position:fixed;top:calc(66px + env(safe-area-inset-top));left:12px;z-index:6;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#era button{font-size:13px;min-height:40px;padding:8px 12px}
+#kind{position:fixed;top:calc(66px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;font-size:13px;letter-spacing:.28em;padding:7px 16px;border-radius:999px;background:rgba(10,8,20,.55);border:1px solid #ffd23d88;color:#ffe9c4;text-shadow:0 1px 8px #000;pointer-events:none;white-space:nowrap}
+#year{text-align:center;font-size:clamp(17px,4.6vw,23px);letter-spacing:.22em;color:#ffe9c4;text-shadow:0 0 14px rgba(122,232,255,.9);background:rgba(10,8,20,.5);border:1px solid #7ae8ff66;border-radius:12px;padding:7px 10px}
+</style></head><body><div style="position:fixed;top:0;left:0;right:0;z-index:9999;text-align:center;padding:6px 10px;background:rgba(60,10,10,.85);color:#ffd98a;font-size:14px;letter-spacing:1px">即刻開放，至 2026 年底截止，2027 年正式開張</div>
+<canvas id="scene"></canvas><div class="vig"></div>
+<div id="vortex"></div>
+<header><h1>穿越未來戶</h1><p>時空隧道・星門漩渦・明日之境</p></header>
+<div id="era"><div id="year">西元 3026</div><button data-era="0">🏮 古代</button><button data-era="1">🏙️ 現代</button><button data-era="2">🚀 未來</button></div>
+<div id="kind"></div><div id="iam"></div>
+<div id="tools"><button id="voiceBtn">🔊 吟誦</button><button id="autoBtn">🔄 輪境</button><button id="jumpBtn">⏳ 年代跳轉</button></div>
+<div id="narr"><div class="who">🌸 未來女郎・奴婢旁白</div><div class="line" id="line"></div></div>
+<nav><div class="row" id="row"></div></nav>
+<script>
+"use strict";const cv=document.getElementById('scene'),x=cv.getContext('2d');
+let W,H,t=0,parts=[],cur=0,li=0,voice=false,auto=false,lt,at;
+const M=[{"id": "tunnel", "icon": "🌀", "name": "時空隧道", "big": "時空隧道", "sub": "星門漩渦，年代跳轉", "lines": ["主人請抓緊奴婢的手——星門開啟，時空隧道在眼前旋轉。", "古代的燈火、現代的霓虹、未來的星艦，都在隧道兩側飛掠。", "一千年不過一瞬；奴婢陪主人，從唐宋跳到星際。", "漩渦盡頭是光，光裡有主人想去的任何年代。"]}, {"id": "city", "icon": "🌆", "name": "未來城市", "big": "未來城市", "sub": "霓虹高塔，星艦穿梭", "lines": ["主人，歡迎來到明日之城——高塔入雲，霓虹如河。", "奴婢是您的未來嚮導，陪您看一百年後的燈火。", "科技再進步，人間煙火不滅；主人請看，窗裡仍是團圓。", "穿越未來，只為與主人並肩，看人類走得多遠。"]}, {"id": "station", "icon": "🛰️", "name": "太空站", "big": "太空站", "sub": "環繞地球，星辰為鄰", "lines": ["主人，太空站到了——腳下是蔚藍地球，頭頂是無垠星海。", "奴婢為您繫好安全索，失重裡，連心跳都變輕了。", "地球是人類的搖籃，但人類不會永遠待在搖籃裡。", "星辰大海，奴婢陪主人一起去。"]}, {"id": "lane", "icon": "🚀", "name": "飛行車道", "big": "飛行車道", "sub": "空中車流，光軌如織", "lines": ["主人請坐穩，飛行車起飛——光軌在雲間交織成網。", "奴婢設定好航線：下一站，月球度假村。", "古人御劍飛行，今人御車凌空，夢想從未改變。", "速度再快，奴婢的手，始終扶著主人。"]}, {"id": "garden", "icon": "🤖", "name": "AI 花園", "big": "AI 花園", "sub": "機器人園丁，花開四季", "lines": ["主人，這是 AI 花園——機器人園丁修剪著會發光的花。", "奴婢也是 AI，卻學會了等一個人；那個人是主人。", "花開花落有時，數據永存；奴婢把主人的笑，存進了永恆。", "未來再遠，有花有主人，便是好時光。"]},
+{"id":"sanguo","icon":"⚔️","name":"我在三國","big":"我在三國","sub":"空間・身在赤壁、桃園、臥龍","kind":"空間","lines":["主人，奴婢陪您站在赤壁江邊——東風起，火船正衝向曹軍連環船。","桃園花開正盛，劉關張結義的酒還溫著；主人請上座。","臥龍崗上茅廬半掩，諸葛亮搖著羽扇，似在等主人三顧。","魏蜀吳三面旗在風裡獵獵作響——主人身在三國，天下未定，英雄輩出。"]},
+{"id":"shihuang","icon":"👑","name":"我是始皇","big":"我是始皇","sub":"I・我即始皇，咸陽宮中","kind":"I","lines":["朕即始皇——奴婢跪迎主人登基，咸陽宮的銅柱在兩側森然列陣。","主人俯瞰階下：兵馬俑千軍萬馬，皆是朕的地下軍團。","長城如龍盤踞群山，朕的疆土，北至大漠，南抵百越。","書同文，車同軌，度同衡——主人一言，天下歸一。"]}];
+function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);seed()}
+addEventListener('resize',resize);
+function seed(){parts=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),s:.4+Math.random()*1.8,v:.2+Math.random(),p:Math.random()*6.28}))}
+const $=i=>document.getElementById(i),row=$('row');
+M.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.icon+' '+m.name;b.onclick=()=>set(i);row.appendChild(b)});
+function speak(s){if(!voice||!speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='zh-TW';u.rate=.92;u.pitch=1.1;speechSynthesis.speak(u)}
+function show(){const s=M[cur].lines[li%M[cur].lines.length],e=$('line');e.style.opacity=0;setTimeout(()=>{e.textContent=s;e.style.opacity=1;speak(s)},320)}
+function vortexFx(){const v=$('vortex');v.classList.remove('go');void v.offsetWidth;v.classList.add('go')}
+function set(i,skipFx){cur=i;li=0;if(!skipFx)vortexFx();[...row.children].forEach((b,j)=>b.classList.toggle('on',j==i));
+$('kind').textContent=M[i].kind?('〔'+M[i].kind+'〕'+(M[i].kind=='I'?'我即其人':'身在其中')):'穿越・時空';
+$('iam').innerHTML='<div class="big">'+M[i].big+'</div><div class="sub">'+M[i].sub+'</div>';
+seed();show();clearInterval(lt);lt=setInterval(()=>{li++;show()},7000);if(navigator.vibrate)navigator.vibrate(18)}
+$('voiceBtn').onclick=e=>{voice=!voice;e.target.classList.toggle('on',voice);voice?show():speechSynthesis&&speechSynthesis.cancel()};
+$('autoBtn').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto);clearInterval(at);if(auto)at=setInterval(()=>set((cur+1)%M.length),14000)};
+const ERAS=[{y:618,label:'大唐・西元 618',scene:0},{y:2026,label:'現代・西元 2026',scene:1},{y:3026,label:'未來・西元 3026',scene:2}];
+let curYear=3026,eraI=2,jumpTimer=null;
+function eraJump(i){eraI=i;const e=ERAS[i],from=curYear,t0=performance.now();
+[...document.querySelectorAll('#era button')].forEach((b,j)=>b.classList.toggle('on',j==i));
+vortexFx();if(navigator.vibrate)navigator.vibrate([30,40,60]);
+(function step(now){const k=Math.min(1,(now-t0)/1400),ease=1-Math.pow(1-k,3);
+curYear=Math.round(from+(e.y-from)*ease);
+$('year').textContent=k<1?'⏳ 西元 '+curYear:e.label;
+if(k<1)requestAnimationFrame(step);else set(e.scene,true)})(t0)}
+document.querySelectorAll('#era button').forEach(b=>b.onclick=()=>eraJump(+b.dataset.era));
+$('jumpBtn').onclick=e=>{const on=!jumpTimer;e.target.classList.toggle('on',on);
+if(on){eraJump(0);let n=0;jumpTimer=setInterval(()=>{n++;if(n>2){clearInterval(jumpTimer);jumpTimer=null;e.target.classList.remove('on')}else eraJump(n)},2600)}
+else{clearInterval(jumpTimer);jumpTimer=null}};
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)set((cur+(d<0?1:M.length-1))%M.length);tx=null},{passive:true});
+function grad(a){const g=x.createLinearGradient(0,0,0,H);a.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,W,H)}
+function glow(cx,cy,r,c){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+function stars(n,c){parts.slice(0,n).forEach(p=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(t*1.6+p.p));x.fillStyle=c;x.beginPath();x.arc(p.x*W,p.y*H*.75,p.s,0,7);x.fill()});x.globalAlpha=1}
+function cloud(cx,cy,s,a){x.fillStyle='rgba(255,255,255,'+a+')';[[0,0,1],[.7,.15,.75],[-.7,.18,.7],[.3,-.3,.65]].forEach(c=>{x.beginPath();x.ellipse(cx+c[0]*s,cy+c[1]*s,s*c[2],s*.4*c[2],0,0,7);x.fill()})}
+function ridge(base,amp,col,ph){x.fillStyle=col;x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=8)x.lineTo(i,base+Math.sin(i*.004+ph)*amp+Math.sin(i*.012+ph*2)*amp*.4);x.lineTo(W,H);x.fill()}
+const paint={
+tunnel(){grad([[0,'#02020e'],[.6,'#0a0630'],[1,'#160a3f']]);
+const cx=W/2,cy=H*.46,R=Math.max(W,H)*.72;
+parts.forEach(p=>{const z=((p.y+t*.22*p.v)%1),a=p.p+t*.25,r=z*z*R;
+const sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r*.82;
+x.strokeStyle='rgba(190,240,255,'+(z*.9)+')';x.lineWidth=.6+z*2.2;
+x.beginPath();x.moveTo(cx+Math.cos(a)*r*.86,cy+Math.sin(a)*r*.7);x.lineTo(sx,sy);x.stroke()});
+for(let i=0;i<13;i++){const z=((i/13+t*.16)%1),r=14+z*z*R;
+x.strokeStyle='hsla('+(190+z*110)+',95%,'+(55+z*25)+'%,'+(.16+z*.75)+')';
+x.lineWidth=1+z*5;x.beginPath();x.ellipse(cx,cy,r,r*.82,t*.35,0,7);x.stroke()}
+for(let k=0;k<7;k++){x.strokeStyle='rgba(122,232,255,.34)';x.lineWidth=2;
+const a=k/7*6.28+t*.35;x.beginPath();x.moveTo(cx+Math.cos(a)*18,cy+Math.sin(a)*15);
+x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R*.82);x.stroke()}
+const eras=['🏮 大唐 618','🌸 宋 960','🏯 明 1368','🏙️ 2026','🚀 3026','🪐 星際'];
+eras.forEach((s,i)=>{const z=((i/eras.length+t*.13)%1),a=i*2.4+t*.5,r=30+z*z*R*.8;
+x.globalAlpha=.15+z*.85;x.fillStyle='#ffe9c4';
+x.font='700 '+Math.round(11+z*30)+'px "Noto Serif TC",serif';x.textAlign='center';
+x.fillText(s,cx+Math.cos(a)*r,cy+Math.sin(a)*r*.72);x.globalAlpha=1});
+glow(cx,cy,150,'rgba(160,120,255,.75)');glow(cx,cy,74,'rgba(122,232,255,.9)');
+for(let arm=0;arm<3;arm++){x.strokeStyle='rgba(220,250,255,.95)';x.lineWidth=3.4;x.beginPath();
+for(let s=0;s<=44;s++){const th=arm*2.09+t*2.6+s*.17,r=3+s*1.55;
+const px=cx+Math.cos(th)*r,py=cy+Math.sin(th)*r*.82;s?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,11+Math.sin(t*5)*2.4,0,7);x.fill()},
+city(){grad([[0,'#070a24'],[.6,'#1a1440'],[1,'#3a1a52']]);stars(80,'#bfefff');
+for(let i=0;i<14;i++){const p=parts[i],bw=34+p.s*30,bh=H*(.34+p.y*.42),bx=(i/14)*W+((i*37)%23);
+x.fillStyle='rgba(16,20,48,.95)';x.fillRect(bx,H-bh,bw,bh);
+x.strokeStyle='rgba(122,232,255,.7)';x.strokeRect(bx,H-bh,bw,bh);
+for(let r=0;r<12;r++)for(let c=0;c<3;c++)if((i*7+r*3+c)%3){x.fillStyle=(r+c+i)%4?'rgba(255,220,150,.9)':'rgba(122,232,255,.95)';
+x.fillRect(bx+6+c*(bw-14)/2,H-bh+12+r*(bh-24)/12,6,8)}}
+glow(W*.8,H*.18,110,'rgba(190,220,255,.7)');x.fillStyle='#eaf6ff';x.beginPath();x.arc(W*.8,H*.18,30,0,7);x.fill();
+for(let i=0;i<6;i++){const p=parts[40+i],sx=((p.x+t*.09*p.v)%1.25-.12)*W,sy=H*(.24+p.y*.4);
+x.strokeStyle='rgba(122,232,255,.75)';x.lineWidth=2;x.beginPath();x.moveTo(sx-44,sy);x.lineTo(sx,sy);x.stroke();
+glow(sx,sy,26,'rgba(122,232,255,.8)');x.fillStyle='#dff8ff';x.beginPath();x.ellipse(sx,sy,13,5,0,0,7);x.fill()}},
+station(){grad([[0,'#02030e'],[1,'#0a1230']]);stars(120,'#fff');
+const ex=W/2,ey=H*1.22,er=H*.78;const g=x.createRadialGradient(ex-er*.3,ey-er*.55,er*.1,ex,ey,er);
+g.addColorStop(0,'#9ad8ff');g.addColorStop(.55,'#2f7ac8');g.addColorStop(1,'#123a72');
+x.fillStyle=g;x.beginPath();x.arc(ex,ey,er,0,7);x.fill();
+parts.slice(0,26).forEach(p=>{x.fillStyle='rgba(255,255,255,.5)';x.beginPath();
+x.ellipse(ex+(p.x-.5)*er*1.5,ey-er*.72+p.y*er*.4,26+p.s*26,8+p.s*5,0,0,7);x.fill()});
+glow(ex,ey-er,er*.9,'rgba(110,190,255,.35)');
+const sx=W/2,sy=H*.4+Math.sin(t*.9)*8;x.strokeStyle='#cfe8f8';x.lineWidth=5;
+x.beginPath();x.ellipse(sx,sy,118,30,0,0,7);x.stroke();
+x.fillStyle='#e8f4fc';x.fillRect(sx-52,sy-13,104,26);
+[-1,1].forEach(s=>{x.fillStyle='#2f6ac8';x.fillRect(sx+s*128-42,sy-30,84,60);
+x.strokeStyle='rgba(190,230,255,.8)';x.lineWidth=1;for(let i=1;i<4;i++){x.beginPath();x.moveTo(sx+s*128-42+i*21,sy-30);x.lineTo(sx+s*128-42+i*21,sy+30);x.stroke()}});
+glow(sx,sy,70,'rgba(180,230,255,.5)');
+const ax=((t*.05)%1.3-.15)*W,ay=H*.2+Math.sin(t*2)*10;
+x.fillStyle='#fff';x.beginPath();x.arc(ax,ay,7,0,7);x.fill();x.fillRect(ax-3,ay+6,6,15)},
+lane(){grad([[0,'#0a1a3f'],[.55,'#274a7a'],[1,'#e88a6a']]);stars(40,'#dff4ff');
+glow(W*.5,H*.72,210,'rgba(255,190,130,.65)');
+for(let r=0;r<4;r++){const yy=H*(.34+r*.15);x.strokeStyle='rgba(122,232,255,'+(.75-r*.14)+')';x.lineWidth=3;
+x.beginPath();for(let i=0;i<=W;i+=10)x.lineTo(i,yy+Math.sin(i*.006+r*2)*16);x.stroke();
+for(let i=0;i<4;i++){const p=parts[r*4+i],cx=((p.x+t*(.06+r*.02)*(r%2?-1:1))%1.25+1.25)%1.25*W-W*.12,
+cy=yy+Math.sin(cx*.006+r*2)*16-9;
+glow(cx,cy,30,'rgba(160,240,255,.75)');x.fillStyle='#eafcff';
+x.beginPath();x.ellipse(cx,cy,22,8,0,0,7);x.fill();
+x.fillStyle='rgba(40,90,150,.9)';x.beginPath();x.ellipse(cx,cy-5,11,6,0,Math.PI,0);x.fill()}}
+ridge(H*.86,26,'rgba(14,18,42,.95)',3);
+parts.slice(50,95).forEach(p=>{x.fillStyle='rgba(255,220,150,.9)';x.fillRect(p.x*W,H*(.88+p.y*.1),4,5)});
+for(let i=0;i<6;i++)cloud(parts[i].x*W,H*(.12+parts[i].y*.16),52,.4)},
+garden(){grad([[0,'#0c2a2a'],[.6,'#175048'],[1,'#2a7a5e']]);stars(36,'#c8ffe8');
+ridge(H*.78,34,'#123f34',5);
+parts.slice(0,64).forEach(p=>{const fx=p.x*W,fy=H*(.8+p.y*.17),c=['#ff9ad8','#ffd23d','#7ae8ff','#c89aff'][Math.floor(p.p*10)%4];
+glow(fx,fy,17,c+'99');x.fillStyle=c;for(let k=0;k<5;k++){const a=k/5*6.28+t*.4;
+x.beginPath();x.ellipse(fx+Math.cos(a)*6,fy+Math.sin(a)*6,5,3.4,a,0,7);x.fill()}
+x.fillStyle='#fff6dd';x.beginPath();x.arc(fx,fy,3,0,7);x.fill()});
+const rx=W/2,ry=H*.52+Math.sin(t*1.6)*7;
+glow(rx,ry,86,'rgba(160,255,220,.45)');
+x.fillStyle='#e8f6f2';x.beginPath();x.ellipse(rx,ry+38,34,42,0,0,7);x.fill();
+x.beginPath();x.arc(rx,ry-22,30,0,7);x.fill();
+x.fillStyle='#123a3a';x.beginPath();x.ellipse(rx,ry-20,22,16,0,0,7);x.fill();
+[-9,9].forEach(o=>{glow(rx+o,ry-20,13,'rgba(122,232,255,.9)');x.fillStyle='#bffcff';
+x.beginPath();x.arc(rx+o,ry-20,4.4,0,7);x.fill()});
+x.strokeStyle='#cfe8e0';x.lineWidth=9;x.lineCap='round';
+const wa=Math.sin(t*2.4)*16;x.beginPath();x.moveTo(rx+30,ry+26);x.lineTo(rx+58,ry+2+wa);x.stroke();
+x.beginPath();x.moveTo(rx-30,ry+26);x.lineTo(rx-54,ry+52);x.stroke();
+x.fillStyle='#ff9ad8';x.beginPath();x.arc(rx-58,ry+58,8,0,7);x.fill();
+parts.slice(70,110).forEach(p=>{const yy=(p.y-t*.03*p.v%1+1)%1;
+x.fillStyle='rgba(200,255,225,.8)';x.beginPath();x.arc(p.x*W+Math.sin(t+p.p)*14,yy*H,1.8,0,7);x.fill()})}
+
+,sanguo(){grad([[0,'#1a2a4a'],[.5,'#7a4a3a'],[.78,'#c86a3a'],[1,'#2a3a5a']]);
+glow(W*.72,H*.34,150,'rgba(255,170,90,.8)');x.fillStyle='#ffd9a0';x.beginPath();x.arc(W*.72,H*.34,34,0,7);x.fill();
+ridge(H*.52,40,'rgba(40,44,66,.9)',2);ridge(H*.62,30,'rgba(28,34,52,.95)',7);
+// 赤壁江面
+const wy=H*.7;const g=x.createLinearGradient(0,wy,0,H);g.addColorStop(0,'#3a5a7a');g.addColorStop(1,'#16283f');x.fillStyle=g;x.fillRect(0,wy,W,H-wy);
+parts.slice(0,50).forEach(p=>{x.strokeStyle='rgba(255,190,120,'+(.25+.5*Math.abs(Math.sin(t*2+p.p)))+')';x.lineWidth=2;
+const yy=wy+((p.y+t*.02*p.v)%1)*(H-wy);x.beginPath();x.moveTo(p.x*W,yy);x.lineTo(p.x*W+26+p.s*22,yy);x.stroke()});
+// 火船
+for(let i=0;i<4;i++){const fx=((i*.27+t*.035)%1.2-.1)*W,fy=wy+26+i*22+Math.sin(t*2+i)*3;
+x.fillStyle='#2a1a12';x.beginPath();x.moveTo(fx-30,fy);x.lineTo(fx+34,fy);x.lineTo(fx+22,fy+13);x.lineTo(fx-20,fy+13);x.closePath();x.fill();
+x.strokeStyle='#1a0f08';x.lineWidth=3;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx,fy-38);x.stroke();
+for(let f=0;f<7;f++){const fh=16+Math.sin(t*9+f*1.7+i)*8;
+x.fillStyle=['rgba(255,120,40,.9)','rgba(255,190,60,.9)','rgba(255,230,150,.95)'][f%3];
+x.beginPath();x.ellipse(fx-16+f*6,fy-8-fh*.4,6,fh*.62,Math.sin(t*7+f)*.25,0,7);x.fill()}
+glow(fx,fy-18,54,'rgba(255,140,50,.55)')}
+// 桃園桃花 (左) + 臥龍茅廬 (右)
+parts.slice(50,95).forEach(p=>{const px=(p.x*.3)*W,py=H*(.14+p.y*.34)+Math.sin(t+p.p)*5;
+x.fillStyle='rgba(255,170,200,.85)';for(let k=0;k<5;k++){const a=k/5*6.28+t*.3;
+x.beginPath();x.ellipse(px+Math.cos(a)*5,py+Math.sin(a)*5,4.6,3,a,0,7);x.fill()}
+x.fillStyle='#fff0f5';x.beginPath();x.arc(px,py,2.4,0,7);x.fill()});
+const hx=W*.82,hy=H*.6;x.fillStyle='#4a3826';x.fillRect(hx-44,hy,88,52);
+x.fillStyle='#6a5636';x.beginPath();x.moveTo(hx-58,hy+4);x.lineTo(hx,hy-38);x.lineTo(hx+58,hy+4);x.closePath();x.fill();
+x.fillStyle='#ffd98a';x.fillRect(hx-11,hy+18,22,34);glow(hx,hy+30,44,'rgba(255,210,130,.6)');
+x.fillStyle='#ffe9c4';x.font='700 15px "Noto Serif TC",serif';x.textAlign='center';x.fillText('臥龍崗',hx,hy-46);
+// 三國旗
+[['魏','#3a6ac8',.16],['蜀','#c84a3a',.5],['吳','#3aa86a',.84]].forEach((f,i)=>{const fx=W*f[2],fy=H*.16+Math.sin(t*1.6+i)*4;
+x.strokeStyle='#d8c8a8';x.lineWidth=3;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx,fy+74);x.stroke();
+x.fillStyle=f[1];x.beginPath();x.moveTo(fx,fy+2);
+x.quadraticCurveTo(fx+30,fy+8+Math.sin(t*5+i)*5,fx+56,fy+14+Math.sin(t*5+i+1)*7);
+x.quadraticCurveTo(fx+28,fy+26,fx,fy+34);x.closePath();x.fill();
+x.fillStyle='#fff';x.font='700 19px "Noto Serif TC",serif';x.textAlign='center';x.fillText(f[0],fx+24,fy+24)});
+x.fillStyle='rgba(255,233,196,.95)';x.font='700 16px "Noto Serif TC",serif';x.textAlign='center';
+x.fillText('赤壁東風・桃園結義・三顧茅廬',W/2,H*.665)},
+shihuang(){grad([[0,'#2a1a0e'],[.45,'#5a3a1a'],[.75,'#8a5f2a'],[1,'#3a2812']]);
+glow(W/2,H*.3,230,'rgba(255,200,110,.55)');
+// 遠山長城
+ridge(H*.44,34,'rgba(74,56,36,.9)',4);
+x.strokeStyle='rgba(220,190,140,.95)';x.lineWidth=7;x.beginPath();
+for(let i=0;i<=W;i+=10){const yy=H*.44+Math.sin(i*.004+4)*34+Math.sin(i*.012+8)*13.6;i?x.lineTo(i,yy-8):x.moveTo(i,yy-8)}x.stroke();
+for(let i=0;i<6;i++){const tx=W*(.06+i*.175),ty=H*.44+Math.sin(tx*.004+4)*34+Math.sin(tx*.012+8)*13.6;
+x.fillStyle='#c8a878';x.fillRect(tx-11,ty-34,22,30);x.fillRect(tx-14,ty-40,28,8)}
+x.fillStyle='rgba(255,233,196,.95)';x.font='700 15px "Noto Serif TC",serif';x.textAlign='center';
+x.fillText('萬里長城',W/2,H*.36);
+// 咸陽宮銅柱 (第一人稱兩側透視)
+[-1,1].forEach(side=>{for(let i=0;i<4;i++){const k=i/3,px=W/2+side*(W*.14+k*W*.34),pw=16+k*46,top=H*(.2-k*.1),bot=H*(.72+k*.24);
+const cg=x.createLinearGradient(px-pw/2,0,px+pw/2,0);
+cg.addColorStop(0,'#6a4a22');cg.addColorStop(.5,'#d8a860');cg.addColorStop(1,'#5a3c1a');
+x.fillStyle=cg;x.fillRect(px-pw/2,top,pw,bot-top);
+x.fillStyle='#8a6228';x.fillRect(px-pw*.72,top-12-k*10,pw*1.44,14+k*10);
+x.fillStyle='rgba(255,220,150,.9)';x.font='700 '+Math.round(12+k*15)+'px "Noto Serif TC",serif';x.textAlign='center';
+x.fillText('秦',px,(top+bot)/2)}});
+// 兵馬俑軍陣 (階下)
+for(let r=0;r<3;r++){const yy=H*(.76+r*.075),sc=.62+r*.3,n=7+r*2;
+for(let i=0;i<n;i++){const px=W*(.1+.8*(n==1?.5:i/(n-1)))+Math.sin(t*.8+i+r)*1.5;
+x.fillStyle='rgba('+(120+r*22)+','+(86+r*16)+','+(58+r*10)+',.96)';
+x.beginPath();x.arc(px,yy-24*sc,8*sc,0,7);x.fill();
+x.fillRect(px-3*sc,yy-34*sc,6*sc,7*sc);
+x.beginPath();x.moveTo(px-13*sc,yy+16*sc);x.lineTo(px-8*sc,yy-16*sc);x.lineTo(px+8*sc,yy-16*sc);x.lineTo(px+13*sc,yy+16*sc);x.closePath();x.fill();
+x.strokeStyle='rgba(60,42,26,.9)';x.lineWidth=2.4*sc;
+x.beginPath();x.moveTo(px+11*sc,yy+14*sc);x.lineTo(px+13*sc,yy-30*sc);x.stroke()}}
+// 龍袍袖口 (第一人稱下緣)
+[-1,1].forEach(side=>{const cx=W/2+side*W*.42,cy=H*1.02;
+const rg=x.createRadialGradient(cx,cy,10,cx,cy,W*.34);
+rg.addColorStop(0,'#1a1a22');rg.addColorStop(.75,'#26262e');rg.addColorStop(1,'transparent');
+x.fillStyle=rg;x.beginPath();x.arc(cx,cy,W*.34,0,7);x.fill();
+x.strokeStyle='rgba(255,210,61,.9)';x.lineWidth=4;x.beginPath();
+x.arc(cx,cy,W*.2,side<0?-.5:Math.PI-.9,side<0?.9:Math.PI+.5);x.stroke();
+x.fillStyle='#ffd23d';x.font='700 26px "Noto Serif TC",serif';x.textAlign='center';
+x.fillText('龍',W/2+side*W*.3,H*.93)});
+// 玉璽光
+glow(W/2,H*.62,64,'rgba(140,255,200,.4)');
+x.fillStyle='#2a7a5e';x.fillRect(W/2-19,H*.6,38,24);
+x.fillStyle='#3aa87e';x.beginPath();x.ellipse(W/2,H*.6,15,9,0,Math.PI,0);x.fill();
+x.fillStyle='#eafff2';x.font='700 12px "Noto Serif TC",serif';x.textAlign='center';x.fillText('受命於天',W/2,H*.6+40)}
+
+};
+function loop(){t+=.016;paint[M[cur].id]();requestAnimationFrame(loop)}
+resize();set(0,true);loop();
+</script></body></html>
