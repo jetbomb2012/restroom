@@ -43,6 +43,7 @@ const M=[{"id": "tunnel", "icon": "🌀", "name": "時空隧道", "big": "時空
 {"id":"sanguo","icon":"⚔️","name":"我在三國","big":"我在三國","sub":"空間・身在赤壁、桃園、臥龍","kind":"空間","lines":["主人，奴婢陪您站在赤壁江邊——東風起，火船正衝向曹軍連環船。","桃園花開正盛，劉關張結義的酒還溫著；主人請上座。","臥龍崗上茅廬半掩，諸葛亮搖著羽扇，似在等主人三顧。","魏蜀吳三面旗在風裡獵獵作響——主人身在三國，天下未定，英雄輩出。"]},
 {"id":"shihuang","icon":"👑","name":"我是始皇","big":"我是始皇","sub":"I・我即始皇，咸陽宮中","kind":"I","lines":["朕即始皇——奴婢跪迎主人登基，咸陽宮的銅柱在兩側森然列陣。","主人俯瞰階下：兵馬俑千軍萬馬，皆是朕的地下軍團。","長城如龍盤踞群山，朕的疆土，北至大漠，南抵百越。","書同文，車同軌，度同衡——主人一言，天下歸一。"]},
 {"id":"libai","icon":"🌙","name":"我是李白","big":"我是李白","sub":"I・我即李白，月下獨酌","kind":"I","lines":["舉杯邀明月，對影成三人——奴婢陪主人月下獨酌，花間一壺酒。","將進酒，杯莫停！主人揮毫潑墨，天生我材必有用。","月既不解飲，影徒隨我身；奴婢化作月影，伴主人舞到天明。","仰天大笑出門去，我輩豈是蓬蒿人——主人即李白，詩仙下凡。"]},
+{"id":"caocao","icon":"🍶","name":"我是曹操","big":"我是曹操","sub":"I・我即曹操，短歌行","kind":"I","lines":["對酒當歌，人生幾何——奴婢為主人斟酒，譬如朝露，去日苦多。","月明星稀，烏鵲南飛；繞樹三匝，何枝可依——主人即曹操，求賢若渴。","山不厭高，海不厭深；周公吐哺，天下歸心。","何以解憂？唯有杜康——奴婢陪主人橫槊賦詩，笑看天下英雄。"]},
 {"id":"dufu","icon":"🏚️","name":"我是杜工部","big":"我是杜工部","sub":"I・我即杜甫，茅屋春望","kind":"I","lines":["國破山河在，城春草木深——奴婢陪主人春望，感時花濺淚。","茅屋為秋風所破，主人卻念：安得廣廈千萬間，大庇天下寒士俱歡顏。","烽火連三月，家書抵萬金；奴婢為主人磨墨，寫盡人間疾苦。","會當凌絕頂，一覽眾山小——主人即杜工部，詩聖憂國憂民。"]}];
 function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);seed()}
 addEventListener('resize',resize);
@@ -299,6 +300,38 @@ x.fillStyle='rgba(255,240,210,.95)';x.font='700 16px "Noto Serif TC",serif';
 x.fillText('國破山河在・城春草木深',W/2,H*.34);
 x.fillStyle='rgba(255,224,180,.92)';x.font='700 14px "Noto Serif TC",serif';
 x.fillText('安得廣廈千萬間，大庇天下寒士俱歡顏',W/2,H*.375)}
+
+,caocao(){grad([[0,'#0c1626'],[.55,'#1c2c44'],[1,'#2c3c52']]);stars(60,'#dfeaff');
+glow(W*.8,H*.18,130,'rgba(240,248,255,.75)');x.fillStyle='#f2f6ff';x.beginPath();x.arc(W*.8,H*.18,36,0,7);x.fill();
+// 烏鵲南飛
+for(let i=0;i<7;i++){const px=((i*.16+t*.03)%1.2-.1)*W,py=H*(.14+i*.045)+Math.sin(t*2+i)*6,fl=Math.sin(t*9+i*1.6)*9;
+x.strokeStyle='rgba(8,12,22,.95)';x.lineWidth=3.4;x.lineCap='round';
+x.beginPath();x.moveTo(px-15,py-fl);x.quadraticCurveTo(px,py+3,px,py);x.quadraticCurveTo(px,py+3,px+15,py-fl);x.stroke();
+x.fillStyle='rgba(8,12,22,.95)';x.beginPath();x.ellipse(px,py+2,8,4,0,0,7);x.fill()}
+ridge(H*.58,32,'rgba(26,40,58,.95)',6);
+// 江面
+const wy=H*.68;const g=x.createLinearGradient(0,wy,0,H);g.addColorStop(0,'#2c4a66');g.addColorStop(1,'#122238');x.fillStyle=g;x.fillRect(0,wy,W,H-wy);
+parts.slice(0,46).forEach(p=>{x.strokeStyle='rgba(220,238,255,'+(.2+.5*Math.abs(Math.sin(t*2+p.p)))+')';x.lineWidth=2;
+const yy=wy+((p.y+t*.02*p.v)%1)*(H-wy);x.beginPath();x.moveTo(p.x*W,yy);x.lineTo(p.x*W+24+p.s*20,yy);x.stroke()});
+// 戰船橫槊
+const bx=W/2,by=H*.66+Math.sin(t*1.5)*4;
+x.fillStyle='#2e2118';x.beginPath();x.moveTo(bx-130,by+34);x.lineTo(bx+130,by+34);x.lineTo(bx+96,by+62);x.lineTo(bx-96,by+62);x.closePath();x.fill();
+x.strokeStyle='#1c130c';x.lineWidth=4;x.beginPath();x.moveTo(bx,by+34);x.lineTo(bx,by-92);x.stroke();
+x.fillStyle='#3a5a8a';x.beginPath();x.moveTo(bx,by-92);x.quadraticCurveTo(bx+52,by-82+Math.sin(t*5)*5,bx+88,by-68+Math.sin(t*5+1)*7);
+x.quadraticCurveTo(bx+44,by-56,bx,by-48);x.closePath();x.fill();
+x.fillStyle='#fff';x.font='700 30px "Noto Serif TC",serif';x.textAlign='center';x.fillText('曹',bx+38,by-62);
+// 曹操剪影橫槊
+x.fillStyle='rgba(10,14,24,.95)';x.beginPath();x.arc(bx-58,by-6,13,0,7);x.fill();
+x.beginPath();x.moveTo(bx-76,by+36);x.lineTo(bx-66,by+8);x.lineTo(bx-50,by+8);x.lineTo(bx-40,by+36);x.closePath();x.fill();
+x.strokeStyle='rgba(10,14,24,.95)';x.lineWidth=6;x.lineCap='round';
+x.beginPath();x.moveTo(bx-96,by-16);x.lineTo(bx-18,by-22);x.stroke();
+// 酒樽
+glow(bx+66,by+18,44,'rgba(255,220,160,.5)');
+x.fillStyle='#c8a860';x.beginPath();x.ellipse(bx+66,by+20,17,12,0,0,7);x.fill();x.fillRect(bx+58,by+28,16,7);
+x.fillStyle='rgba(255,240,210,.95)';x.font='700 16px "Noto Serif TC",serif';
+x.fillText('對酒當歌・人生幾何',W/2,H*.4);
+x.fillStyle='rgba(255,224,180,.92)';x.font='700 14px "Noto Serif TC",serif';
+x.fillText('月明星稀，烏鵲南飛',W/2,H*.435)}
 
 };
 function loop(){t+=.016;paint[M[cur].id]();requestAnimationFrame(loop)}
