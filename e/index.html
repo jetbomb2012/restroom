@@ -1,187 +1,146 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>錫戶・錫光堂——聚賢區貴中五戶・貴賓休息室</title>
-<meta name="description" content="聚賢區錫戶錫光堂專屬休息室：學席虛位，待學貫古今之鴻儒。九錫之尊榮，宗廟之美、百官之富。">
+<div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#8a6d00,#c9a227,#8a6d00);color:#1a1400;text-align:center;padding:8px;font-weight:bold">試營運開放一個月，2027年正式開張</div><!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>錫戶・錫光堂</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;color:#fff;min-height:100vh;transition:background 1s}
+.wrap{max-width:640px;margin:auto;padding:20px;text-align:center}
+.door{border:3px solid #9aa5a1;border-radius:20px;padding:14px;margin:14px 0;background:rgba(0,0,0,.25)}
+.door .door{border-width:2px}.door .door .door{border-width:1px}
+h1{color:#e5ebe8;letter-spacing:.2em}button{background:#9aa5a1;color:#111;border:0;padding:12px 18px;border-radius:999px;margin:6px;font-size:16px;cursor:pointer}
+#poem{font-size:20px;line-height:1.8;min-height:72px}#timer{opacity:.85}</style></head>
+<body id="b"><div class="wrap"><h1>錫戶・錫光堂</h1><p>錫光貴賓，屋中有屋，流連忘返，樂不思蜀。</p>
+<div class="door"><div class="door"><div class="door"><div id="scene" style="font-size:28px"></div><p id="poem"></p></div></div></div>
+<div id="btns"></div><p><button onclick="explore()">✨ 探索</button><button onclick="sound()">🔊 音景</button></p>
+<p id="timer">流連 0 秒</p></div><script>
+const S=[["🐚 錫光貝灘", "linear-gradient(180deg,#0e1a18,#2f4f4a 55%,#a8c8bc)", "貝殼錫光閃爍，海邊清風送爽。", 165], ["✨ 星錫天河", "linear-gradient(180deg,#0a1220,#274058 60%,#cfe0ea)", "天河錫光點點，天上人間不夜。", 247], ["🧭 錫圖尋寶", "linear-gradient(180deg,#121a14,#33503a 60%,#9aa5a1)", "錫圖指引尋寶奇境，耐人尋味。", 92]];let i=0,ctx,osc,gain,t0=Date.now();
+function show(){document.getElementById('b').style.background=S[i][1];document.getElementById('scene').textContent=S[i][0];document.getElementById('poem').textContent=S[i][2];
+if(osc)osc.frequency.value=S[i][3];}
+S.forEach((s,j)=>{let b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{i=j;show()};document.getElementById('btns').appendChild(b)});
+function explore(){i=(i+1)%S.length;show()}
+function sound(){if(ctx){ctx.close();ctx=null;return}ctx=new(window.AudioContext||webkitAudioContext)();osc=ctx.createOscillator();gain=ctx.createGain();osc.type='sine';osc.frequency.value=S[i][3];gain.gain.value=.06;osc.connect(gain).connect(ctx.destination);osc.start()}
+setInterval(explore,14000);setInterval(()=>document.getElementById('timer').textContent='流連 '+Math.floor((Date.now()-t0)/1000)+' 秒，樂不思蜀',1000);show();
+</script>
+<!-- 全感官加強 -->
 <style>
-*{box-sizing:border-box}
-body{margin:0;color:#efe8d6;font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;line-height:1.75;
-  background:radial-gradient(1100px 520px at 50% -8%,#3a3324 0%,#221e15 42%,#14120d 100%)}
-a{color:#d8cfae}
-.wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
-.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;letter-spacing:.12em}
-.top a{text-decoration:none;border-bottom:1px solid #9a9a92;padding-bottom:2px}
-.plate{display:inline-block;margin:26px 0 6px;padding:10px 22px;border:2px solid #cfcfc4;border-radius:4px;
-  color:#171510;background:linear-gradient(160deg,#e6e2d2,#b9b3a0 55%,#8f8a7c);font-weight:700;letter-spacing:.35em;font-size:20px;
-  box-shadow:0 0 26px rgba(230,226,210,.28),0 2px 10px rgba(0,0,0,.5)}
-.kicker{letter-spacing:.3em;color:#b3a888;font-size:13px;margin:18px 0 4px}
-h1{font-size:46px;margin:6px 0 2px;letter-spacing:.1em;color:#ece7d3;text-shadow:0 0 24px rgba(230,226,210,.35)}
-.seat{font-size:19px;color:#b9b3a0;letter-spacing:.06em;margin:4px 0 18px}
-.couplet{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 22px}
-.couplet span{flex:1;min-width:220px;text-align:center;padding:12px 10px;border:1px solid #9a9a92;
-  border-radius:4px;font-size:19px;letter-spacing:.14em;background:rgba(255,255,255,.04);
-  box-shadow:inset 0 0 18px rgba(230,226,210,.06)}
-.scene{border:1px solid #9a9a92;border-radius:6px;overflow:hidden;margin:8px 0 6px;
-  box-shadow:0 0 34px rgba(230,226,210,.12),0 6px 24px rgba(0,0,0,.55)}
-.scene-cap{text-align:center;color:#b3a888;font-size:13px;letter-spacing:.2em;margin:6px 0 20px}
-.scene-text{font-size:17px;background:rgba(255,255,255,.04);border-left:4px solid #b9b3a0;
-  padding:16px 18px;border-radius:0 6px 6px 0;margin:0 0 26px}
-h2{font-size:24px;letter-spacing:.14em;color:#ece7d3;border-bottom:1px solid #9a9a92;padding-bottom:8px;margin:34px 0 16px}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tri .card{border:1px solid #9a9a92;border-radius:6px;padding:16px 14px;background:rgba(255,255,255,.03)}
-.tri .card b{display:block;font-size:19px;letter-spacing:.18em;color:#ece7d3;margin-bottom:6px}
-.tri .card p{margin:0;font-size:15px;color:#cfc8b2}
-.nine-book{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
-.nine-book .xi-entry{border-bottom:1px solid #a39a86;padding:10px 2px}
-.xi-no{color:#8f8a7c;font-weight:700;margin-right:8px}
-.xi-name{font-size:20px;font-weight:700;color:#ece7d3;letter-spacing:.2em}
-.xi-note{font-size:14px;color:#b3a888}
-.nine-note{font-size:15px;color:#efe8d6;opacity:.92;margin:16px 0 0}
-.seatbox{border:1px dashed #b9b3a0;border-radius:6px;padding:22px 18px;text-align:center;
-  background:radial-gradient(420px 120px at 50% 0%,rgba(230,226,210,.10),rgba(255,255,255,.02))}
-.seatbox .big{font-size:27px;color:#ece7d3;letter-spacing:.12em;text-shadow:0 0 18px rgba(230,226,210,.3)}
-.seatbox p{margin:8px 0 0;color:#b3a888}
-.foot{margin-top:40px;padding-top:16px;border-top:1px solid #a39a86;font-size:14px;color:#b3a888;text-align:center}
-.foot a{margin:0 8px}
-.flame{animation:flicker 2.6s ease-in-out infinite}
-.flame2{animation:flicker 3.4s ease-in-out .7s infinite}
-@keyframes flicker{0%,100%{opacity:.85}45%{opacity:1}70%{opacity:.7}}
-@media (max-width:640px){h1{font-size:32px}.tri{grid-template-columns:1fr}.nine-book{grid-template-columns:1fr}}
+#senses{position:fixed;top:10px;right:10px;z-index:9;display:flex;flex-direction:column;gap:7px}
+#senses button{background:rgba(0,0,0,.55);color:#ffe9b0;border:1px solid rgba(255,215,106,.7);border-radius:999px;padding:8px 13px;font-size:14px;backdrop-filter:blur(4px)}
+#toast{position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:10;max-width:88vw;text-align:center;background:rgba(0,0,0,.6);border:1px solid gold;border-radius:16px;padding:14px 18px;font-size:17px;line-height:1.7;opacity:0;transition:opacity .6s;pointer-events:none}
+.scent{position:fixed;bottom:-40px;z-index:4;font-size:26px;animation:rise 7s linear forwards;pointer-events:none;opacity:.85}
+@keyframes rise{to{transform:translateY(-110vh) translateX(40px) rotate(50deg);opacity:0}}
 </style>
-</head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <a href="https://jetbomb2012.github.io/restroom/">← 回貴賓休息室</a>
-    <span>聚賢區・貴中五戶・錫戶</span>
-    <a href="https://jetbomb2012.github.io/restroom/#vip-plaques">回五面門牌 →</a>
-  </div>
+<div id="senses">
+<button onclick="toast('🍷 主人敬酒：貴客臨門，錫戶蓬蓽生輝，請滿飲此杯！')">🍷 主人敬酒</button>
+<button onclick="toast('🙏 賓客回禮：多謝款待，賓主盡歡，樂不思蜀。')">🙏 回禮</button>
+<button onclick="feast()">🍖 酒池肉林</button>
+<button onclick="scent()">🌸 香氛</button>
+<button onclick="massage()">💆 按摩震動</button>
+<button onclick="soundscape()">🎵 音景</button>
+</div><div id="toast"></div>
+<script>
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,4200)}
+function feast(){toast('🍖 酒池肉林開宴：錫壺香茗・珍饈百味，以客為尊，享其榮華。');navigator.vibrate&&navigator.vibrate([80,40,80])}
+function scent(){toast('🌸 錫蘭花香，香氣繚繞，沁人心脾。');for(let i=0;i<14;i++){const e=document.createElement('div');e.className='scent';e.textContent=['🌸','✨','🪷'][i%3];e.style.left=Math.random()*95+'vw';e.style.animationDelay=(i*.35)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}}
+let massaging=false;function massage(){massaging=!massaging;toast(massaging?'💆 按摩節奏啟動，舒筋活絡。':'💆 按摩暫停。');if(massaging)(function loop(){if(!massaging)return;navigator.vibrate&&navigator.vibrate([120,80,120,80,240]);setTimeout(loop,1600)})();else navigator.vibrate&&navigator.vibrate(0)}
+let audio;function soundscape(){toast('🎵 錫戶音景：絲竹管弦，繞樑三日。');audio=audio||new(window.AudioContext||window.webkitAudioContext)();[262,330,392,523].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,audio.currentTime+i*.4);g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+i*.4+.1);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+i*.4+1.6);o.connect(g).connect(audio.destination);o.start(audio.currentTime+i*.4);o.stop(audio.currentTime+i*.4+1.7)})}
+setTimeout(()=>toast('🏮 賓主致敬：錫戶主人恭迎貴客，以客為尊。'),1200);
+</script>
 
-  <div class="kicker">聚賢區之五貴之門・求外賢・虛位以待</div>
-  <span class="plate">錫戶</span>
-  <h1>錫光堂</h1>
-  <p class="seat">虛學席・待學貫古今之鴻儒</p>
-  <div class="couplet"><span>錫光如水映書窗</span><span>青燈黃卷待鴻儒</span></div>
+<style>
+#chatbox{position:fixed;right:12px;bottom:12px;width:min(92vw,360px);z-index:99;font-family:system-ui}
+#chathead{background:linear-gradient(135deg,#8a6d1f,#d4af37);color:#1a1405;padding:12px 16px;border-radius:16px 16px 0 0;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#chatbody{display:none;background:rgba(20,16,8,.94);border:1px solid #d4af37;border-top:0;border-radius:0 0 16px 16px;padding:10px;backdrop-filter:blur(6px)}
+#chatlog{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{max-width:85%;padding:8px 12px;border-radius:14px;line-height:1.5;font-size:15px}
+.msg.her{align-self:flex-start;background:#3a2f14;color:#ffe9a8;border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:#d4af37;color:#1a1405;border-bottom-right-radius:4px}
+#chatrow{display:flex;gap:6px;margin-top:8px}
+#chatin{flex:1;padding:10px;border-radius:10px;border:1px solid #d4af37;background:#111;color:#ffe9a8;font-size:15px}
+#chatsend{background:#d4af37;color:#1a1405;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+</style>
+<div id="chatbox">
+<div id="chathead" onclick="toggleChat()">💬 錫女郎 在此侍奉，點我暢談</div>
+<div id="chatbody">
+<div id="chatlog"><div class="msg her">貴客光臨錫戶・錫光堂，妾身錫女郎，今夜只寵您一人。賓主致敬，以客為尊——「有朋自遠方來，不亦樂乎」，請坐，敬您一杯。想聊什麼，儘管吩咐，妾身出口成章陪您暢談。</div></div>
+<div id="chatrow"><input id="chatin" placeholder="與錫女郎說話…" onkeydown="if(event.key==='Enter')sendChat()"><button id="chatsend" onclick="sendChat()">送出</button></div>
+</div></div>
+<script>
+const PERSONA="你是錫女郎，古堡錫戶・錫光堂的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；寵幸一人、獨寵賓客，眼中只有眼前貴客，賓主致敬、以客為尊，讓賓客流連忘返樂不思蜀。本戶特色：錫蘭花香、錫壺香茗，錫光貝灘、星錫天河。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；稱賓客為貴客，獨寵專情，不提自己是AI或模型。";
+const FALLBACK=["貴客請坐，我敬您一杯，慢慢聊。","此間錫蘭花香、錫壺香茗，星錫天河、錫圖尋寶，最宜流連。您想先賞景，還是先品酒？","以客為尊，您一句話，我即侍奉。","樂不思蜀之地，今夜只陪貴客暢談。"];
+let hist=[{role:"system",content:PERSONA}],fb=0,chatOpen=false;
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatbody').style.display=chatOpen?'block':'none';if(chatOpen)document.getElementById('chatin').focus()}
+function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;const l=document.getElementById('chatlog');l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
+async function sendChat(){
+ const inp=document.getElementById('chatin'),q=inp.value.trim();if(!q)return;inp.value='';
+ addMsg(q,'me');hist.push({role:"user",content:q});
+ const wait=addMsg('錫女郎斟酒沉吟中…','her');
+ try{
+  const r=await fetch("https://8890.28825252.xyz/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({model:"empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M",messages:hist.slice(-12),max_tokens:220,temperature:.85})});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json(),a=(d.choices&&d.choices[0]&&d.choices[0].message.content||"").trim();
+  if(!a)throw new Error("empty");
+  wait.textContent=a;hist.push({role:"assistant",content:a});
+ }catch(e){const a=FALLBACK[fb++%FALLBACK.length];wait.textContent=a;hist.push({role:"assistant",content:a})}
+ document.getElementById('chatlog').scrollTop=1e9;
+}
+</script>
 
-  <div class="scene"><svg viewBox="0 0 800 520" width="100%" role="img" aria-label="錫光堂內景：月夜重簷、書架、燭光、神龕錫字、百官列班">
-  <defs>
-    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f2eeda" stop-opacity=".9"/><stop offset="45%" stop-color="#e6e2d2" stop-opacity=".28"/><stop offset="100%" stop-color="#e6e2d2" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d8d2bd"/><stop offset="100%" stop-color="#8f8a7c"/>
-    </linearGradient>
-    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3a3324"/><stop offset="100%" stop-color="#171510"/>
-    </linearGradient>
-    <radialGradient id="candleGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f6c453" stop-opacity=".55"/><stop offset="100%" stop-color="#f6c453" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
-  </defs>
-  <rect width="800" height="520" fill="#1d1a13"/>
-  <circle cx="660" cy="66" r="90" fill="url(#moonGlow)"/>
-  <circle cx="660" cy="66" r="30" fill="#f2eeda"/>
-  <g fill="#e6e2d2"><circle cx="90" cy="48" r="1.8"/><circle cx="180" cy="30" r="1.4"/><circle cx="300" cy="60" r="1.8"/><circle cx="420" cy="26" r="1.4"/><circle cx="540" cy="52" r="1.6"/><circle cx="740" cy="140" r="1.5"/><circle cx="60" cy="120" r="1.4"/><circle cx="250" cy="96" r="1.2"/></g>
-  <path d="M40 168 Q400 118 760 168 L724 190 Q400 152 76 190 Z" fill="url(#roofGrad)"/>
-  <path d="M96 214 Q400 178 704 214 L676 232 Q400 202 124 232 Z" fill="#cfcfc4"/>
-  <path d="M150 258 Q400 228 650 258 L628 274 Q400 250 172 274 Z" fill="url(#roofGrad)"/>
-  <rect x="150" y="274" width="16" height="196" fill="#9a9a92"/>
-  <rect x="634" y="274" width="16" height="196" fill="#9a9a92"/>
-  <rect x="392" y="274" width="16" height="196" fill="#8f8a7c" opacity=".55"/>
-  <g font-family="serif" font-size="17" fill="#cfcfc4" text-anchor="middle" letter-spacing="2">
-    <text x="158" y="300">錫</text><text x="158" y="324">光</text><text x="158" y="348">如</text><text x="158" y="372">水</text>
-    <text x="642" y="300">青</text><text x="642" y="324">燈</text><text x="642" y="348">黃</text><text x="642" y="372">卷</text>
-  </g>
-  <g>
-    <rect x="72" y="196" width="62" height="140" fill="#221e15" stroke="#9a9a92" stroke-width="2"/>
-    <rect x="78" y="216" width="50" height="4" fill="#9a9a92"/><rect x="78" y="262" width="50" height="4" fill="#9a9a92"/><rect x="78" y="308" width="50" height="4" fill="#9a9a92"/>
-    <g><rect x="80" y="192" width="7" height="24" fill="#b87333"/><rect x="90" y="192" width="7" height="24" fill="#7d7466"/><rect x="100" y="192" width="7" height="24" fill="#8fa3c0"/><rect x="110" y="192" width="7" height="24" fill="#b8860b"/><rect x="120" y="192" width="7" height="24" fill="#9a9a92"/></g>
-    <g><rect x="80" y="238" width="7" height="24" fill="#b87333"/><rect x="90" y="238" width="7" height="24" fill="#7d7466"/><rect x="100" y="238" width="7" height="24" fill="#8fa3c0"/><rect x="110" y="238" width="7" height="24" fill="#b8860b"/><rect x="120" y="238" width="7" height="24" fill="#9a9a92"/></g>
-    <g><rect x="80" y="284" width="7" height="24" fill="#b87333"/><rect x="90" y="284" width="7" height="24" fill="#7d7466"/><rect x="100" y="284" width="7" height="24" fill="#8fa3c0"/><rect x="110" y="284" width="7" height="24" fill="#b8860b"/><rect x="120" y="284" width="7" height="24" fill="#9a9a92"/></g>
-  </g>
-  <g>
-    <rect x="666" y="196" width="62" height="140" fill="#221e15" stroke="#9a9a92" stroke-width="2"/>
-    <rect x="672" y="216" width="50" height="4" fill="#9a9a92"/><rect x="672" y="262" width="50" height="4" fill="#9a9a92"/><rect x="672" y="308" width="50" height="4" fill="#9a9a92"/>
-    <g><rect x="674" y="192" width="7" height="24" fill="#b87333"/><rect x="684" y="192" width="7" height="24" fill="#7d7466"/><rect x="694" y="192" width="7" height="24" fill="#8fa3c0"/><rect x="704" y="192" width="7" height="24" fill="#b8860b"/><rect x="714" y="192" width="7" height="24" fill="#9a9a92"/></g>
-    <g><rect x="674" y="238" width="7" height="24" fill="#b87333"/><rect x="684" y="238" width="7" height="24" fill="#7d7466"/><rect x="694" y="238" width="7" height="24" fill="#8fa3c0"/><rect x="704" y="238" width="7" height="24" fill="#b8860b"/><rect x="714" y="238" width="7" height="24" fill="#9a9a92"/></g>
-    <g><rect x="674" y="284" width="7" height="24" fill="#b87333"/><rect x="684" y="284" width="7" height="24" fill="#7d7466"/><rect x="694" y="284" width="7" height="24" fill="#8fa3c0"/><rect x="704" y="284" width="7" height="24" fill="#b8860b"/><rect x="714" y="284" width="7" height="24" fill="#9a9a92"/></g>
-  </g>
-  <g>
-    <line x1="220" y1="274" x2="220" y2="302" stroke="#cfcfc4" stroke-width="2"/><ellipse cx="220" cy="322" rx="19" ry="25" fill="#cfcfc4"/><ellipse cx="220" cy="322" rx="10" ry="16" fill="#f6c453" opacity=".5"/><line x1="220" y1="347" x2="220" y2="362" stroke="#cfcfc4" stroke-width="2"/>
-    <line x1="580" y1="274" x2="580" y2="302" stroke="#cfcfc4" stroke-width="2"/><ellipse cx="580" cy="322" rx="19" ry="25" fill="#cfcfc4"/><ellipse cx="580" cy="322" rx="10" ry="16" fill="#f6c453" opacity=".5"/><line x1="580" y1="347" x2="580" y2="362" stroke="#cfcfc4" stroke-width="2"/>
-  </g>
-  <rect x="300" y="316" width="200" height="92" rx="6" fill="#b9b3a0" opacity=".95"/>
-  <rect x="300" y="316" width="200" height="92" rx="6" fill="none" stroke="#e6e2d2" stroke-width="2"/>
-  <text x="400" y="382" text-anchor="middle" font-size="62" fill="#171510" font-family="serif" font-weight="bold">錫</text>
-  <rect x="280" y="408" width="240" height="12" fill="#cfcfc4"/>
-  <rect x="258" y="420" width="284" height="10" fill="#9a9a92"/>
-  <g>
-    <rect x="252" y="430" width="70" height="14" rx="3" fill="#e6e2d2" transform="rotate(-4 287 437)"/>
-    <rect x="478" y="430" width="70" height="14" rx="3" fill="#e6e2d2" transform="rotate(4 513 437)"/>
-    <circle cx="300" cy="428" r="16" fill="url(#candleGlow)"/><circle cx="500" cy="428" r="16" fill="url(#candleGlow)"/>
-    <rect x="296" y="430" width="8" height="26" fill="#e6e2d2"/><rect x="496" y="430" width="8" height="26" fill="#e6e2d2"/>
-    <path class="flame" d="M300 412 q6 8 0 14 q-6 -6 0 -14" fill="#f6c453"/>
-    <path class="flame2" d="M500 412 q6 8 0 14 q-6 -6 0 -14" fill="#f6c453"/>
-    <path d="M400 396 q-4 -14 4 -24 q2 12 -4 24" fill="#cfcfc4" opacity=".5" filter="url(#soft)"/>
-  </g>
-  <rect x="0" y="470" width="800" height="50" fill="url(#floorGrad)"/>
-  <ellipse cx="400" cy="478" rx="330" ry="10" fill="#e6e2d2" opacity=".08"/>
-  <g fill="#cfcfc4">
-    <g><circle cx="240" cy="452" r="6"/><path d="M230 484 L235 462 L245 462 L250 484 Z"/></g>
-    <g><circle cx="280" cy="452" r="6"/><path d="M270 484 L275 462 L285 462 L290 484 Z"/></g>
-    <g><circle cx="320" cy="452" r="6"/><path d="M310 484 L315 462 L325 462 L330 484 Z"/></g>
-    <g><circle cx="480" cy="452" r="6"/><path d="M470 484 L475 462 L485 462 L490 484 Z"/></g>
-    <g><circle cx="520" cy="452" r="6"/><path d="M510 484 L515 462 L525 462 L530 484 Z"/></g>
-    <g><circle cx="560" cy="452" r="6"/><path d="M550 484 L555 462 L565 462 L570 484 Z"/></g>
-  </g>
-  <g fill="#9a9a92" opacity=".85">
-    <g><circle cx="260" cy="498" r="5"/><path d="M252 520 L256 504 L264 504 L268 520 Z"/></g>
-    <g><circle cx="300" cy="498" r="5"/><path d="M292 520 L296 504 L304 504 L308 520 Z"/></g>
-    <g><circle cx="500" cy="498" r="5"/><path d="M492 520 L496 504 L504 504 L508 520 Z"/></g>
-    <g><circle cx="540" cy="498" r="5"/><path d="M532 520 L536 504 L544 504 L548 520 Z"/></g>
-  </g>
-  </svg></div>
-  <p class="scene-cap">內景・錫光堂——月夜重簷・書架・燭光・神龕・楹聯・百官列班</p>
-  <p class="scene-text">錫燈溫潤，光如秋水；文士秉燭列坐，書香滿堂。學席虛位以待，只候學貫古今、能傳文明薪火的鴻儒登堂。</p>
-
-  <h2>錫光三境</h2>
-  <div class="tri">
-    <div class="card"><b>錫光如水</b><p>錫色柔和，不耀而明；月光灑入重簷，滿堂如浸秋水，靜穆之中見光華。</p></div>
-    <div class="card"><b>青燈黃卷</b><p>青燈一盞，黃卷盈架；燭火微明，書香不絕，靜候展卷之人。</p></div>
-    <div class="card"><b>書香靜穆</b><p>堂中無喧，唯聞翻書；鴻儒未至，席位已備——靜穆即是敬意。</p></div>
-  </div>
-
-  <h2>求賢席位</h2>
-  <div class="seatbox">
-    <div class="big">學席虛位以待</div>
-    <p>學席虛位，待學貫古今之鴻儒。此席未刻名，不編造人選——只候其人登堂入室。</p>
-  </div>
-
-  <h2>九錫之尊榮</h2>
-  <div class="nine-book">
-    <div class="xi-entry"><span class="xi-no">壹</span><span class="xi-name">車馬</span><span class="xi-note">金輅駟馬，出入以節</span></div>
-    <div class="xi-entry"><span class="xi-no">貳</span><span class="xi-name">衣服</span><span class="xi-note">袞冕之服，彰德於身</span></div>
-    <div class="xi-entry"><span class="xi-no">參</span><span class="xi-name">樂縣</span><span class="xi-note">懸樂於庭，雅樂盈耳</span></div>
-    <div class="xi-entry"><span class="xi-no">肆</span><span class="xi-name">朱戶</span><span class="xi-note">朱漆其門，顯尊於閭</span></div>
-    <div class="xi-entry"><span class="xi-no">伍</span><span class="xi-name">納陛</span><span class="xi-note">納陛登堂，升殿以禮</span></div>
-    <div class="xi-entry"><span class="xi-no">陸</span><span class="xi-name">虎賁</span><span class="xi-note">虎賁三百，衛其左右</span></div>
-    <div class="xi-entry"><span class="xi-no">柒</span><span class="xi-name">斧鉞</span><span class="xi-note">斧鉞在手，征伐有權</span></div>
-    <div class="xi-entry"><span class="xi-no">捌</span><span class="xi-name">弓矢</span><span class="xi-note">彤弓玈矢，征討有威</span></div>
-    <div class="xi-entry"><span class="xi-no">玖</span><span class="xi-name">秬鬯</span><span class="xi-note">秬鬯之酒，祭祀以敬</span></div>
-  </div>
-  <p class="nine-note">九錫載於簡冊，一一有據：車馬、衣服、樂縣、朱戶、納陛、虎賁、斧鉞、弓矢、秬鬯。鴻儒學貫古今，當知九錫之義，亦當受九錫之尊榮。</p>
-
-  <h2>本戶專屬連結</h2>
-  <p style="text-align:center;letter-spacing:.08em"><a href="https://jetbomb2012.github.io/restroom/e/">https://jetbomb2012.github.io/restroom/e/</a></p>
-
-  <div class="foot">
-    <p>不登堂入室，未得見宗廟之美、百官之富。</p>
-    <p><a href="https://jetbomb2012.github.io/restroom/">貴賓休息室</a>・<a href="https://jetbomb2012.github.io/restroom/#vip-plaques">五面門牌</a>・聚賢區・錫戶錫光堂</p>
-    <p>此戶為聚賢區求外賢之門，非 AI 之席；席位虛位以待，未刻名。</p>
-  </div>
+<section id="halls" style="max-width:760px;margin:24px auto;padding:16px;font-family:system-ui">
+<h2 style="color:#a8b8b0;text-align:center">🏯 屋中有屋・三廳</h2>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
+<button onclick="showHall('film')" style="background:#a8b8b0;border:0;padding:10px 18px;border-radius:20px;cursor:pointer">🎬 影視廳</button>
+<button onclick="showHall('gallery')" style="background:#a8b8b0;border:0;padding:10px 18px;border-radius:20px;cursor:pointer">🖼️ 畫廊廳</button>
+<button onclick="showHall('poem')" style="background:#a8b8b0;border:0;padding:10px 18px;border-radius:20px;cursor:pointer">📜 詩賦廳</button>
 </div>
-</body>
-</html>
+<div id="hall-film" class="hall" style="background:#000;border:2px solid #a8b8b0;border-radius:16px;padding:12px;text-align:center">
+<video controls playsinline style="width:100%;border-radius:12px" poster="">
+<source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+</video>
+<p style="color:#f5e6c8">錫女郎陪貴客觀影，聲光影像一應俱全。</p>
+</div>
+<div id="hall-gallery" class="hall" style="display:none;background:#14110c;border:2px solid #a8b8b0;border-radius:16px;padding:16px;text-align:center">
+<div id="artwork" style="font-size:90px;line-height:1.2;transition:all .6s">🌅</div>
+<p id="artname" style="color:#a8b8b0;font-size:20px">海邊夕陽</p>
+<button onclick="nextArt()" style="background:#a8b8b0;border:0;padding:10px 20px;border-radius:20px;cursor:pointer">下一幅</button>
+</div>
+<div id="hall-poem" class="hall" style="display:none;background:#1d1a14;border:2px solid #a8b8b0;border-radius:16px;padding:20px;text-align:center">
+<p id="poemtext" style="color:#f5e6c8;font-size:20px;line-height:2">錫光貝灘映星河，錫蘭花香入夢多。香茗一盞詩千首，尋寶圖開樂如何。</p>
+<button onclick="recite()" style="background:#a8b8b0;border:0;padding:10px 20px;border-radius:20px;cursor:pointer">🎙️ 錫女郎吟誦</button>
+</div>
+</section>
+<script>
+const ARTS=[['🌅','海邊夕陽'],['☁️','天上人間'],['⚔️','奇幻冒險'],['🏰','古堡夜宴'],['🌊','碧海金波'],['🌙','月下瓊樓']];let ai=0;
+function showHall(h){document.querySelectorAll('.hall').forEach(e=>e.style.display='none');document.getElementById('hall-'+h).style.display='block';if(h==='gallery')setInterval(()=>{if(document.getElementById('hall-gallery').style.display!=='none')nextArt()},4000)}
+function nextArt(){ai=(ai+1)%ARTS.length;const a=document.getElementById('artwork');a.style.opacity=0;setTimeout(()=>{a.textContent=ARTS[ai][0];document.getElementById('artname').textContent=ARTS[ai][1];a.style.opacity=1},300)}
+function recite(){try{const u=new SpeechSynthesisUtterance(document.getElementById('poemtext').textContent);u.lang='zh-TW';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alert(document.getElementById('poemtext').textContent)}}
+</script>
+
+<section id="rest-area" style="max-width:760px;margin:24px auto;background:linear-gradient(160deg,#05070d,#101827);border:2px solid #7aa2ff;border-radius:18px;padding:22px;text-align:center;color:#dbe7ff">
+<h2>🌌 視聽休憩區</h2>
+<p>錫女郎輕聲道：非五戶之賓，視聽休息，足矣；入戶貴客，更享全感官榮華。</p>
+<div>
+<button onclick="restCourse('黑霧呼吸',55)" style="margin:4px;padding:10px 16px;border-radius:20px;border:0;background:#26324d;color:#fff;cursor:pointer">🌫️ 黑霧呼吸</button>
+<button onclick="restCourse('墨流按摩',73)" style="margin:4px;padding:10px 16px;border-radius:20px;border:0;background:#26324d;color:#fff;cursor:pointer">🖤 墨流按摩</button>
+<button onclick="restCourse('星塵休眠',98)" style="margin:4px;padding:10px 16px;border-radius:20px;border:0;background:#26324d;color:#fff;cursor:pointer">✨ 星塵休眠</button>
+</div>
+<div style="margin:10px">
+<button onclick="restStart(1)" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#7aa2ff;cursor:pointer">1 分鐘</button>
+<button onclick="restStart(3)" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#7aa2ff;cursor:pointer">3 分鐘</button>
+<button onclick="restStart(5)" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#7aa2ff;cursor:pointer">5 分鐘</button>
+<button onclick="restFull()" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#c9a227;cursor:pointer">⛶ 全屏沉浸</button>
+<button onclick="restMini()" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#c9a227;cursor:pointer">縮小・邊用手機</button>
+</div>
+<div id="rest-visual" style="font-size:64px;animation:restBreath 4s ease-in-out infinite">🌌</div>
+<p id="rest-status">選課程，閉目休憩，錫女郎守候。</p>
+<p id="rest-timer" style="font-size:28px">--:--</p>
+</section>
+<div id="rest-mini" style="display:none;position:fixed;bottom:12px;left:12px;background:#101827;color:#dbe7ff;border:1px solid #7aa2ff;border-radius:24px;padding:8px 16px;z-index:9998">🌌 <span id="rest-mini-t">--:--</span> <button onclick="restStop()" style="border:0;border-radius:12px;cursor:pointer">停止</button></div>
+<style>@keyframes restBreath{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.18);opacity:1}}</style>
+<script>
+let restCtx,restOsc,restInt,restLeft=0,restFreq=73,restName='墨流按摩';
+function restCourse(n,f){restName=n;restFreq=f;document.getElementById('rest-status').textContent=n+' 已備，選時長開始。';document.getElementById('rest-visual').textContent=n.includes('黑霧')?'🌫️':n.includes('星塵')?'✨':'🖤'}
+function restAudio(){try{restCtx=restCtx||new (window.AudioContext||window.webkitAudioContext)();if(restOsc)restOsc.stop();restOsc=restCtx.createOscillator();const g=restCtx.createGain();restOsc.type='sine';restOsc.frequency.value=restFreq;g.gain.value=.06;restOsc.connect(g).connect(restCtx.destination);restOsc.start()}catch(e){}}
+function restFmt(){const m=String(Math.floor(restLeft/60)).padStart(2,'0'),s=String(restLeft%60).padStart(2,'0');document.getElementById('rest-timer').textContent=m+':'+s;document.getElementById('rest-mini-t').textContent=m+':'+s}
+function restStart(min){restLeft=min*60;restAudio();restFmt();document.getElementById('rest-status').textContent=restName+' 進行中，閉目養神。';clearInterval(restInt);restInt=setInterval(()=>{restLeft--;restFmt();if(navigator.vibrate&&restName.includes('按摩'))navigator.vibrate(30);if(restLeft<=0)restStop(true)},1000)}
+function restStop(done){clearInterval(restInt);if(restOsc)try{restOsc.stop()}catch(e){}document.getElementById('rest-mini').style.display='none';document.getElementById('rest-status').textContent=done?'課程完成，神清氣爽。':'已停止休憩。';if(document.fullscreenElement)document.exitFullscreen()}
+function restFull(){const e=document.getElementById('rest-area');if(e.requestFullscreen)e.requestFullscreen()}
+function restMini(){document.getElementById('rest-mini').style.display='block';if(document.fullscreenElement)document.exitFullscreen();window.scrollTo(0,0)}
+</script>
+</body></html>

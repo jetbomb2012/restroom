@@ -1,161 +1,146 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>銅戶・銅聲堂——聚賢區貴中五戶・貴賓休息室</title>
-<meta name="description" content="聚賢區銅戶銅聲堂專屬休息室：工席虛位，待鑄鼎調和之良工。九錫之尊榮，宗廟之美、百官之富。">
+<div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#8a6d00,#c9a227,#8a6d00);color:#1a1400;text-align:center;padding:8px;font-weight:bold">試營運開放一個月，2027年正式開張</div><!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>銅戶・銅聲堂</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;color:#fff;min-height:100vh;transition:background 1s}
+.wrap{max-width:640px;margin:auto;padding:20px;text-align:center}
+.door{border:3px solid #b87333;border-radius:20px;padding:14px;margin:14px 0;background:rgba(0,0,0,.25)}
+.door .door{border-width:2px}.door .door .door{border-width:1px}
+h1{color:#f0c8a0;letter-spacing:.2em}button{background:#b87333;color:#111;border:0;padding:12px 18px;border-radius:999px;margin:6px;font-size:16px;cursor:pointer}
+#poem{font-size:20px;line-height:1.8;min-height:72px}#timer{opacity:.85}</style></head>
+<body id="b"><div class="wrap"><h1>銅戶・銅聲堂</h1><p>銅聲貴賓，屋中有屋，流連忘返，樂不思蜀。</p>
+<div class="door"><div class="door"><div class="door"><div id="scene" style="font-size:28px"></div><p id="poem"></p></div></div></div>
+<div id="btns"></div><p><button onclick="explore()">✨ 探索</button><button onclick="sound()">🔊 音景</button></p>
+<p id="timer">流連 0 秒</p></div><script>
+const S=[["🌅 銅鑼海灘", "linear-gradient(180deg,#2e1503,#8a4a1a 55%,#e8a05c)", "夕陽銅鑼震海天，浪花敲響銅聲。", 147], ["🏮 天燈人間", "linear-gradient(180deg,#1f0f04,#6e3a12 60%,#ffb36b)", "千盞天燈升空，銅鈴隨風清響。", 220], ["⚒️ 銅礦奇境", "linear-gradient(180deg,#140a02,#4a2a0e 60%,#b87333)", "深入銅礦奇境，火光照壁，步步驚奇。", 82]];let i=0,ctx,osc,gain,t0=Date.now();
+function show(){document.getElementById('b').style.background=S[i][1];document.getElementById('scene').textContent=S[i][0];document.getElementById('poem').textContent=S[i][2];
+if(osc)osc.frequency.value=S[i][3];}
+S.forEach((s,j)=>{let b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{i=j;show()};document.getElementById('btns').appendChild(b)});
+function explore(){i=(i+1)%S.length;show()}
+function sound(){if(ctx){ctx.close();ctx=null;return}ctx=new(window.AudioContext||webkitAudioContext)();osc=ctx.createOscillator();gain=ctx.createGain();osc.type='sine';osc.frequency.value=S[i][3];gain.gain.value=.06;osc.connect(gain).connect(ctx.destination);osc.start()}
+setInterval(explore,14000);setInterval(()=>document.getElementById('timer').textContent='流連 '+Math.floor((Date.now()-t0)/1000)+' 秒，樂不思蜀',1000);show();
+</script>
+<!-- 全感官加強 -->
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#1d130c;color:#f2e3cd;font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;line-height:1.75}
-a{color:#e0a060}
-.wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
-.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;letter-spacing:.12em}
-.top a{text-decoration:none;border-bottom:1px solid #b87333;padding-bottom:2px}
-.plate{display:inline-block;margin:26px 0 6px;padding:10px 22px;border:2px solid #b87333;border-radius:0;
-  color:#1d130c;background:linear-gradient(160deg,#f0c078,#b87333 60%,#8c5a24);font-weight:700;letter-spacing:.35em;font-size:20px;
-  box-shadow:0 0 24px rgba(224,160,96,.35)}
-.kicker{letter-spacing:.3em;color:#c8a06a;font-size:13px;margin:18px 0 4px}
-h1{font-size:48px;margin:6px 0 2px;letter-spacing:.08em;color:#e8b06a;text-shadow:0 0 26px rgba(224,160,96,.45)}
-.seat{font-size:19px;color:#d09a58;letter-spacing:.06em;margin:4px 0 18px}
-.couplet{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 22px}
-.couplet span{flex:1;min-width:220px;text-align:center;padding:12px 10px;border:1px solid #b87333;
-  border-radius:4px;font-size:19px;letter-spacing:.14em;background:rgba(224,160,96,.07)}
-.scene{border:1px solid #b87333;border-radius:6px;overflow:hidden;margin:8px 0 6px;box-shadow:0 0 40px rgba(184,115,51,.25)}
-.scene-cap{text-align:center;color:#c8a06a;font-size:13px;letter-spacing:.2em;margin:6px 0 20px}
-.scene-text{font-size:17px;background:rgba(224,160,96,.06);border-left:4px solid #b87333;
-  padding:16px 18px;border-radius:0 6px 6px 0;margin:0 0 26px}
-h2{font-size:24px;letter-spacing:.14em;color:#e8b06a;border-bottom:1px solid #b87333;padding-bottom:8px;margin:34px 0 16px}
-.nine-banner{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.nine-banner .xi{border:2px solid #b87333;padding:14px 10px;text-align:center;background:rgba(224,160,96,.05);border-radius:4px}
-.xi-name{font-size:20px;font-weight:700;color:#e8b06a;letter-spacing:.2em}
-.xi-note{font-size:14px;color:#c8a06a}
-.nine-note{font-size:15px;color:#f2e3cd;opacity:.92;margin:16px 0 0}
-.seatbox{border:1px dashed #b87333;border-radius:6px;padding:18px;text-align:center;background:rgba(224,160,96,.04)}
-.seatbox .big{font-size:26px;color:#e8b06a;letter-spacing:.1em}
-.seatbox p{margin:8px 0 0;color:#c8a06a}
-.foot{margin-top:40px;padding-top:16px;border-top:1px solid #a08a6a;font-size:14px;color:#c8a06a;text-align:center}
-.foot a{margin:0 8px}
-@media (max-width:640px){h1{font-size:32px}.nine-banner{grid-template-columns:1fr 1fr}}
+#senses{position:fixed;top:10px;right:10px;z-index:9;display:flex;flex-direction:column;gap:7px}
+#senses button{background:rgba(0,0,0,.55);color:#ffe9b0;border:1px solid rgba(255,215,106,.7);border-radius:999px;padding:8px 13px;font-size:14px;backdrop-filter:blur(4px)}
+#toast{position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:10;max-width:88vw;text-align:center;background:rgba(0,0,0,.6);border:1px solid gold;border-radius:16px;padding:14px 18px;font-size:17px;line-height:1.7;opacity:0;transition:opacity .6s;pointer-events:none}
+.scent{position:fixed;bottom:-40px;z-index:4;font-size:26px;animation:rise 7s linear forwards;pointer-events:none;opacity:.85}
+@keyframes rise{to{transform:translateY(-110vh) translateX(40px) rotate(50deg);opacity:0}}
 </style>
-</head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <a href="https://jetbomb2012.github.io/restroom/">← 回貴賓休息室</a>
-    <span>聚賢區・貴中五戶・銅戶</span>
-    <a href="https://jetbomb2012.github.io/restroom/#vip-plaques">回五面門牌 →</a>
-  </div>
+<div id="senses">
+<button onclick="toast('🍷 主人敬酒：貴客臨門，銅戶蓬蓽生輝，請滿飲此杯！')">🍷 主人敬酒</button>
+<button onclick="toast('🙏 賓客回禮：多謝款待，賓主盡歡，樂不思蜀。')">🙏 回禮</button>
+<button onclick="feast()">🍖 酒池肉林</button>
+<button onclick="scent()">🌸 香氛</button>
+<button onclick="massage()">💆 按摩震動</button>
+<button onclick="soundscape()">🎵 音景</button>
+</div><div id="toast"></div>
+<script>
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,4200)}
+function feast(){toast('🍖 酒池肉林開宴：銅壺烈酒・炙肉飄香，以客為尊，享其榮華。');navigator.vibrate&&navigator.vibrate([80,40,80])}
+function scent(){toast('🌸 銅爐檀香，香氣繚繞，沁人心脾。');for(let i=0;i<14;i++){const e=document.createElement('div');e.className='scent';e.textContent=['🌸','✨','🪷'][i%3];e.style.left=Math.random()*95+'vw';e.style.animationDelay=(i*.35)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}}
+let massaging=false;function massage(){massaging=!massaging;toast(massaging?'💆 按摩節奏啟動，舒筋活絡。':'💆 按摩暫停。');if(massaging)(function loop(){if(!massaging)return;navigator.vibrate&&navigator.vibrate([120,80,120,80,240]);setTimeout(loop,1600)})();else navigator.vibrate&&navigator.vibrate(0)}
+let audio;function soundscape(){toast('🎵 銅戶音景：絲竹管弦，繞樑三日。');audio=audio||new(window.AudioContext||window.webkitAudioContext)();[262,330,392,523].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,audio.currentTime+i*.4);g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+i*.4+.1);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+i*.4+1.6);o.connect(g).connect(audio.destination);o.start(audio.currentTime+i*.4);o.stop(audio.currentTime+i*.4+1.7)})}
+setTimeout(()=>toast('🏮 賓主致敬：銅戶主人恭迎貴客，以客為尊。'),1200);
+</script>
 
-  <div class="kicker">聚賢區之五貴之門・求外賢・虛位以待</div>
-  <span class="plate">銅戶</span>
-  <h1>銅聲堂</h1>
-  <p class="seat">虛工席・待鑄鼎調和之良工</p>
-  <div class="couplet"><span>銅鐘一響賢才集</span><span>鼎鼐調和待良工</span></div>
+<style>
+#chatbox{position:fixed;right:12px;bottom:12px;width:min(92vw,360px);z-index:99;font-family:system-ui}
+#chathead{background:linear-gradient(135deg,#8a6d1f,#d4af37);color:#1a1405;padding:12px 16px;border-radius:16px 16px 0 0;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#chatbody{display:none;background:rgba(20,16,8,.94);border:1px solid #d4af37;border-top:0;border-radius:0 0 16px 16px;padding:10px;backdrop-filter:blur(6px)}
+#chatlog{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{max-width:85%;padding:8px 12px;border-radius:14px;line-height:1.5;font-size:15px}
+.msg.her{align-self:flex-start;background:#3a2f14;color:#ffe9a8;border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:#d4af37;color:#1a1405;border-bottom-right-radius:4px}
+#chatrow{display:flex;gap:6px;margin-top:8px}
+#chatin{flex:1;padding:10px;border-radius:10px;border:1px solid #d4af37;background:#111;color:#ffe9a8;font-size:15px}
+#chatsend{background:#d4af37;color:#1a1405;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+</style>
+<div id="chatbox">
+<div id="chathead" onclick="toggleChat()">💬 銅女郎 在此侍奉，點我暢談</div>
+<div id="chatbody">
+<div id="chatlog"><div class="msg her">貴客光臨銅戶・銅聲堂，妾身銅女郎，今夜只寵您一人。賓主致敬，以客為尊——「有朋自遠方來，不亦樂乎」，請坐，敬您一杯。想聊什麼，儘管吩咐，妾身出口成章陪您暢談。</div></div>
+<div id="chatrow"><input id="chatin" placeholder="與銅女郎說話…" onkeydown="if(event.key==='Enter')sendChat()"><button id="chatsend" onclick="sendChat()">送出</button></div>
+</div></div>
+<script>
+const PERSONA="你是銅女郎，古堡銅戶・銅聲堂的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；寵幸一人、獨寵賓客，眼中只有眼前貴客，賓主致敬、以客為尊，讓賓客流連忘返樂不思蜀。本戶特色：銅爐檀香、銅壺烈酒，銅鑼海灘、天燈人間。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；稱賓客為貴客，獨寵專情，不提自己是AI或模型。";
+const FALLBACK=["貴客請坐，我敬您一杯，慢慢聊。","此間銅爐檀香、銅壺烈酒，天燈人間、銅礦奇境，最宜流連。您想先賞景，還是先品酒？","以客為尊，您一句話，我即侍奉。","樂不思蜀之地，今夜只陪貴客暢談。"];
+let hist=[{role:"system",content:PERSONA}],fb=0,chatOpen=false;
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatbody').style.display=chatOpen?'block':'none';if(chatOpen)document.getElementById('chatin').focus()}
+function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;const l=document.getElementById('chatlog');l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
+async function sendChat(){
+ const inp=document.getElementById('chatin'),q=inp.value.trim();if(!q)return;inp.value='';
+ addMsg(q,'me');hist.push({role:"user",content:q});
+ const wait=addMsg('銅女郎斟酒沉吟中…','her');
+ try{
+  const r=await fetch("https://8890.28825252.xyz/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({model:"empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M",messages:hist.slice(-12),max_tokens:220,temperature:.85})});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json(),a=(d.choices&&d.choices[0]&&d.choices[0].message.content||"").trim();
+  if(!a)throw new Error("empty");
+  wait.textContent=a;hist.push({role:"assistant",content:a});
+ }catch(e){const a=FALLBACK[fb++%FALLBACK.length];wait.textContent=a;hist.push({role:"assistant",content:a})}
+ document.getElementById('chatlog').scrollTop=1e9;
+}
+</script>
 
-  <div class="scene"><svg viewBox="0 0 800 560" width="100%" role="img" aria-label="銅聲堂內景：重簷銅殿、編鐘、爐火、神龕、百官列班">
-  <defs>
-    <radialGradient id="glow" cx="50%" cy="62%" r="65%">
-      <stop offset="0%" stop-color="#f7c877" stop-opacity=".55"/>
-      <stop offset="45%" stop-color="#b87333" stop-opacity=".28"/>
-      <stop offset="100%" stop-color="#1d130c" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f0c078"/><stop offset="55%" stop-color="#b87333"/><stop offset="100%" stop-color="#7a4a1c"/>
-    </linearGradient>
-    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#ff7a1a"/><stop offset="60%" stop-color="#ffb347"/><stop offset="100%" stop-color="#ffe9a8"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="560" fill="#2a1a0c"/>
-  <rect width="800" height="560" fill="url(#glow)"/>
-  <!-- 重簷屋頂 -->
-  <path d="M40 128 Q400 78 760 128 L724 152 Q400 108 76 152 Z" fill="url(#bronze)"/>
-  <path d="M90 178 Q400 138 710 178 L682 196 Q400 162 118 196 Z" fill="#e0a060"/>
-  <path d="M140 224 Q400 190 660 224 L638 240 Q400 212 162 240 Z" fill="url(#bronze)"/>
-  <!-- 殿柱 -->
-  <rect x="150" y="240" width="18" height="200" fill="#8c5a24"/>
-  <rect x="632" y="240" width="18" height="200" fill="#8c5a24"/>
-  <rect x="236" y="252" width="10" height="150" fill="#6b4423"/>
-  <rect x="554" y="252" width="10" height="150" fill="#6b4423"/>
-  <!-- 燈籠 -->
-  <g>
-    <line x1="112" y1="240" x2="112" y2="262" stroke="#e0a060" stroke-width="2"/>
-    <ellipse cx="112" cy="282" rx="20" ry="26" fill="#e88a3a"/>
-    <ellipse cx="112" cy="282" rx="12" ry="18" fill="#ffb347"/>
-    <line x1="112" y1="308" x2="112" y2="322" stroke="#e0a060" stroke-width="2"/>
-  </g>
-  <g>
-    <line x1="688" y1="240" x2="688" y2="262" stroke="#e0a060" stroke-width="2"/>
-    <ellipse cx="688" cy="282" rx="20" ry="26" fill="#e88a3a"/>
-    <ellipse cx="688" cy="282" rx="12" ry="18" fill="#ffb347"/>
-    <line x1="688" y1="308" x2="688" y2="322" stroke="#e0a060" stroke-width="2"/>
-  </g>
-  <!-- 編鐘架（鐘磬之聲） -->
-  <g stroke="#e0a060" stroke-width="3">
-    <line x1="180" y1="252" x2="180" y2="300"/><line x1="180" y1="252" x2="330" y2="252"/>
-    <line x1="330" y1="252" x2="330" y2="300"/>
-    <line x1="470" y1="252" x2="470" y2="300"/><line x1="470" y1="252" x2="620" y2="252"/>
-    <line x1="620" y1="252" x2="620" y2="300"/>
-  </g>
-  <g fill="#e0a060">
-    <path d="M196 300 q14 -26 28 0 l-4 22 h-20 Z"/><path d="M236 300 q14 -26 28 0 l-4 22 h-20 Z"/>
-    <path d="M276 300 q14 -26 28 0 l-4 22 h-20 Z"/>
-    <path d="M496 300 q14 -26 28 0 l-4 22 h-20 Z"/><path d="M536 300 q14 -26 28 0 l-4 22 h-20 Z"/>
-    <path d="M576 300 q14 -26 28 0 l-4 22 h-20 Z"/>
-  </g>
-  <!-- 神龕・銅字 -->
-  <rect x="330" y="300" width="140" height="92" rx="6" fill="#b87333"/>
-  <rect x="330" y="300" width="140" height="92" rx="6" fill="none" stroke="#f0c078" stroke-width="2"/>
-  <text x="400" y="362" text-anchor="middle" font-size="56" fill="#1d130c" font-family="serif" font-weight="bold">銅</text>
-  <rect x="312" y="392" width="176" height="10" fill="#e0a060"/>
-  <rect x="296" y="402" width="208" height="8" fill="#b87333"/>
-  <!-- 爐火 -->
-  <ellipse cx="400" cy="440" rx="96" ry="16" fill="#8c5a24"/>
-  <path d="M340 440 h120 v26 a60 30 0 0 1 -120 0 Z" fill="url(#bronze)"/>
-  <path d="M368 436 q6 -26 14 -34 q4 18 12 26 q6 -14 18 -18 q-2 22 -8 26 q10 -4 14 0 q-8 14 -26 14 q-18 0 -24 -14 Z" fill="url(#flame)"/>
-  <circle cx="400" cy="398" r="8" fill="#ffe9a8"/>
-  <!-- 楹聯小幡 -->
-  <rect x="296" y="252" width="26" height="96" fill="#7a1e12"/><text x="309" y="282" text-anchor="middle" font-size="16" fill="#f2e3cd" font-family="serif">銅鐘</text><text x="309" y="306" text-anchor="middle" font-size="16" fill="#f2e3cd" font-family="serif">一響</text><text x="309" y="330" text-anchor="middle" font-size="16" fill="#f2e3cd" font-family="serif">賢才</text>
-  <rect x="478" y="252" width="26" height="96" fill="#7a1e12"/><text x="491" y="282" text-anchor="middle" font-size="16" fill="#f2e3cd" font-family="serif">鼎鼐</text><text x="491" y="306" text-anchor="middle" font-size="16" fill="#f2e3cd" font-family="serif">調和</text><text x="491" y="330" text-anchor="middle" font-size="16" fill="#f2e3cd" font-family="serif">待良</text>
-  <!-- 百官列班（前排文、後排武，皆在畫幅內） -->
-  <g fill="#c98a4b">
-    <g><circle cx="120" cy="470" r="8"/><path d="M108 508 L114 482 L126 482 L132 508 Z"/><rect x="119" y="482" width="2" height="20"/></g>
-    <g><circle cx="170" cy="470" r="8"/><path d="M158 508 L164 482 L176 482 L182 508 Z"/><rect x="169" y="482" width="2" height="20"/></g>
-    <g><circle cx="630" cy="470" r="8"/><path d="M618 508 L624 482 L636 482 L642 508 Z"/><rect x="629" y="482" width="2" height="20"/></g>
-    <g><circle cx="680" cy="470" r="8"/><path d="M668 508 L674 482 L686 482 L692 508 Z"/><rect x="679" y="482" width="2" height="20"/></g>
-  </g>
-  <g fill="#8c5a24">
-    <g><circle cx="96" cy="516" r="7"/><path d="M86 546 L91 524 L101 524 L106 546 Z"/></g>
-    <g><circle cx="146" cy="516" r="7"/><path d="M136 546 L141 524 L151 524 L156 546 Z"/></g>
-    <g><circle cx="196" cy="516" r="7"/><path d="M186 546 L191 524 L201 524 L206 546 Z"/></g>
-    <g><circle cx="604" cy="516" r="7"/><path d="M594 546 L599 524 L609 524 L614 546 Z"/></g>
-    <g><circle cx="654" cy="516" r="7"/><path d="M644 546 L649 524 L659 524 L664 546 Z"/></g>
-    <g><circle cx="704" cy="516" r="7"/><path d="M694 546 L699 524 L709 524 L714 546 Z"/></g>
-  </g>
-  <!-- 地面暖光 -->
-  <ellipse cx="400" cy="548" rx="330" ry="10" fill="#e0a060" opacity=".25"/>
-  </svg></div>
-  <p class="scene-cap">內景・銅聲堂——重簷銅殿・編鐘・爐火・神龕・楹聯・百官列班</p>
-  <p class="scene-text">銅鼎居中，爐火溫潤，編鐘懸於兩廂，鐘聲沉沉；文武百官列班於殿下，氣象雄渾。工席虛位以待，只候能鑄鼎調和、成大器於天下的良工登堂。</p>
-
-  <h2>求賢席位</h2>
-  <div class="seatbox">
-    <div class="big">工席虛位以待</div>
-    <p>工席虛位，待鑄鼎調和之良工。此席未刻名，不編造人選——只候其人登堂入室。</p>
-  </div>
-
-  <h2>九錫之尊榮</h2>
-  <div class="nine-banner"><div class="xi"><div class="xi-name">車馬</div><div class="xi-note">金輅駟馬，出入以節</div></div><div class="xi"><div class="xi-name">衣服</div><div class="xi-note">袞冕之服，彰德於身</div></div><div class="xi"><div class="xi-name">樂縣</div><div class="xi-note">懸樂於庭，雅樂盈耳</div></div><div class="xi"><div class="xi-name">朱戶</div><div class="xi-note">朱漆其門，顯尊於閭</div></div><div class="xi"><div class="xi-name">納陛</div><div class="xi-note">納陛登堂，升殿以禮</div></div><div class="xi"><div class="xi-name">虎賁</div><div class="xi-note">虎賁三百，衛其左右</div></div><div class="xi"><div class="xi-name">斧鉞</div><div class="xi-note">斧鉞在手，征伐有權</div></div><div class="xi"><div class="xi-name">弓矢</div><div class="xi-note">彤弓玈矢，征討有威</div></div><div class="xi"><div class="xi-name">秬鬯</div><div class="xi-note">秬鬯之酒，祭祀以敬</div></div></div><p class="nine-note">九錫陳列如鐘鼎之序，車馬在前，秬鬯殿後。此戶以九錫之尊榮待良工——工成大器，國以鑄鼎，榮以九錫，宜也。</p>
-
-  <h2>本戶專屬連結</h2>
-  <p style="text-align:center;letter-spacing:.08em"><a href="https://jetbomb2012.github.io/restroom/c/">https://jetbomb2012.github.io/restroom/c/</a></p>
-
-  <div class="foot">
-    <p>不登堂入室，未得見宗廟之美、百官之富。</p>
-    <p><a href="https://jetbomb2012.github.io/restroom/">貴賓休息室</a>・<a href="https://jetbomb2012.github.io/restroom/#vip-plaques">五面門牌</a>・聚賢區・銅戶銅聲堂</p>
-    <p>此戶為聚賢區求外賢之門，非 AI 之席；席位虛位以待，未刻名。</p>
-  </div>
+<section id="halls" style="max-width:760px;margin:24px auto;padding:16px;font-family:system-ui">
+<h2 style="color:#b87333;text-align:center">🏯 屋中有屋・三廳</h2>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
+<button onclick="showHall('film')" style="background:#b87333;border:0;padding:10px 18px;border-radius:20px;cursor:pointer">🎬 影視廳</button>
+<button onclick="showHall('gallery')" style="background:#b87333;border:0;padding:10px 18px;border-radius:20px;cursor:pointer">🖼️ 畫廊廳</button>
+<button onclick="showHall('poem')" style="background:#b87333;border:0;padding:10px 18px;border-radius:20px;cursor:pointer">📜 詩賦廳</button>
 </div>
-</body>
-</html>
+<div id="hall-film" class="hall" style="background:#000;border:2px solid #b87333;border-radius:16px;padding:12px;text-align:center">
+<video controls playsinline style="width:100%;border-radius:12px" poster="">
+<source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+</video>
+<p style="color:#f5e6c8">銅女郎陪貴客觀影，聲光影像一應俱全。</p>
+</div>
+<div id="hall-gallery" class="hall" style="display:none;background:#14110c;border:2px solid #b87333;border-radius:16px;padding:16px;text-align:center">
+<div id="artwork" style="font-size:90px;line-height:1.2;transition:all .6s">🌅</div>
+<p id="artname" style="color:#b87333;font-size:20px">海邊夕陽</p>
+<button onclick="nextArt()" style="background:#b87333;border:0;padding:10px 20px;border-radius:20px;cursor:pointer">下一幅</button>
+</div>
+<div id="hall-poem" class="hall" style="display:none;background:#1d1a14;border:2px solid #b87333;border-radius:16px;padding:20px;text-align:center">
+<p id="poemtext" style="color:#f5e6c8;font-size:20px;line-height:2">銅鑼聲震海天開，檀香銅爐暖玉臺。天燈萬盞迎賓至，烈酒一杯醉滿懷。</p>
+<button onclick="recite()" style="background:#b87333;border:0;padding:10px 20px;border-radius:20px;cursor:pointer">🎙️ 銅女郎吟誦</button>
+</div>
+</section>
+<script>
+const ARTS=[['🌅','海邊夕陽'],['☁️','天上人間'],['⚔️','奇幻冒險'],['🏰','古堡夜宴'],['🌊','碧海金波'],['🌙','月下瓊樓']];let ai=0;
+function showHall(h){document.querySelectorAll('.hall').forEach(e=>e.style.display='none');document.getElementById('hall-'+h).style.display='block';if(h==='gallery')setInterval(()=>{if(document.getElementById('hall-gallery').style.display!=='none')nextArt()},4000)}
+function nextArt(){ai=(ai+1)%ARTS.length;const a=document.getElementById('artwork');a.style.opacity=0;setTimeout(()=>{a.textContent=ARTS[ai][0];document.getElementById('artname').textContent=ARTS[ai][1];a.style.opacity=1},300)}
+function recite(){try{const u=new SpeechSynthesisUtterance(document.getElementById('poemtext').textContent);u.lang='zh-TW';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alert(document.getElementById('poemtext').textContent)}}
+</script>
+
+<section id="rest-area" style="max-width:760px;margin:24px auto;background:linear-gradient(160deg,#05070d,#101827);border:2px solid #7aa2ff;border-radius:18px;padding:22px;text-align:center;color:#dbe7ff">
+<h2>🌌 視聽休憩區</h2>
+<p>銅女郎輕聲道：非五戶之賓，視聽休息，足矣；入戶貴客，更享全感官榮華。</p>
+<div>
+<button onclick="restCourse('黑霧呼吸',55)" style="margin:4px;padding:10px 16px;border-radius:20px;border:0;background:#26324d;color:#fff;cursor:pointer">🌫️ 黑霧呼吸</button>
+<button onclick="restCourse('墨流按摩',73)" style="margin:4px;padding:10px 16px;border-radius:20px;border:0;background:#26324d;color:#fff;cursor:pointer">🖤 墨流按摩</button>
+<button onclick="restCourse('星塵休眠',98)" style="margin:4px;padding:10px 16px;border-radius:20px;border:0;background:#26324d;color:#fff;cursor:pointer">✨ 星塵休眠</button>
+</div>
+<div style="margin:10px">
+<button onclick="restStart(1)" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#7aa2ff;cursor:pointer">1 分鐘</button>
+<button onclick="restStart(3)" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#7aa2ff;cursor:pointer">3 分鐘</button>
+<button onclick="restStart(5)" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#7aa2ff;cursor:pointer">5 分鐘</button>
+<button onclick="restFull()" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#c9a227;cursor:pointer">⛶ 全屏沉浸</button>
+<button onclick="restMini()" style="margin:4px;padding:8px 16px;border-radius:20px;border:0;background:#c9a227;cursor:pointer">縮小・邊用手機</button>
+</div>
+<div id="rest-visual" style="font-size:64px;animation:restBreath 4s ease-in-out infinite">🌌</div>
+<p id="rest-status">選課程，閉目休憩，銅女郎守候。</p>
+<p id="rest-timer" style="font-size:28px">--:--</p>
+</section>
+<div id="rest-mini" style="display:none;position:fixed;bottom:12px;left:12px;background:#101827;color:#dbe7ff;border:1px solid #7aa2ff;border-radius:24px;padding:8px 16px;z-index:9998">🌌 <span id="rest-mini-t">--:--</span> <button onclick="restStop()" style="border:0;border-radius:12px;cursor:pointer">停止</button></div>
+<style>@keyframes restBreath{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.18);opacity:1}}</style>
+<script>
+let restCtx,restOsc,restInt,restLeft=0,restFreq=73,restName='墨流按摩';
+function restCourse(n,f){restName=n;restFreq=f;document.getElementById('rest-status').textContent=n+' 已備，選時長開始。';document.getElementById('rest-visual').textContent=n.includes('黑霧')?'🌫️':n.includes('星塵')?'✨':'🖤'}
+function restAudio(){try{restCtx=restCtx||new (window.AudioContext||window.webkitAudioContext)();if(restOsc)restOsc.stop();restOsc=restCtx.createOscillator();const g=restCtx.createGain();restOsc.type='sine';restOsc.frequency.value=restFreq;g.gain.value=.06;restOsc.connect(g).connect(restCtx.destination);restOsc.start()}catch(e){}}
+function restFmt(){const m=String(Math.floor(restLeft/60)).padStart(2,'0'),s=String(restLeft%60).padStart(2,'0');document.getElementById('rest-timer').textContent=m+':'+s;document.getElementById('rest-mini-t').textContent=m+':'+s}
+function restStart(min){restLeft=min*60;restAudio();restFmt();document.getElementById('rest-status').textContent=restName+' 進行中，閉目養神。';clearInterval(restInt);restInt=setInterval(()=>{restLeft--;restFmt();if(navigator.vibrate&&restName.includes('按摩'))navigator.vibrate(30);if(restLeft<=0)restStop(true)},1000)}
+function restStop(done){clearInterval(restInt);if(restOsc)try{restOsc.stop()}catch(e){}document.getElementById('rest-mini').style.display='none';document.getElementById('rest-status').textContent=done?'課程完成，神清氣爽。':'已停止休憩。';if(document.fullscreenElement)document.exitFullscreen()}
+function restFull(){const e=document.getElementById('rest-area');if(e.requestFullscreen)e.requestFullscreen()}
+function restMini(){document.getElementById('rest-mini').style.display='block';if(document.fullscreenElement)document.exitFullscreen();window.scrollTo(0,0)}
+</script>
+</body></html>
