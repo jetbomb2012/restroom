@@ -251,4 +251,82 @@ function restMini(){document.getElementById('rest-mini').style.display='block';i
 <div id="cloudEntry" aria-hidden="true"><div class="ride"><div class="big">☁️ 騰雲駕霧 ☁️</div><div class="welcome">奴婢錫女郎駕雲恭迎主人、官人<br>雲開霧散，請隨奴婢入仙境</div></div></div>
 <div id="cloudWelcome">☁️ 奴婢錫女郎駕雲迎賓，主人、官人請上雲端</div>
 <script>setTimeout(()=>{const e=document.getElementById('cloudEntry');if(e)e.remove();},3800);</script>
+
+<!-- 古箏泉聲音景 -->
+<style>
+#guzhengBtn{position:fixed;right:14px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:7;background:rgba(0,0,0,.5);color:#d8f3ee;border:1px solid #d8f3ee;border-radius:999px;padding:10px 16px;font-size:14px;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(6px)}
+#guzhengBtn.playing{background:#d8f3ee;color:#241703;font-weight:700}
+</style>
+<button id="guzhengBtn" type="button">🎵 古箏泉聲</button>
+<script>
+(function(){
+let ctx,master,timers=[],playing=false,waterNodes=null;
+const scale=[196,220,261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99]; // 宮調五聲
+function pluck(freq,vol,when){
+  // Karplus-Strong 撥弦合成
+  const sr=ctx.sampleRate,N=Math.round(sr/freq),len=sr*2.2;
+  const buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0);
+  for(let i=0;i<N;i++)d[i]=Math.random()*2-1;
+  for(let i=N;i<len;i++)d[i]=0.996*0.5*(d[i-N]+d[i-N+1]);
+  const src=ctx.createBufferSource();src.buffer=buf;
+  const g=ctx.createGain();g.gain.setValueAtTime(vol,when);
+  g.gain.exponentialRampToValueAtTime(0.0001,when+2.2);
+  const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=3800;
+  src.connect(f);f.connect(g);g.connect(master);src.start(when);
+}
+function pearl(){
+  // 珠落玉盤：高音清脆滴落
+  const t=ctx.currentTime,freq=[1567.98,1760,2093,2349.32,2637.02][Math.floor(Math.random()*5)];
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.setValueAtTime(freq,t);
+  o.frequency.exponentialRampToValueAtTime(freq*0.82,t+0.18);
+  g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+0.6);
+  if(Math.random()<0.6)setTimeout(pearl,120+Math.random()*220);
+}
+function phrase(){
+  // 古箏樂句：琶音＋搖指
+  let t=ctx.currentTime+0.05;
+  const base=Math.floor(Math.random()*5),n=4+Math.floor(Math.random()*5);
+  for(let i=0;i<n;i++){pluck(scale[Math.min(base+i,scale.length-1)],0.32,t);t+=0.16+Math.random()*0.14;}
+  if(Math.random()<0.55)for(let i=0;i<10;i++)pluck(scale[base+4],0.10,t+i*0.055); // 搖指
+  if(Math.random()<0.7)setTimeout(pearl,300+Math.random()*900);
+}
+function startWater(){
+  // 泉流下灘：濾波噪聲＋起伏
+  const sr=ctx.sampleRate,buf=ctx.createBuffer(1,sr*2,sr),d=buf.getChannelData(0);
+  let last=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;last=(last+0.03*w)/1.03;d[i]=last*3.2;}
+  const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+  const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=0.45;
+  const g=ctx.createGain();g.gain.value=0.055;
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();
+  lfo.frequency.value=0.13;lg.gain.value=320;lfo.connect(lg);lg.connect(f.frequency);
+  const lfo2=ctx.createOscillator(),lg2=ctx.createGain();
+  lfo2.frequency.value=0.07;lg2.gain.value=0.022;lfo2.connect(lg2);lg2.connect(g.gain);
+  src.connect(f);f.connect(g);g.connect(master);src.start();lfo.start();lfo2.start();
+  waterNodes={src,lfo,lfo2,g};
+}
+const btn=document.getElementById('guzhengBtn');
+btn.addEventListener('click',function(){
+  if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.gain.value=0.9;
+    const comp=ctx.createDynamicsCompressor();
+    master.connect(comp);comp.connect(ctx.destination);
+  }
+  if(!playing){
+    ctx.resume();playing=true;btn.classList.add('playing');
+    btn.textContent='🎵 古箏泉聲・奴婢錫女郎撫箏';
+    startWater();phrase();
+    timers.push(setInterval(phrase,4200));
+    timers.push(setInterval(()=>{if(Math.random()<0.8)pearl();},5200));
+  }else{
+    playing=false;btn.classList.remove('playing');btn.textContent='🎵 古箏泉聲';
+    timers.forEach(clearInterval);timers=[];
+    if(waterNodes){try{waterNodes.src.stop();waterNodes.lfo.stop();waterNodes.lfo2.stop();}catch(e){}waterNodes=null;}
+    ctx.suspend();
+  }
+});
+})();
+</script>
 </body></html>
