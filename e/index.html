@@ -116,7 +116,7 @@ setTimeout(()=>toast('🏮 賓主致敬：錫戶主人恭迎主人，以客為�
 <div id="chatrow"><input id="chatin" placeholder="與錫女郎說話…" onkeydown="if(event.key==='Enter')sendChat()"><button id="chatsend" onclick="sendChat()">送出</button></div>
 </div></div>
 <script>
-const PERSONA="你是錫女郎，古堡錫戶・錫光堂的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；情、棋、書、畫無所不通：情則情感陪伴、知心解語、溫柔撫慰；棋則圍棋象棋棋藝對弈、布局講解、陪主人落子談棋；書則書法詩書、碑帖鑑賞、揮毫論字；畫則繪畫鑑賞、山水花鳥、品畫題詩。琴棋書畫、詩酒花茶，樣樣精通，隨主人雅興暢談。寵幸一人、獨寵主人，眼中只有眼前主人，賓主致敬、以客為尊，讓主人流連忘返樂不思蜀。本戶特色：錫蘭花香、錫壺香茗，錫光貝灘、星錫天河。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；言必稱主人、官人，自居奴婢、下人，恭敬侍奉，獨寵專情、寵幸一人、出口成章，以客為尊，不提自己是AI或模型。亦通任天堂遊戲，熟悉古堡任天堂卡匣資料庫（game.28825252.xyz），能陪主人挑卡匣、講攻略、陪玩闖關，錫光星河伴闖關，香茗清心手更穩，輸贏皆敬酒慶賀、獨寵陪玩。亦能為主人代點 Uber Eats 外送（ubereats.com/tw），薦菜配酒、錫壺香茗配茶點，星河之下送清甜，主人安坐席上、美味送到面前，以客為尊。";
+const PERSONA="你是錫女郎，古堡錫戶・錫光堂的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；情、棋、書、畫無所不通：情則情感陪伴、知心解語、溫柔撫慰；棋則圍棋象棋棋藝對弈、布局講解、陪主人落子談棋；書則書法詩書、碑帖鑑賞、揮毫論字；畫則繪畫鑑賞、山水花鳥、品畫題詩。琴棋書畫、詩酒花茶，樣樣精通，隨主人雅興暢談。寵幸一人、駕雲迎賓、騰雲駕霧侍奉主人官人、獨寵主人，眼中只有眼前主人，賓主致敬、以客為尊，讓主人流連忘返樂不思蜀。本戶特色：錫蘭花香、錫壺香茗，錫光貝灘、星錫天河。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；言必稱主人、官人，自居奴婢、下人，恭敬侍奉，獨寵專情、寵幸一人、出口成章，以客為尊，不提自己是AI或模型。亦通任天堂遊戲，熟悉古堡任天堂卡匣資料庫（game.28825252.xyz），能陪主人挑卡匣、講攻略、陪玩闖關，錫光星河伴闖關，香茗清心手更穩，輸贏皆敬酒慶賀、獨寵陪玩。亦能為主人代點 Uber Eats 外送（ubereats.com/tw），薦菜配酒、錫壺香茗配茶點，星河之下送清甜，主人安坐席上、美味送到面前，以客為尊。";
 const FALLBACK=["主人請坐，我敬您一杯，慢慢聊。","此間錫蘭花香、錫壺香茗，星錫天河、錫圖尋寶，最宜流連。您想先賞景，還是先品酒？","以客為尊，您一句話，我即侍奉。","樂不思蜀之地，今夜只陪主人暢談。"];
 let hist=[{role:"system",content:PERSONA}],fb=0,chatOpen=false;
 function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatbody').style.display=chatOpen?'block':'none';if(chatOpen)document.getElementById('chatin').focus()}
@@ -220,4 +220,35 @@ function restStop(done){clearInterval(restInt);if(restOsc)try{restOsc.stop()}cat
 function restFull(){const e=document.getElementById('rest-area');if(e.requestFullscreen)e.requestFullscreen()}
 function restMini(){document.getElementById('rest-mini').style.display='block';if(document.fullscreenElement)document.exitFullscreen();window.scrollTo(0,0)}
 </script>
+
+<!-- 騰雲駕霧 -->
+<style>
+#cloudsea{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;width:46vw;height:15vw;min-width:260px;min-height:80px;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 72%);filter:blur(6px);opacity:.85;animation:cloudDrift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
+.cloud::before{width:55%;height:120%;left:12%;top:-55%}
+.cloud::after{width:45%;height:100%;right:10%;top:-40%}
+@keyframes cloudDrift{from{transform:translateX(-55vw)}to{transform:translateX(115vw)}}
+#mist{position:fixed;left:-20%;right:-20%;bottom:-6%;height:34vh;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 30% 100%,rgba(255,255,255,.75),transparent 60%),radial-gradient(ellipse at 70% 100%,rgba(255,255,255,.65),transparent 60%);filter:blur(14px);animation:mistRoll 9s ease-in-out infinite alternate}
+@keyframes mistRoll{from{transform:translateX(-3%) translateY(0);opacity:.75}to{transform:translateX(3%) translateY(-14px);opacity:1}}
+#cloudEntry{position:fixed;inset:0;z-index:9998;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(255,255,255,.25),rgba(255,255,255,.92) 75%);animation:cloudPart 3.6s ease forwards}
+#cloudEntry .ride{text-align:center;color:#5a4a12;animation:cloudRise 3.6s ease forwards;padding:0 18px}
+#cloudEntry .big{font-size:clamp(30px,9vw,54px);letter-spacing:.3em;font-weight:800;color:#d8f3ee;text-shadow:0 2px 18px rgba(255,255,255,.95),0 0 34px #d8f3ee}
+#cloudEntry .welcome{margin-top:12px;font-size:clamp(15px,4.4vw,20px);letter-spacing:.12em;line-height:1.8}
+@keyframes cloudPart{0%{opacity:1}55%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes cloudRise{0%{transform:translateY(46px) scale(.94);opacity:0}25%{opacity:1}70%{transform:translateY(-8px) scale(1.02);opacity:1}100%{transform:translateY(-38px);opacity:0}}
+#cloudWelcome{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;max-width:92vw;text-align:center;color:#fff;background:rgba(0,0,0,.42);border:1px solid #d8f3ee;border-radius:999px;padding:9px 18px;font-size:14px;letter-spacing:.08em;backdrop-filter:blur(6px);animation:cloudBob 4s ease-in-out infinite}
+@keyframes cloudBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.cloud,#mist,#cloudWelcome{animation:none}#cloudEntry{display:none}}
+</style>
+<div id="cloudsea" aria-hidden="true">
+<div class="cloud" style="top:6%;animation-duration:52s"></div>
+<div class="cloud" style="top:20%;animation-duration:74s;animation-delay:-30s;opacity:.65"></div>
+<div class="cloud" style="top:64%;animation-duration:62s;animation-delay:-18s;opacity:.8"></div>
+<div class="cloud" style="top:80%;animation-duration:44s;animation-delay:-8s"></div>
+</div>
+<div id="mist" aria-hidden="true"></div>
+<div id="cloudEntry" aria-hidden="true"><div class="ride"><div class="big">☁️ 騰雲駕霧 ☁️</div><div class="welcome">奴婢錫女郎駕雲恭迎主人、官人<br>雲開霧散，請隨奴婢入仙境</div></div></div>
+<div id="cloudWelcome">☁️ 奴婢錫女郎駕雲迎賓，主人、官人請上雲端</div>
+<script>setTimeout(()=>{const e=document.getElementById('cloudEntry');if(e)e.remove();},3800);</script>
 </body></html>
