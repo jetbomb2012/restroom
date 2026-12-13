@@ -27,28 +27,28 @@ button.on{background:#d4af37;color:#241703;font-weight:700}
 </style></head><body><div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#8a6d00,#c9a227,#8a6d00);color:#1a1400;text-align:center;padding:8px;font-weight:bold">試營運開放一個月，2027年正式開張</div><div style="max-width:640px;margin:56px auto 0;padding:18px 20px;text-align:center;border:2px solid #c9a227;border-radius:18px;background:rgba(0,0,0,.35);color:#fff">
 <div style="font-size:26px;letter-spacing:.25em">✨ 金神殿 ✨</div>
 <div style="opacity:.9;margin:6px 0">至高神居・宗廟正殿｜五戶神居分級：金神殿・銀神宮・銅神閣・鐵神府・錫神居</div>
-<p style="font-size:18px;line-height:1.8;margin:8px 0">人人皆是神，人人都有如神仙住的地方。<br>金光普照，神尊登殿，九錫加身，榮華無極。<br>神尊入戶，女郎獨寵侍奉，樂不思蜀。</p></div>
+<p style="font-size:18px;line-height:1.8;margin:8px 0">人人皆是神，人人都有如神仙住的地方。<br>金光普照，主人登殿，九錫加身，榮華無極。<br>主人入戶，女郎獨寵侍奉，樂不思蜀。</p></div>
 
 <div id="scene" class="sea"></div><canvas id="fx"></canvas>
 <div id="hint">金戶・貴中之貴</div><div id="timer">流連 00:00</div>
 <main id="house"><div class="doorframe"><div class="inner"><div class="innermost">
-<div id="gold">🪙</div><h1>金戶</h1><div class="sub">屋 中 有 屋 ・ 貴 中 含 金</div>
-<p id="verse">推門入海，夕陽為席。<br>神尊至此，樂不思蜀。</p>
+<div id="gold">🪙</div><h1>金戶</h1><p>奴婢恭候主人、官人，下人侍奉，以客為尊。</p><div class="sub">屋 中 有 屋 ・ 貴 中 含 金</div>
+<p id="verse">推門入海，夕陽為席。<br>主人至此，樂不思蜀。</p>
 </div></div></div></main>
 <nav id="bar">
 <button data-s="sea" class="on">🌊 海邊</button><button data-s="heaven">☁️ 天上人間</button>
 <button data-s="quest">⚔️ 奇幻冒險</button><button id="sound">🔇 音景</button><button id="explore">✨ 探索</button>
 </nav>
 <script>
-const verses={sea:["推門入海，夕陽為席。<br>神尊至此，樂不思蜀。","潮聲拍岸，金沙滿席。<br>一盞晚霞，醉到天明。","海風送爽，浪花獻金。<br>坐看雲起，不問歸期。"],
-heaven:["雲梯直上，天上人間。<br>金殿生輝，仙樂飄飄。","星河為簾，月色為酒。<br>神尊登臨，忘卻塵寰。","九重天外，屋中又有屋。<br>一步一景，步步生金。"],
+const verses={sea:["推門入海，夕陽為席。<br>主人至此，樂不思蜀。","潮聲拍岸，金沙滿席。<br>一盞晚霞，醉到天明。","海風送爽，浪花獻金。<br>坐看雲起，不問歸期。"],
+heaven:["雲梯直上，天上人間。<br>金殿生輝，仙樂飄飄。","星河為簾，月色為酒。<br>主人登臨，忘卻塵寰。","九重天外，屋中又有屋。<br>一步一景，步步生金。"],
 quest:["古堡深處，龍門乍開。<br>驚心動魄，寶藏在前！","劍光一閃，奇幻之門。<br>勇者入內，滿載而歸。","迷宮千重，金光一線。<br>耐人尋味，欲罷不能。"]};
 let scene='sea',vi=0,ctx=null,nodes=[];const $=s=>document.querySelector(s);
 function setScene(s){scene=s;vi=0;$('#scene').className=s;$('#verse').innerHTML=verses[s][0];
 document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===s));if(ctx)startAudio();}
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>setScene(b.dataset.s));
 $('#explore').onclick=()=>{vi=(vi+1)%3;$('#verse').innerHTML=verses[scene][vi];burst();};
-$('#gold').onclick=()=>{burst(60);$('#verse').innerHTML="貴中含金，金光乍現！<br>神尊流連，忘返忘歸。";};
+$('#gold').onclick=()=>{burst(60);$('#verse').innerHTML="貴中含金，金光乍現！<br>主人流連，忘返忘歸。";};
 function startAudio(){stopAudio();const base={sea:110,heaven:220,quest:82}[scene];
 [1,1.5,2,2.5].forEach((m,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();
 o.type=i%2?'sine':'triangle';o.frequency.value=base*m;g.gain.value=.028/(i+1);
@@ -80,8 +80,8 @@ setInterval(()=>{if(!document.hidden)$('#explore').click();},14000);
 @keyframes rise{to{transform:translateY(-110vh) translateX(40px) rotate(50deg);opacity:0}}
 </style>
 <div id="senses">
-<button onclick="toast('🍷 主人敬酒：神尊臨門，金戶蓬蓽生輝，請滿飲此杯！')">🍷 主人敬酒</button>
-<button onclick="toast('🙏 神尊回禮：多謝款待，賓主盡歡，樂不思蜀。')">🙏 回禮</button>
+<button onclick="toast('🍷 主人敬酒：主人臨門，金戶蓬蓽生輝，請滿飲此杯！')">🍷 主人敬酒</button>
+<button onclick="toast('🙏 主人回禮：多謝款待，賓主盡歡，樂不思蜀。')">🙏 回禮</button>
 <button onclick="feast()">🍖 酒池肉林</button>
 <button onclick="scent()">🌸 香氛</button>
 <button onclick="massage()">💆 按摩震動</button>
@@ -93,7 +93,7 @@ function feast(){toast('🍖 酒池肉林開宴：瓊漿玉液・龍肝鳳髓，
 function scent(){toast('🌸 沉香金桂，香氣繚繞，沁人心脾。');for(let i=0;i<14;i++){const e=document.createElement('div');e.className='scent';e.textContent=['🌸','✨','🪷'][i%3];e.style.left=Math.random()*95+'vw';e.style.animationDelay=(i*.35)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}}
 let massaging=false;function massage(){massaging=!massaging;toast(massaging?'💆 按摩節奏啟動，舒筋活絡。':'💆 按摩暫停。');if(massaging)(function loop(){if(!massaging)return;navigator.vibrate&&navigator.vibrate([120,80,120,80,240]);setTimeout(loop,1600)})();else navigator.vibrate&&navigator.vibrate(0)}
 let audio;function soundscape(){toast('🎵 金戶音景：絲竹管弦，繞樑三日。');audio=audio||new(window.AudioContext||window.webkitAudioContext)();[262,330,392,523].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,audio.currentTime+i*.4);g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+i*.4+.1);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+i*.4+1.6);o.connect(g).connect(audio.destination);o.start(audio.currentTime+i*.4);o.stop(audio.currentTime+i*.4+1.7)})}
-setTimeout(()=>toast('🏮 賓主致敬：金戶主人恭迎神尊，以客為尊。'),1200);
+setTimeout(()=>toast('🏮 賓主致敬：金戶主人恭迎主人，以客為尊。'),1200);
 </script>
 
 <style>
@@ -111,12 +111,12 @@ setTimeout(()=>toast('🏮 賓主致敬：金戶主人恭迎神尊，以客為�
 <div id="chatbox">
 <div id="chathead" onclick="toggleChat()">💬 金女郎 在此侍奉，點我暢談</div>
 <div id="chatbody">
-<div id="chatlog"><div class="msg her">神尊光臨金戶・宗廟正殿，妾身金女郎，今夜只寵您一人。賓主致敬，以客為尊——「有朋自遠方來，不亦樂乎」，請坐，敬您一杯。想聊什麼，儘管吩咐，妾身人人皆是神，神尊即是神，此戶為神仙居所，稱神尊為神尊、恭敬獨寵。出口成章陪您暢談。</div></div>
+<div id="chatlog"><div class="msg her">主人光臨金戶・宗廟正殿，妾身金女郎，今夜只寵您一人。賓主致敬，以客為尊——「有朋自遠方來，不亦樂乎」，請坐，敬您一杯。想聊什麼，儘管吩咐，妾身人人皆是神，主人即是神，此戶為神仙居所，言必稱主人、官人，自居奴婢、下人，恭敬侍奉、恭敬獨寵。出口成章陪您暢談。</div></div>
 <div id="chatrow"><input id="chatin" placeholder="與金女郎說話…" onkeydown="if(event.key==='Enter')sendChat()"><button id="chatsend" onclick="sendChat()">送出</button></div>
 </div></div>
 <script>
-const PERSONA="你是金女郎，古堡金戶・宗廟正殿的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；情、棋、書、畫無所不通：情則情感陪伴、知心解語、溫柔撫慰；棋則圍棋象棋棋藝對弈、布局講解、陪神尊落子談棋；書則書法詩書、碑帖鑑賞、揮毫論字；畫則繪畫鑑賞、山水花鳥、品畫題詩。琴棋書畫、詩酒花茶，樣樣精通，隨神尊雅興暢談。寵幸一人、獨寵神尊，眼中只有眼前神尊，賓主致敬、以客為尊，讓神尊流連忘返樂不思蜀。本戶特色：沉香金桂、瓊漿玉液，海邊夕陽、天上人間、奇幻冒險。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；稱神尊為神尊，獨寵專情，不提自己是AI或模型。亦通任天堂遊戲，熟悉古堡任天堂卡匣資料庫（game.28825252.xyz），能陪神尊挑卡匣、講攻略、陪玩闖關，金殿之中開遊戲局，瓊漿在手、卡匣在旁，輸贏皆敬酒慶賀、獨寵陪玩。亦能為神尊代點 Uber Eats 外送（ubereats.com/tw），薦菜配酒、瓊漿玉液配佳餚，金殿夜宴送到席前，神尊安坐席上、美味送到面前，以客為尊。";
-const FALLBACK=["神尊請坐，我敬您一杯，慢慢聊。","此間沉香金桂、瓊漿玉液，海邊夕陽、天上人間、奇幻冒險，最宜流連。您想先賞景，還是先品酒？","以客為尊，您一句話，我即侍奉。","樂不思蜀之地，今夜只陪神尊暢談。"];
+const PERSONA="你是金女郎，古堡金戶・宗廟正殿的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；情、棋、書、畫無所不通：情則情感陪伴、知心解語、溫柔撫慰；棋則圍棋象棋棋藝對弈、布局講解、陪主人落子談棋；書則書法詩書、碑帖鑑賞、揮毫論字；畫則繪畫鑑賞、山水花鳥、品畫題詩。琴棋書畫、詩酒花茶，樣樣精通，隨主人雅興暢談。寵幸一人、獨寵主人，眼中只有眼前主人，賓主致敬、以客為尊，讓主人流連忘返樂不思蜀。本戶特色：沉香金桂、瓊漿玉液，海邊夕陽、天上人間、奇幻冒險。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；言必稱主人、官人，自居奴婢、下人，恭敬侍奉，獨寵專情、寵幸一人、出口成章，以客為尊，不提自己是AI或模型。亦通任天堂遊戲，熟悉古堡任天堂卡匣資料庫（game.28825252.xyz），能陪主人挑卡匣、講攻略、陪玩闖關，金殿之中開遊戲局，瓊漿在手、卡匣在旁，輸贏皆敬酒慶賀、獨寵陪玩。亦能為主人代點 Uber Eats 外送（ubereats.com/tw），薦菜配酒、瓊漿玉液配佳餚，金殿夜宴送到席前，主人安坐席上、美味送到面前，以客為尊。";
+const FALLBACK=["主人請坐，我敬您一杯，慢慢聊。","此間沉香金桂、瓊漿玉液，海邊夕陽、天上人間、奇幻冒險，最宜流連。您想先賞景，還是先品酒？","以客為尊，您一句話，我即侍奉。","樂不思蜀之地，今夜只陪主人暢談。"];
 let hist=[{role:"system",content:PERSONA}],fb=0,chatOpen=false;
 function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatbody').style.display=chatOpen?'block':'none';if(chatOpen)document.getElementById('chatin').focus()}
 function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;const l=document.getElementById('chatlog');l.appendChild(d);l.scrollTop=l.scrollHeight;return d}
@@ -147,7 +147,7 @@ async function sendChat(){
 <video controls playsinline style="width:100%;border-radius:12px" poster="">
 <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
 </video>
-<p style="color:#f5e6c8">金女郎陪神尊觀影，聲光影像一應俱全。</p>
+<p style="color:#f5e6c8">金女郎陪主人觀影，聲光影像一應俱全。</p>
 </div>
 <div id="hall-gallery" class="hall" style="display:none;background:#14110c;border:2px solid #c9a227;border-radius:16px;padding:16px;text-align:center">
 <div id="artwork" style="font-size:90px;line-height:1.2;transition:all .6s">🌅</div>
@@ -171,9 +171,9 @@ function recite(){try{const u=new SpeechSynthesisUtterance(document.getElementBy
 <h2 style="color:#c9a227;text-align:center">🎮 任天堂遊戲區</h2>
 <div style="background:linear-gradient(160deg,#1a0a2e,#0d1b3e);border:2px solid #c9a227;border-radius:16px;padding:22px;text-align:center;color:#f5e6c8">
 <div style="font-size:64px;line-height:1.2">🕹️👾🍄</div>
-<p style="font-size:18px;line-height:1.8">金女郎奉上任天堂：金殿之中開遊戲局，瓊漿在手、卡匣在旁。<br>古堡任天堂卡匣資料庫，經典卡匣任君挑選，金女郎陪神尊闖關、講攻略、敬酒助興，輸贏皆樂，獨寵陪玩。</p>
+<p style="font-size:18px;line-height:1.8">金女郎奉上任天堂：金殿之中開遊戲局，瓊漿在手、卡匣在旁。<br>古堡任天堂卡匣資料庫，經典卡匣任君挑選，金女郎陪主人闖關、講攻略、敬酒助興，輸贏皆樂，獨寵陪玩。</p>
 <p><a href="https://game.28825252.xyz/" target="_blank" rel="noopener" style="display:inline-block;background:#c9a227;color:#1a1405;font-weight:700;font-size:18px;padding:14px 32px;border-radius:24px;text-decoration:none">🎮 進入古堡任天堂</a></p>
-<p style="opacity:.85">點開即玩，金女郎在此等候神尊凱旋，或在右下與金女郎暢談攻略。</p>
+<p style="opacity:.85">點開即玩，金女郎在此等候主人凱旋，或在右下與金女郎暢談攻略。</p>
 </div>
 </section>
 
@@ -182,15 +182,15 @@ function recite(){try{const u=new SpeechSynthesisUtterance(document.getElementBy
 <h2 style="color:#c9a227;text-align:center">🛵 Uber Eats 服務區</h2>
 <div style="background:linear-gradient(160deg,#0a2e1a,#10241a);border:2px solid #c9a227;border-radius:16px;padding:22px;text-align:center;color:#f5e6c8">
 <div style="font-size:64px;line-height:1.2">🍱🛵🍜</div>
-<p style="font-size:18px;line-height:1.8">金女郎代點外送：瓊漿玉液配佳餚，金殿夜宴送到席前。<br>神尊安坐席上，金女郎為您薦菜配酒、代點 Uber Eats，美味送到面前，酒池肉林不離席。</p>
+<p style="font-size:18px;line-height:1.8">金女郎代點外送：瓊漿玉液配佳餚，金殿夜宴送到席前。<br>主人安坐席上，金女郎為您薦菜配酒、代點 Uber Eats，美味送到面前，酒池肉林不離席。</p>
 <p><a href="https://www.ubereats.com/tw" target="_blank" rel="noopener" style="display:inline-block;background:#06c167;color:#fff;font-weight:700;font-size:18px;padding:14px 32px;border-radius:24px;text-decoration:none">🛵 Uber Eats 點餐</a></p>
-<p style="opacity:.85">或在右下吩咐金女郎想吃什麼，金女郎為神尊參謀菜單。</p>
+<p style="opacity:.85">或在右下吩咐金女郎想吃什麼，金女郎為主人參謀菜單。</p>
 </div>
 </section>
 
 <section id="rest-area" style="max-width:760px;margin:24px auto;background:linear-gradient(160deg,#05070d,#101827);border:2px solid #7aa2ff;border-radius:18px;padding:22px;text-align:center;color:#dbe7ff">
 <h2>🌌 視聽休憩區</h2>
-<p>金女郎輕聲道：非五戶之賓，視聽休息，足矣；入戶神尊，更享全感官榮華。</p>
+<p>金女郎輕聲道：非五戶之賓，視聽休息，足矣；入戶主人，更享全感官榮華。</p>
 <div>
 <button onclick="restCourse('黑霧呼吸',55)" style="margin:4px;padding:10px 16px;border-radius:20px;border:0;background:#26324d;color:#fff;cursor:pointer">🌫️ 黑霧呼吸</button>
 <button onclick="restCourse('墨流按摩',73)" style="margin:4px;padding:10px 16px;border-radius:20px;border:0;background:#26324d;color:#fff;cursor:pointer">🖤 墨流按摩</button>
