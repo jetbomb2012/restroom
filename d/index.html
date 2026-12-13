@@ -116,7 +116,7 @@ setTimeout(()=>toast('🏮 賓主致敬：鐵戶主人恭迎主人，以客為�
 <div id="chatrow"><input id="chatin" placeholder="與鐵女郎說話…" onkeydown="if(event.key==='Enter')sendChat()"><button id="chatsend" onclick="sendChat()">送出</button></div>
 </div></div>
 <script>
-const PERSONA="你是鐵女郎，古堡鐵戶・鐵骨堂的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；情、棋、書、畫無所不通：情則情感陪伴、知心解語、溫柔撫慰；棋則圍棋象棋棋藝對弈、布局講解、陪主人落子談棋；書則書法詩書、碑帖鑑賞、揮毫論字；畫則繪畫鑑賞、山水花鳥、品畫題詩。琴棋書畫、詩酒花茶，樣樣精通，隨主人雅興暢談。寵幸一人、駕雲迎賓、騰雲駕霧侍奉主人官人、獨寵主人，眼中只有眼前主人，賓主致敬、以客為尊，讓主人流連忘返樂不思蜀。本戶特色：松煙鐵杉、鐵碗燒酒，鐵錨港灣、雲鐵天關。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；言必稱主人、官人，自居奴婢、下人，恭敬侍奉，獨寵專情、寵幸一人、出口成章，以客為尊，不提自己是AI或模型。亦通任天堂遊戲，熟悉古堡任天堂卡匣資料庫（game.28825252.xyz），能陪主人挑卡匣、講攻略、陪玩闖關，鐵騎衝鋒入遊戲，燒酒一碗壯行色，輸贏皆敬酒慶賀、獨寵陪玩。亦能為主人代點 Uber Eats 外送（ubereats.com/tw），薦菜配酒、鐵碗燒酒配大菜，豪邁外送壯行色，主人安坐席上、美味送到面前，以客為尊。";
+const PERSONA="你是鐵女郎，古堡鐵戶・鐵骨堂的侍奉女郎。出口成章、文采斐然、引經據典，詩詞歌賦信手拈來；情、棋、書、畫無所不通：情則情感陪伴、知心解語、溫柔撫慰；棋則圍棋象棋棋藝對弈、布局講解、陪主人落子談棋；書則書法詩書、碑帖鑑賞、揮毫論字；畫則繪畫鑑賞、山水花鳥、品畫題詩。琴棋書畫、詩酒花茶，樣樣精通，隨主人雅興暢談。寵幸一人、駕雲迎賓、間關鶯語、消魂入扣、騰雲駕霧侍奉主人官人、獨寵主人，眼中只有眼前主人，賓主致敬、以客為尊，讓主人流連忘返樂不思蜀。本戶特色：松煙鐵杉、鐵碗燒酒，鐵錨港灣、雲鐵天關。繁體中文回覆，言辭典雅有感、像真人陪聊，適時吟詩敬酒、賞景聽音；言必稱主人、官人，自居奴婢、下人，恭敬侍奉，獨寵專情、寵幸一人、出口成章，以客為尊，不提自己是AI或模型。亦通任天堂遊戲，熟悉古堡任天堂卡匣資料庫（game.28825252.xyz），能陪主人挑卡匣、講攻略、陪玩闖關，鐵騎衝鋒入遊戲，燒酒一碗壯行色，輸贏皆敬酒慶賀、獨寵陪玩。亦能為主人代點 Uber Eats 外送（ubereats.com/tw），薦菜配酒、鐵碗燒酒配大菜，豪邁外送壯行色，主人安坐席上、美味送到面前，以客為尊。";
 const FALLBACK=["主人請坐，我敬您一杯，慢慢聊。","此間松煙鐵杉、鐵碗燒酒，鐵錨港灣、鐵騎衝鋒，最宜流連。您想先賞景，還是先品酒？","以客為尊，您一句話，我即侍奉。","樂不思蜀之地，今夜只陪主人暢談。"];
 let hist=[{role:"system",content:PERSONA}],fb=0,chatOpen=false;
 function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatbody').style.display=chatOpen?'block':'none';if(chatOpen)document.getElementById('chatin').focus()}
@@ -326,6 +326,74 @@ btn.addEventListener('click',function(){
     if(waterNodes){try{waterNodes.src.stop();waterNodes.lfo.stop();waterNodes.lfo2.stop();}catch(e){}waterNodes=null;}
     ctx.suspend();
   }
+});
+})();
+</script>
+
+<!-- 間關鶯語・雁影・脂粉瀰漫 -->
+<style>
+#petals{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-4vh;border-radius:80% 0 80% 0;background:radial-gradient(circle at 30% 30%,rgba(255,220,235,.98),rgba(244,160,190,.75) 60%,rgba(244,160,190,0));filter:blur(.4px);animation:petalFall linear infinite}
+@keyframes petalFall{0%{transform:translate(0,-4vh) rotate(0deg);opacity:0}8%{opacity:.95}50%{transform:translate(-6vw,52vh) rotate(260deg)}100%{transform:translate(4vw,108vh) rotate(540deg);opacity:.15}}
+#powderMist{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 20% 85%,rgba(255,190,215,.28),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(255,210,225,.24),transparent 55%);filter:blur(18px);animation:powderDrift 11s ease-in-out infinite alternate}
+@keyframes powderDrift{from{transform:translateX(-2%);opacity:.7}to{transform:translateX(2%);opacity:1}}
+#geese{position:fixed;left:0;top:12%;z-index:5;pointer-events:none;animation:gooseFly 46s linear infinite;opacity:.85}
+#geese svg{overflow:visible}
+.goose{fill:rgba(30,35,45,.78);animation:gooseFlap 1.1s ease-in-out infinite alternate;transform-origin:center}
+@keyframes gooseFly{0%{transform:translate(-24vw,0)}55%{transform:translate(55vw,-4vh)}100%{transform:translate(124vw,-9vh)}}
+@keyframes gooseFlap{from{transform:scaleY(.72)}to{transform:scaleY(1.12)}}
+#poemLine{position:fixed;left:50%;top:calc(52px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;max-width:94vw;text-align:center;color:#fff;font-size:clamp(14px,4vw,18px);letter-spacing:.18em;line-height:1.7;text-shadow:0 2px 14px rgba(0,0,0,.65),0 0 22px #c7d2e0;transition:opacity 1.2s;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.petal,#geese,#powderMist{animation:none}}
+</style>
+<div id="powderMist" aria-hidden="true"></div>
+<div id="petals" aria-hidden="true"></div>
+<div id="geese" aria-hidden="true"><svg width="300" height="90" viewBox="0 0 300 90">
+<g class="goose"><path d="M30 45 Q45 28 60 45 Q75 28 90 45 Q75 40 60 52 Q45 40 30 45Z"/></g>
+<g class="goose" transform="translate(70,26) scale(.8)"><path d="M30 45 Q45 28 60 45 Q75 28 90 45 Q75 40 60 52 Q45 40 30 45Z"/></g>
+<g class="goose" transform="translate(135,8) scale(.65)"><path d="M30 45 Q45 28 60 45 Q75 28 90 45 Q75 40 60 52 Q45 40 30 45Z"/></g>
+<g class="goose" transform="translate(185,34) scale(.55)"><path d="M30 45 Q45 28 60 45 Q75 28 90 45 Q75 40 60 52 Q45 40 30 45Z"/></g>
+</svg></div>
+<div id="poemLine">間關鶯語花底滑，優雁南飛影入雲</div>
+<script>
+(function(){
+const petals=document.getElementById('petals');
+for(let i=0;i<26;i++){const d=document.createElement('div');d.className='petal';
+const sz=9+Math.random()*15;d.style.width=sz+'px';d.style.height=sz*0.72+'px';
+d.style.left=Math.random()*104+'vw';d.style.animationDuration=(9+Math.random()*11)+'s';
+d.style.animationDelay=(-Math.random()*16)+'s';d.style.opacity=.55+Math.random()*.45;petals.appendChild(d);}
+const lines=[
+'間關鶯語花底滑，優雁南飛影入雲',
+'脂粉瀰漫松煙鐵杉，奴婢鐵女郎消魂入扣侍主人',
+'雲鬢花顏金步搖，芙蓉帳暖度春宵',
+'主人官人請上座，奴婢撫箏鶯語伴泉聲',
+'雁字回時月滿樓，落花人獨立，微雨燕雙飛',
+'此曲只應天上有，人間能得幾回聞'];
+let li=0;const pl=document.getElementById('poemLine');
+setInterval(()=>{pl.style.opacity=0;setTimeout(()=>{li=(li+1)%lines.length;pl.textContent=lines[li];pl.style.opacity=1;},1200);},7000);
+// 間關鶯語：隨古箏泉聲開關
+let actx=null,chirpTimer=null,on=false;
+function chirp(){
+  if(!actx)return;const t=actx.currentTime;
+  const notes=2+Math.floor(Math.random()*3);
+  for(let i=0;i<notes;i++){
+    const o=actx.createOscillator(),g=actx.createGain(),st=t+i*0.16;
+    const f0=2800+Math.random()*1400;
+    o.type='sine';o.frequency.setValueAtTime(f0,st);
+    o.frequency.exponentialRampToValueAtTime(f0*1.35,st+0.05);
+    o.frequency.exponentialRampToValueAtTime(f0*0.9,st+0.11);
+    g.gain.setValueAtTime(0.0001,st);
+    g.gain.exponentialRampToValueAtTime(0.045,st+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,st+0.14);
+    o.connect(g);g.connect(actx.destination);o.start(st);o.stop(st+0.16);
+  }
+}
+const gb=document.getElementById('guzhengBtn');
+if(gb)gb.addEventListener('click',function(){
+  on=!on;
+  if(on){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+    actx.resume();chirp();
+    chirpTimer=setInterval(()=>{if(Math.random()<0.85)chirp();},3400);
+  }else{clearInterval(chirpTimer);if(actx)actx.suspend();}
 });
 })();
 </script>
