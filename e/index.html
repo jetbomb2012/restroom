@@ -160,6 +160,20 @@ async function sendChat(){
 <button onclick="playFilm('https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4','Tears of Steel・科幻史詩')" style="background:#b8c4c4;border:0;padding:10px 16px;border-radius:20px;cursor:pointer">🚀 科幻史詩</button>
 <button onclick="playFilm('https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4','Big Buck Bunny・歡樂短片')" style="background:#b8c4c4;border:0;padding:10px 16px;border-radius:20px;cursor:pointer">🐰 歡樂短片</button>
 </div>
+
+<div id="ancient-dance" style="margin:14px 0;padding:12px;border:1px solid #c9a227;border-radius:14px;background:#140f08">
+<p style="color:#ffd76a;font-size:19px;margin:4px">🌸 古代歌舞・五大美女歌妓唱跳</p>
+<p style="color:#f5e6c8;opacity:.9;margin:4px">楊貴妃、貂嬋、西施、王昭君、李師師，錫女郎為主人報幕，點選即往公開影片搜尋觀賞。</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0">
+<button onclick="announceBeauty('楊貴妃','霓裳羽衣舞','雲想衣裳花想容，霓裳羽衣驚鴻舞。','https://www.youtube.com/results?search_query=%E6%A5%8A%E8%B2%B4%E5%A6%83%20%E9%9C%93%E8%A3%B3%E7%BE%BD%E8%A1%A3%E8%88%9E%20%E5%8F%A4%E5%85%B8%E8%88%9E')" style="background:linear-gradient(135deg,#7a1f2b,#c9a227);color:#fff;border:1px solid #ffd76a;padding:10px 16px;border-radius:20px;cursor:pointer">🌸 楊貴妃・霓裳羽衣舞</button>
+<button onclick="announceBeauty('貂嬋','拜月貂嬋舞','閉月羞花，拜月祈福，舞姿如月華流轉。','https://www.youtube.com/results?search_query=%E8%B2%82%E5%AC%8B%20%E5%8F%A4%E5%85%B8%E8%88%9E%20%E6%8B%9C%E6%9C%88')" style="background:linear-gradient(135deg,#7a1f2b,#c9a227);color:#fff;border:1px solid #ffd76a;padding:10px 16px;border-radius:20px;cursor:pointer">🌸 貂嬋・拜月貂嬋舞</button>
+<button onclick="announceBeauty('西施','西施浣紗舞','沉魚之姿，浣紗溪畔，清麗出塵。','https://www.youtube.com/results?search_query=%E8%A5%BF%E6%96%BD%20%E6%B5%A3%E7%B4%97%20%E5%8F%A4%E5%85%B8%E8%88%9E')" style="background:linear-gradient(135deg,#7a1f2b,#c9a227);color:#fff;border:1px solid #ffd76a;padding:10px 16px;border-radius:20px;cursor:pointer">🌸 西施・西施浣紗舞</button>
+<button onclick="announceBeauty('王昭君','昭君出塞舞','落雁之容，出塞琵琶，胡漢和鳴。','https://www.youtube.com/results?search_query=%E7%8E%8B%E6%98%AD%E5%90%9B%20%E5%87%BA%E5%A1%9E%20%E5%8F%A4%E5%85%B8%E8%88%9E%20%E7%90%B5%E7%90%B6')" style="background:linear-gradient(135deg,#7a1f2b,#c9a227);color:#fff;border:1px solid #ffd76a;padding:10px 16px;border-radius:20px;cursor:pointer">🌸 王昭君・昭君出塞舞</button>
+<button onclick="announceBeauty('李師師','李師師歌舞','汴京名妓，歌舞雙絕，詞曲動京城。','https://www.youtube.com/results?search_query=%E6%9D%8E%E5%B8%AB%E5%B8%AB%20%E6%AD%8C%E8%88%9E%20%E5%8F%A4%E5%85%B8%E8%88%9E')" style="background:linear-gradient(135deg,#7a1f2b,#c9a227);color:#fff;border:1px solid #ffd76a;padding:10px 16px;border-radius:20px;cursor:pointer">🌸 李師師・李師師歌舞</button>
+</div></div>
+<script>
+function announceBeauty(name,prog,intro,url){document.getElementById('nowplaying').textContent='🌸 古代歌舞：'+name+'・'+prog;document.getElementById('girlcomment').textContent='「主人請看，奴婢錫女郎報幕：'+name+'登場，'+intro+'奴婢陪主人觀賞唱跳。」';window.open(url,'_blank','noopener')}
+</script>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
 <button onclick="document.getElementById('cinema').requestFullscreen&&document.getElementById('cinema').requestFullscreen()" style="background:#222;color:#f5e6c8;border:1px solid #b8c4c4;padding:8px 16px;border-radius:20px;cursor:pointer">⛶ 全屏大銀幕</button>
 <button onclick="dimLights(this)" style="background:#222;color:#f5e6c8;border:1px solid #b8c4c4;padding:8px 16px;border-radius:20px;cursor:pointer">🌙 熄燈觀影</button>
