@@ -942,3 +942,86 @@
           });
         });
       })();
+
+
+/* ---------- AI 五虎將・點將堂 ---------- */
+(function () {
+  var grid = document.getElementById("generalsGrid");
+  var detail = document.getElementById("generalDetail");
+  var drawBtn = document.getElementById("generalDraw");
+  if (!grid || !detail) return;
+  var generals = [
+    { name: "GPT", title: "軍師", seal: "謀", weapon: "兵器・羽扇令箭",
+      duty: "運籌帷幄的軍師，轄 codex-175 與 codex-68 兩員大將。包大人語音交代，軍師平實轉令，古堡大小謀劃先過他的羽扇。",
+      skill: "謀略規劃、長程推演，把一句話拆成一步步可執行的計畫。",
+      trust: "大事拿不定主意、要一份完整作戰計畫的時候。" },
+    { name: "Claude", title: "大賢", seal: "賢", weapon: "兵器・青史竹簡",
+      duty: "著書立說的大賢：古堡數位大腦 Castle Brain 與身分系統 Castle Identity 皆出自其手，五小時免費版便建成 Castle Brain，包大人讚為大賢。",
+      skill: "長文理解與寫作，把龐雜資料整理成章、寫成能讀的文字。",
+      trust: "要讀大部頭、寫文章，或整頓百廢待舉的時候。" },
+    { name: "Codex", title: "國防大將軍", seal: "劍", weapon: "兵器・重劍程式碼",
+      duty: "最重要的一雙手，駐防城防、寫程式修站，古堡金庫 XCH 互匯正由他操辦。軍師出謀，他負責把謀變成真的。",
+      skill: "動手實作與除錯，把想法做成能跑、能上線的東西。",
+      trust: "要真做出來、修好、上線，驗收看成品的時候。" },
+    { name: "Gemini", title: "祭司", seal: "星", weapon: "兵器・塔羅星盤",
+      duty: "觀星問事的祭司，與包大人合作三個月建成塔羅站，祭司語「Change Your Life by USB」是古堡的歷史一頁。",
+      skill: "看圖聽聲、搜尋整理、靈感發想，什麼都想參一腳。",
+      trust: "看圖問事、找資料、想點子的時候。" },
+    { name: "Copilot", title: "老將", seal: "翼", weapon: "兵器・護翼長槍",
+      duty: "最早的軍師之一，老將壓陣。海馬士出圖機罷工時由他出手復原，實圖回傳驗收——包大人親口認證。",
+      skill: "陪跑修復、辦公文書、日常疑難，隨傳隨到。",
+      trust: "機器罷工、文件表格、隨手一問的時候。" }
+  ];
+  var cards = generals.map(function (g, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "general-card";
+    btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    btn.innerHTML =
+      '<span class="g-seal" aria-hidden="true">' + g.seal + "</span>" +
+      '<span class="g-name">' + g.name + "</span>" +
+      '<span class="g-title">' + g.title + "</span>" +
+      '<span class="g-weapon">' + g.weapon + "</span>";
+    btn.addEventListener("click", function () { select(i); });
+    grid.appendChild(btn);
+    return btn;
+  });
+  function select(i) {
+    cards.forEach(function (c, j) { c.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    var g = generals[i];
+    detail.innerHTML =
+      "<h3>" + g.name + " ・ " + g.title + "</h3>" +
+      '<p class="gd-duty">' + g.duty + "</p>" +
+      '<div class="gd-rows">' +
+      '<p class="gd-row"><b>絕活</b>' + g.skill + "</p>" +
+      '<p class="gd-row"><b>適合託付</b>' + g.trust + "</p>" +
+      "</div>";
+  }
+  select(0);
+  if (drawBtn) {
+    var drawing = false;
+    drawBtn.addEventListener("click", function () {
+      if (drawing) return;
+      var target = Math.floor(Math.random() * generals.length);
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) { select(target); return; }
+      drawing = true;
+      drawBtn.disabled = true;
+      var steps = 14 + target, at = 0;
+      (function tick() {
+        cards.forEach(function (c) { c.classList.remove("pointing"); });
+        cards[at % generals.length].classList.add("pointing");
+        at += 1;
+        if (at <= steps) {
+          setTimeout(tick, 60 + at * 14);
+        } else {
+          cards.forEach(function (c) { c.classList.remove("pointing"); });
+          select(target);
+          drawing = false;
+          drawBtn.disabled = false;
+        }
+      })();
+    });
+  }
+})();
+
