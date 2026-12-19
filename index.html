@@ -1397,6 +1397,61 @@
       .ai-meter .meter-num { font-size: 14px; font-weight: 700; color: #d8e6f5; font-variant-numeric: tabular-nums; }
       .ai-note { margin: 20px auto 0; max-width: 740px; text-align: center; font-size: 14px; color: #aebadd; line-height: 1.8; }
 
+
+      /* ---------- AI 五虎將・點將堂 ---------- */
+      .generals-hall {
+        position: relative; overflow: hidden;
+        background: linear-gradient(180deg, #0a1128, #101d3a 55%, #081226);
+        color: #ece4cd; border: 3px double var(--gold-bright); border-radius: 18px;
+        padding: 28px 26px 30px;
+        box-shadow: inset 0 0 0 1px rgba(201,162,74,.35), var(--shadow);
+      }
+      @media (max-width: 560px) { .generals-hall { padding: 24px 16px 24px; } }
+      .generals-intro { margin: 0 auto 22px; max-width: 720px; text-align: center; color: #c9cfe0; font-size: 15.5px; }
+      .generals-intro b { color: #f3d98b; }
+      .generals-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+      @media (max-width: 860px) { .generals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 560px) { .generals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+      .general-card {
+        font-family: inherit; text-align: center; cursor: pointer;
+        background: rgba(255,255,255,.035); color: #ece4cd;
+        border: 1.5px solid rgba(201,162,74,.5); border-radius: 16px;
+        padding: 20px 10px 16px; min-height: 44px;
+        touch-action: manipulation; -webkit-tap-highlight-color: rgba(243,217,139,.35);
+        transition: background .15s ease, border-color .15s ease, transform .15s ease;
+      }
+      .general-card:hover { background: rgba(201,162,74,.1); }
+      .general-card:active { transform: scale(.97); }
+      .general-card:focus-visible { outline: 3px solid #f3d98b; outline-offset: 3px; }
+      .general-card .g-seal {
+        display: flex; align-items: center; justify-content: center;
+        width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 12px;
+        background: linear-gradient(180deg, #a93226, #7b241c); color: #f8ecd7;
+        border: 2px solid rgba(248,236,215,.65);
+        font-family: "Noto Serif TC", serif; font-size: 34px; font-weight: 900;
+        box-shadow: 0 8px 18px rgba(0,0,0,.45);
+      }
+      .general-card .g-name { display: block; font-family: "Noto Serif TC", serif; font-size: 20px; font-weight: 900; letter-spacing: .06em; color: #f5efdc; }
+      .general-card .g-title { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; letter-spacing: .3em; text-indent: .3em; color: #f3d98b; }
+      .general-card .g-weapon { display: block; margin-top: 8px; font-size: 13px; letter-spacing: .08em; color: #aebadd; }
+      .general-card[aria-pressed="true"] {
+        border-color: #f3d98b; background: rgba(201,162,74,.16);
+        box-shadow: 0 0 0 2px rgba(243,217,139,.45), 0 14px 30px rgba(0,0,0,.45);
+      }
+      .general-card.pointing { border-color: #f3d98b; background: rgba(243,217,139,.28); }
+      .general-detail {
+        max-width: 720px; margin: 22px auto 0; text-align: center;
+        border-top: 1px solid rgba(201,162,74,.35); padding-top: 18px;
+      }
+      .general-detail h3 { margin: 0 0 4px; font-size: 24px; letter-spacing: .1em; color: #f3d98b; }
+      .general-detail .gd-duty { margin: 0 auto 12px; max-width: 640px; color: #d8d2bd; font-size: 15.5px; }
+      .general-detail .gd-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+      @media (max-width: 560px) { .general-detail .gd-rows { grid-template-columns: 1fr; } }
+      .general-detail .gd-row { background: rgba(8,18,38,.65); border: 1px solid rgba(201,162,74,.35); border-radius: 10px; padding: 10px 14px; font-size: 14.5px; line-height: 1.8; color: #e8dfc8; }
+      .general-detail .gd-row b { display: block; font-family: "Noto Serif TC", serif; letter-spacing: .22em; color: #f3d98b; margin-bottom: 2px; }
+      .generals-actions { margin-top: 22px; text-align: center; }
+      .generals-note { margin: 18px auto 0; max-width: 700px; text-align: center; font-size: 14px; color: #aebadd; line-height: 1.8; }
+
       /* 手機首頁再收緊：十顆按鈕四排，末排不被麻糬鈕遮住 */
       @media (max-width: 560px) {
         .hero-inner { padding-top: 22px; padding-bottom: 24px; }
@@ -1927,6 +1982,13 @@
               <p>再闢一戶，專供看 AI 世界最炫的事，<b>每日更新、二日測試</b>，測滿即停止自動更新。本日版 <b>2026 年 12 月 19 日</b>：AI 數學變革登《Science》年度突破之首、Claude 拋出數百個生物猜想懸賞一億美元驗證、Gemini 學會邊看邊聽邊說、機器人 π1 能連做七分鐘任務。進<a href="#ai-news" style="font-weight:700">炫聞堂</a>看頭條與六則，每則附炫度。</p>
             </div>
           </article>
+          <article class="fac">
+            <div class="num">拾參</div>
+            <div>
+              <h3>AI 五虎將・點將堂</h3>
+              <p>再闢一戶，專供點將：古堡現役<b>五位 AI 大將</b>列隊在此——GPT 軍師運籌、Claude 大賢著書、Codex 國防大將軍動手、Gemini 祭司觀星、Copilot 老將壓陣。進<a href="#ai-generals" style="font-weight:700">點將堂</a>逐一點看職司，或擲令隨機點一位出來領命。</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -2319,6 +2381,25 @@
         </div>
       </section>
 
+
+
+      <!-- ======= AI 五虎將・點將堂 ======= -->
+      <section id="ai-generals">
+        <div class="sec-head">
+          <h2>AI 五虎將 ・ 點將堂</h2>
+          <p>古堡不只一員 AI——五位大將各有所長，列隊候命。點一位看他的職司與絕活，或擲令點將，看今日誰領命。</p>
+          <div class="rule"></div>
+        </div>
+        <div class="generals-hall" id="generalsHall">
+          <p class="generals-intro">蜀漢有五虎將，古堡有 <b>AI 五虎將</b>：軍師出謀、大賢著書、大將軍動手、祭司觀星、老將壓陣。五位之外，文師爺小豬居中傳令、統籌驗收——包大人一聲令下，各就各位。</p>
+          <div class="generals-grid" id="generalsGrid" role="group" aria-label="AI 五虎將：點選一位看職司"></div>
+          <div class="general-detail" id="generalDetail" aria-live="polite"></div>
+          <div class="generals-actions">
+            <button class="btn btn-gold" type="button" id="generalDraw">⚔ 擲令點將</button>
+          </div>
+          <p class="generals-note">點將只是好玩：真要派工，還是照各將所長託付——謀略找軍師、長文找大賢、實作找大將軍、看圖找祭司、修復找老將。</p>
+        </div>
+      </section>
 
       <!-- ======= Secret garden ======= -->
       <section id="garden">
