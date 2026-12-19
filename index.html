@@ -2045,6 +2045,13 @@
               <p>再闢一戶，專供護生：<b>世界最稀少、受保護法保護的動物 97 種</b>——加灣鼠海豚僅約十隻、北方白犀牛只剩二隻雌性、爪哇犀牛、山地大猩猩、台灣黑熊、石虎、櫻花鉤吻鮭皆在列。依 IUCN 紅色名錄與 CITES 公約，哺乳、鳥類、爬行、魚類、海洋五類，可分類篩選、搜尋、依稀少程度排序。進<a href="#rare-animals" style="font-weight:700">珍獸堂</a>逐種看數量、威脅與保護法規。</p>
             </div>
           </article>
+          <article class="fac">
+            <div class="num">拾陸</div>
+            <div>
+              <h3>世界首富・富豪堂</h3>
+              <p>再闢一戶，專供觀富：<b>世界首富前二十五名</b>——馬斯克居首、貝佐斯次之，朱克伯格、佩奇、布林、戴爾、艾利森皆在列，黃仁勳、張一鳴、鍾睒睒、馬化騰、李嘉誠亦入榜。依 Forbes 即時富豪榜（2026-12-18 快照），淨資產為估計值，隨股價變動。進<a href="#world-richest" style="font-weight:700">富豪堂</a>逐位看財富來源與創業簡介，可搜尋。</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -2498,6 +2505,25 @@
           <p class="records-count" id="rareCount" aria-live="polite"></p>
           <div class="records-grid" id="rareGrid"></div>
           <p class="records-note">數量皆為公開資料之<b>估計值</b>（2026-12-19 整理），野外調查困難，部分物種僅知大概；IUCN 等級與 CITES 附錄以最新公布為準。護生之道：不買賣、不食用、不飼養野生動物製品。</p>
+        </div>
+      </section>
+
+
+      <!-- ======= 世界首富・富豪堂 ======= -->
+      <section id="world-richest">
+        <div class="sec-head">
+          <h2>世界首富 ・ 富豪堂</h2>
+          <p>天下財富，聚於一堂——世界首富前二十五名列隊在此，逐位看淨資產、財富來源與創業故事。</p>
+          <div class="rule"></div>
+        </div>
+        <div class="records-hall" id="richHall">
+          <p class="records-intro">依 <b>Forbes Real-Time Billionaires</b>（2026-12-18 快照）整理<b>世界首富共二十五名</b>。淨資產為<b>估計值</b>（美元），隨股價每日變動，排名亦隨之升降。可搜尋姓名、公司或國家。</p>
+          <div class="records-tools">
+            <input class="records-search" id="richSearch" type="search" placeholder="搜尋：馬斯克、黃仁勳、Tesla、台灣…" aria-label="搜尋世界首富" />
+          </div>
+          <p class="records-count" id="richCount" aria-live="polite"></p>
+          <div class="records-grid" id="richGrid"></div>
+          <p class="records-note">資料來源：Forbes Real-Time Billionaires，2026-12-18 快照；金額為估計值（約數），隨股價變動，以 Forbes 最新公布為準。財富如浮雲，創業故事才是看頭。</p>
         </div>
       </section>
 
@@ -4027,6 +4053,35 @@
         }
         search.addEventListener("input", render);
         if (sortSel) sortSel.addEventListener("change", render);
+        render();
+      })();
+    </script>
+
+    <script>
+      /* 世界首富・富豪堂 */
+      (function () {
+        var DATA = [[1, "Elon Musk", "馬斯克", "$949.6B", "Tesla／SpaceX", "美國", "南非出生，創辦 PayPal 後接掌 Tesla、創立 SpaceX，電動車與火箭雙線稱王，史上最接近兆美元身家之人。"], [2, "Jeff Bezos", "貝佐斯", "$378.0B", "Amazon", "美國", "1994 年在車庫創立 Amazon 賣書，長成全球電商與雲端（AWS）帝國，另創藍色起源逐夢太空。"], [3, "Mark Zuckerberg", "朱克伯格", "$241.4B", "Meta", "美國", "哈佛宿舍寫出 Facebook，二十歲創業，Meta 旗下臉書、IG、WhatsApp 串連全球數十億人。"], [4, "Larry Page", "佩奇", "$231.6B", "Google", "美國", "史丹佛博士生與布林在車庫創立 Google，搜尋引擎改變人類取得知識的方式。"], [5, "Sergey Brin", "布林", "$213.3B", "Google", "美國", "蘇聯移民之子，與佩奇共創 Google，PageRank 演算法奠定搜尋霸業。"], [6, "Michael Dell", "戴爾", "$210.7B", "Dell", "美國", "大學宿舍組裝電腦直銷起家，Dell 以直銷模式顛覆個人電腦產業。"], [7, "Larry Ellison", "艾利森", "$160.2B", "Oracle", "美國", "1977 年創立 Oracle，資料庫軟體稱霸企業市場，晚年押注雲端與 AI 資料中心再攀高峰。"], [8, "Steve Ballmer", "鮑爾默", "約 $150B", "Microsoft", "美國", "微軟第 30 號員工、比爾蓋茲接班人，退休後買下洛杉磯快艇隊。"], [9, "Rob Walton", "羅布・沃爾頓", "約 $140B", "Walmart", "美國", "沃爾瑪創辦人山姆・沃爾頓長子，繼承全球最大零售帝國股份。"], [10, "Alice Walton", "愛麗絲・沃爾頓", "約 $135B", "Walmart", "美國", "沃爾瑪繼承人，世界最富女性，熱心藝術，創辦水晶橋美國藝術博物館。"], [11, "Jim Walton", "吉姆・沃爾頓", "約 $130B", "Walmart", "美國", "沃爾瑪創辦人幼子，掌家族銀行 Arvest，沃爾頓家族三兄妹同列前茅。"], [12, "Bernard Arnault", "阿爾諾", "約 $125B", "LVMH", "法國", "歐洲首富，LVMH 奢侈品帝國掌門，LV、Dior、Tiffany 皆在其麾下。"], [13, "Jensen Huang", "黃仁勳", "約 $120B", "NVIDIA", "美國（台灣出生）", "台南出生，1993 年在矽谷餐廳與夥伴創立 NVIDIA，GPU 成 AI 時代的石油。"], [14, "Bill Gates", "比爾・蓋茲", "約 $115B", "Microsoft", "美國", "哈佛輟學創立微軟，Windows 普及全球，退休後以基金會致力全球健康。"], [15, "Changpeng Zhao", "趙長鵬（CZ）", "約 $110B", "Binance", "加拿大", "幣安創辦人，打造全球最大加密貨幣交易所，華人加密首富。"], [16, "Thomas Peterffy", "彼得菲", "約 $105B", "Interactive Brokers", "美國", "匈牙利移民，創立盈透證券，電子交易自動化先驅。"], [17, "Jeff Yass", "亞斯", "約 $100B", "Susquehanna", "美國", "量化交易公司 Susquehanna 共同創辦人，期權交易與博弈投資致富。"], [18, "Zhang Yiming", "張一鳴", "約 $95B", "字節跳動（TikTok）", "中國", "2012 年創立字節跳動，抖音/TikTok 以演算法席捲全球，中國科技首富之一。"], [19, "Zhong Shanshan", "鍾睒睒", "約 $90B", "農夫山泉／萬泰生物", "中國", "賣水起家，農夫山泉與疫苗公司萬泰生物雙引擎，曾登亞洲首富。"], [20, "Ma Huateng", "馬化騰（Pony Ma）", "約 $85B", "騰訊", "中國", "1998 年深圳創立騰訊，QQ、微信、遊戲帝國，中國互聯網教父。"], [21, "Li Ka-shing", "李嘉誠", "約 $80B", "長江和記／長實", "香港", "塑膠花起家，長江實業橫跨地產、港口、電訊，華人首富傳奇、香港超人。"], [22, "Dieter Schwarz", "施瓦茨", "約 $75B", "Lidl／Kaufland", "德國", "德國首富，Lidl 折扣超市遍布歐洲，低調神秘，幾乎不接受採訪。"], [23, "Aliko Dangote", "丹格特", "約 $70B", "Dangote 集團", "奈及利亞", "非洲首富，水泥、糖、煉油帝國，建成非洲最大煉油廠。"], [24, "Mukesh Ambani", "安巴尼", "約 $65B", "Reliance", "印度", "亞洲富豪，信實工業橫跨石化、電信（Jio）、零售，住孟買 27 層豪宅。"], [25, "Gautam Adani", "阿達尼", "約 $60B", "Adani 集團", "印度", "港口、能源、機場帝國掌門，與安巴尼輪流坐亞洲首富寶座。"]];
+        var grid = document.getElementById("richGrid");
+        var search = document.getElementById("richSearch");
+        var count = document.getElementById("richCount");
+        if (!grid || !search) return;
+        function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+        function render() {
+          var q = search.value.trim().toLowerCase();
+          var rows = DATA.filter(function (r) {
+            return !q || r.join(" ").toLowerCase().indexOf(q) >= 0;
+          });
+          count.textContent = "共 " + DATA.length + " 名，現顯示 " + rows.length + " 名（Forbes 2026-12-18 快照，估計值）";
+          grid.innerHTML = rows.map(function (r) {
+            return '<article class="record-card"><span class="r-cat">第 ' + r[0] + ' 名・' + esc(r[5]) + '</span>' +
+              '<span class="r-holder">' + esc(r[2]) + '</span>' +
+              '<span class="r-item">' + esc(r[1]) + '</span>' +
+              '<span class="r-value">淨資產：' + esc(r[3]) + '（估計）</span>' +
+              '<span class="r-place">財富來源：' + esc(r[4]) + '</span>' +
+              '<span class="r-place">' + esc(r[6]) + '</span></article>';
+          }).join("") || '<p class="records-note">查無此人，換個關鍵字試試。</p>';
+        }
+        search.addEventListener("input", render);
         render();
       })();
     </script>
