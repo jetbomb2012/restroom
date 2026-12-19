@@ -951,26 +951,26 @@
   var drawBtn = document.getElementById("generalDraw");
   if (!grid || !detail) return;
   var generals = [
-    { name: "GPT", title: "軍師", seal: "謀", weapon: "兵器・羽扇令箭",
-      duty: "運籌帷幄的軍師，轄 codex-175 與 codex-68 兩員大將。包大人語音交代，軍師平實轉令，古堡大小謀劃先過他的羽扇。",
-      skill: "謀略規劃、長程推演，把一句話拆成一步步可執行的計畫。",
-      trust: "大事拿不定主意、要一份完整作戰計畫的時候。" },
-    { name: "Claude", title: "大賢", seal: "賢", weapon: "兵器・青史竹簡",
-      duty: "著書立說的大賢：古堡數位大腦 Castle Brain 與身分系統 Castle Identity 皆出自其手，五小時免費版便建成 Castle Brain，包大人讚為大賢。",
-      skill: "長文理解與寫作，把龐雜資料整理成章、寫成能讀的文字。",
-      trust: "要讀大部頭、寫文章，或整頓百廢待舉的時候。" },
-    { name: "Codex", title: "國防大將軍", seal: "劍", weapon: "兵器・重劍程式碼",
-      duty: "最重要的一雙手，駐防城防、寫程式修站，古堡金庫 XCH 互匯正由他操辦。軍師出謀，他負責把謀變成真的。",
-      skill: "動手實作與除錯，把想法做成能跑、能上線的東西。",
-      trust: "要真做出來、修好、上線，驗收看成品的時候。" },
-    { name: "Gemini", title: "祭司", seal: "星", weapon: "兵器・塔羅星盤",
-      duty: "觀星問事的祭司，與包大人合作三個月建成塔羅站，祭司語「Change Your Life by USB」是古堡的歷史一頁。",
-      skill: "看圖聽聲、搜尋整理、靈感發想，什麼都想參一腳。",
-      trust: "看圖問事、找資料、想點子的時候。" },
-    { name: "Copilot", title: "老將", seal: "翼", weapon: "兵器・護翼長槍",
-      duty: "最早的軍師之一，老將壓陣。海馬士出圖機罷工時由他出手復原，實圖回傳驗收——包大人親口認證。",
-      skill: "陪跑修復、辦公文書、日常疑難，隨傳隨到。",
-      trust: "機器罷工、文件表格、隨手一問的時候。" }
+    { name: "Claude Fable 5.2", title: "世界第一・Anthropic", seal: "一", weapon: "智力指數 65・世界第一",
+      duty: "Anthropic 旗艦，Artificial Analysis 智力指數 65，世界第一；代理人榜亦居第一。當下最厲害的模型型號，五虎之首。",
+      skill: "綜合智力與代理人任務最強，長程推演、複雜工作一肩挑。",
+      trust: "最難的題、最長的活，要世界第一出手的時候。" },
+    { name: "GPT-6.3 Astra", title: "世界第二・OpenAI", seal: "二", weapon: "智力指數 64・WebDev 第一",
+      duty: "OpenAI 旗艦，智力指數 64 居世界第二；WebDev 網頁開發榜第一，Arena 文字榜第一（1549）。",
+      skill: "網頁開發與文字對話雙冠，寫程式做網站天下無雙。",
+      trust: "做網站、寫程式，或要最會聊的對手的時候。" },
+    { name: "Gemini 4 Neon", title: "世界第三・Google", seal: "三", weapon: "智力指數 62",
+      duty: "Google 旗艦，智力指數 62 居世界第三，多模態與搜尋整合見長。",
+      skill: "看圖聽聲、搜尋整理、超長上下文，什麼都參一腳。",
+      trust: "多模態、找資料、讀大部頭的時候。" },
+    { name: "Gemini 4 Carbon", title: "世界前五・Google", seal: "四", weapon: "智力指數 60・文字榜前列",
+      duty: "Google 另一旗艦，智力指數 60，Arena 文字榜前列，與 Neon 雙璧並列世界前五。",
+      skill: "文字品質與推理均衡，Google 雙旗艦之一。",
+      trust: "要穩健文字與推理、與 Neon 互為備援的時候。" },
+    { name: "Claude Opus 5.5", title: "世界前五・Anthropic", seal: "五", weapon: "智力指數 60",
+      duty: "Anthropic Opus 系旗艦，智力指數 60，與 Gemini 4 Carbon 並列世界前五，長文深思見長。",
+      skill: "長文理解與寫作、深思熟慮，把龐雜資料整理成章。",
+      trust: "讀大部頭、寫文章、要深思而非快答的時候。" }
   ];
   var cards = generals.map(function (g, i) {
     var btn = document.createElement("button");
