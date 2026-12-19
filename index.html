@@ -2038,6 +2038,13 @@
               <p>再闢一戶，專供覽勝：<b>世界之最二百項</b>——最高的山珠穆朗瑪峰、最長的河尼羅河、最大的動物藍鯨、最高的建築哈里發塔，連宇宙的邊界都收在此。自然山水、生物、人文建築、國家城市、天文宇宙、科技紀錄六類，可分類篩選、搜尋。進<a href="#world-records" style="font-weight:700">覽勝堂</a>逐項看紀錄值與地點。</p>
             </div>
           </article>
+          <article class="fac">
+            <div class="num">拾伍</div>
+            <div>
+              <h3>世界最稀少的動物・珍獸堂</h3>
+              <p>再闢一戶，專供護生：<b>世界最稀少、受保護法保護的動物 97 種</b>——加灣鼠海豚僅約十隻、北方白犀牛只剩二隻雌性、爪哇犀牛、山地大猩猩、台灣黑熊、石虎、櫻花鉤吻鮭皆在列。依 IUCN 紅色名錄與 CITES 公約，哺乳、鳥類、爬行、魚類、海洋五類，可分類篩選、搜尋、依稀少程度排序。進<a href="#rare-animals" style="font-weight:700">珍獸堂</a>逐種看數量、威脅與保護法規。</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -2467,6 +2474,30 @@
           <p class="records-count" id="recordsCount" aria-live="polite"></p>
           <div class="records-grid" id="recordsGrid"></div>
           <p class="records-note">紀錄值為公開資料整理（2026-12-19），部分為約數；紀錄隨測量與新發現變動，以最新權威來源為準。</p>
+        </div>
+      </section>
+
+      <!-- ======= 世界最稀少的動物・珍獸堂 ======= -->
+      <section id="rare-animals">
+        <div class="sec-head">
+          <h2>世界最稀少的動物 ・ 珍獸堂</h2>
+          <p>天下珍獸，存亡一線——受世界保護法保護的稀少生物列隊在此，逐種看牠們還剩多少、受什麼威脅、靠什麼法保護。</p>
+          <div class="rule"></div>
+        </div>
+        <div class="records-hall" id="rareHall">
+          <p class="records-intro">依 <b>IUCN 紅色名錄</b>（極危 CR／瀕危 EN／易危 VU 等）與 <b>CITES 華盛頓公約</b>附錄，收錄<b>世界最稀少受保護動物共 97 種</b>，分哺乳、鳥類、爬行、魚類、海洋五類。點分類篩選、搜尋關鍵字，或依稀少程度排序——最前面的是離滅絕最近的。</p>
+          <div class="records-tools">
+            <input class="records-search" id="rareSearch" type="search" placeholder="搜尋：犀牛、石虎、藍鯨、穿山甲…" aria-label="搜尋稀少動物" />
+            <select class="records-search" id="rareSort" aria-label="排序方式" style="max-width:220px">
+              <option value="rare">依稀少程度（少→多）</option>
+              <option value="many">依數量（多→少）</option>
+              <option value="name">依名稱</option>
+            </select>
+          </div>
+          <div class="records-cats" id="rareCats" role="group" aria-label="稀少動物分類篩選"></div>
+          <p class="records-count" id="rareCount" aria-live="polite"></p>
+          <div class="records-grid" id="rareGrid"></div>
+          <p class="records-note">數量皆為公開資料之<b>估計值</b>（2026-12-19 整理），野外調查困難，部分物種僅知大概；IUCN 等級與 CITES 附錄以最新公布為準。護生之道：不買賣、不食用、不飼養野生動物製品。</p>
         </div>
       </section>
 
@@ -3941,6 +3972,61 @@
           }).join("") || '<p class="records-note">查無此項，換個關鍵字試試。</p>';
         }
         search.addEventListener("input", render);
+        render();
+      })();
+    </script>
+    <script>
+      /* 世界最稀少的動物・珍獸堂：97 種，分類篩選＋搜尋＋稀少排序 */
+      (function () {
+        var DATA = [["海洋", "加灣鼠海豚", "Phocoena sinus", "極危 CR", "約 10 隻", 10, "墨西哥加利福尼亞灣北部", "非法刺網誤捕（石首魚漁業）", "CITES 附錄 I；墨西哥嚴格保護"], ["海洋", "北方白犀牛", "Ceratotherium simum cottoni", "極危 CR（功能性滅絕）", "2 隻（皆雌性）", 2, "肯亞奧佩傑塔保護區（原中非）", "盜獵犀角、棲地喪失", "CITES 附錄 I"], ["海洋", "白鱀豚", "Lipotes vexillifer", "極危 CR（功能性滅絕）", "2006 年後未再確認，推定近乎滅絕", 0, "中國長江中下游（歷史分布）", "漁業誤捕、航運、污染、水壩", "CITES 附錄 I；中國一級保護"], ["海洋", "毛伊海豚", "Cephalorhynchus hectori maui", "極危 CR", "約 50 隻", 50, "紐西蘭北島西岸", "刺網與拖網誤捕", "CITES 附錄 I；紐西蘭海洋哺乳動物保護法"], ["海洋", "北大西洋露脊鯨", "Eubalaena glacialis", "極危 CR", "約 370 隻", 370, "北大西洋美加東岸", "船隻撞擊、漁具纏繞", "CITES 附錄 I；美國瀕危物種法"], ["海洋", "北太平洋露脊鯨", "Eubalaena japonica", "瀕危 EN", "約 400–500 隻", 450, "北太平洋、鄂霍次克海", "船隻撞擊、漁具纏繞、捕鯨遺害", "CITES 附錄 I"], ["海洋", "揚子江江豚", "Neophocaena asiaeorientalis", "極危 CR", "約 1,200 隻", 1200, "中國長江幹流及洞庭湖、鄱陽湖", "漁業、航運、污染、食物減少", "CITES 附錄 I；中國一級保護"], ["海洋", "恆河豚", "Platanista gangetica", "瀕危 EN", "約 3,500 隻", 3500, "印度、尼泊爾、孟加拉恆河水系", "水壩阻隔、誤捕、污染", "CITES 附錄 I"], ["海洋", "伊洛瓦底海豚", "Orcaella brevirostris", "瀕危 EN", "約 7,000 隻", 7000, "東南亞沿海與湄公河等大河", "誤捕、棲地退化", "CITES 附錄 I"], ["海洋", "赫氏海豚", "Cephalorhynchus hectori", "瀕危 EN", "約 15,000 隻", 15000, "紐西蘭沿海", "刺網誤捕", "CITES 附錄 II；紐西蘭保護"], ["海洋", "夏威夷僧海豹", "Neomonachus schauinslandi", "瀕危 EN", "約 1,600 隻", 1600, "夏威夷群島", "食物競爭、纏繞、疾病、棲地干擾", "CITES 附錄 I；美國瀕危物種法"], ["海洋", "地中海僧海豹", "Monachus monachus", "易危 VU", "約 800–1,000 隻", 900, "地中海、東大西洋沿岸", "歷史獵殺、誤捕、棲地喪失", "CITES 附錄 I；歐盟棲地指令"], ["海洋", "儒艮", "Dugong dugon", "易危 VU", "約 10 萬隻（分散族群）", 100000, "印度洋—西太平洋熱帶沿海", "誤捕、海草床退化、船隻撞擊", "CITES 附錄 I"], ["海洋", "藍鯨", "Balaenoptera musculus", "瀕危 EN", "約 1–2.5 萬隻", 15000, "全球各大洋", "歷史捕鯨、船隻撞擊、噪音", "CITES 附錄 I；國際捕鯨管制公約"], ["海洋", "灰鯨", "Eschrichtius robustus", "無危 LC（西太平洋族群極危）", "約 2.6 萬隻（西太平洋族群約 200）", 26000, "北太平洋", "誤捕、船隻、食物變化", "CITES 附錄 I"], ["海洋", "座頭鯨", "Megaptera novaeangliae", "無危 LC（部分族群瀕危）", "約 13.5 萬隻", 135000, "全球各大洋", "漁具纏繞、船隻撞擊", "CITES 附錄 I"], ["海洋", "長鬚鯨", "Balaenoptera physalus", "易危 VU", "約 10 萬隻", 100000, "全球各大洋", "歷史捕鯨、船隻撞擊", "CITES 附錄 I"], ["海洋", "塞鯨", "Balaenoptera borealis", "瀕危 EN", "約 5 萬隻", 50000, "全球溫帶與亞極地海域", "歷史捕鯨", "CITES 附錄 I"], ["海洋", "抹香鯨", "Physeter macrocephalus", "易危 VU", "約 30 萬隻以上", 300000, "全球深海海域", "歷史捕鯨、漁具纏繞、噪音", "CITES 附錄 I"], ["海洋", "虎鯨", "Orcinus orca", "資料不足 DD（部分族群瀕危）", "約 5 萬隻", 50000, "全球各大洋", "污染物累積、獵物減少、噪音", "CITES 附錄 II"], ["海洋", "獨角鯨", "Monodon monoceros", "無危 LC", "約 17 萬隻", 170000, "北極加拿大、格陵蘭海域", "獵捕、氣候變遷、海冰減少", "CITES 附錄 II"], ["海洋", "白鯨", "Delphinapterus leucas", "無危 LC（部分族群極危）", "約 20 萬隻", 200000, "北極與亞北極海域", "獵捕、污染、噪音", "CITES 附錄 II"], ["海洋", "北極熊", "Ursus maritimus", "易危 VU", "約 2.2–3.1 萬隻", 26000, "環北極地區", "海冰消融、污染、衝突", "CITES 附錄 II"], ["哺乳", "爪哇犀牛", "Rhinoceros sondaicus", "極危 CR", "約 80 隻", 80, "印尼爪哇烏戎庫隆國家公園", "盜獵、棲地狹小、疾病", "CITES 附錄 I"], ["哺乳", "蘇門答臘犀牛", "Dicerorhinus sumatrensis", "極危 CR", "約 40 隻", 40, "印尼蘇門答臘、婆羅洲", "盜獵、棲地破碎", "CITES 附錄 I"], ["哺乳", "華南虎", "Panthera tigris amoyensis", "極危 CR（野外功能性滅絕）", "野外未確認，圈養約 200 隻", 0, "中國華南（歷史分布）", "盜獵、棲地喪失、獵物減少", "CITES 附錄 I；中國一級保護"], ["哺乳", "阿穆爾豹（遠東豹）", "Panthera pardus orientalis", "極危 CR", "約 120 隻", 120, "俄羅斯遠東、中國東北", "盜獵、棲地破碎、獵物減少", "CITES 附錄 I"], ["哺乳", "蘇門答臘虎", "Panthera tigris sumatrae", "極危 CR", "約 400–600 隻", 500, "印尼蘇門答臘", "盜獵、棲地喪失、人虎衝突", "CITES 附錄 I"], ["哺乳", "婆羅洲猩猩", "Pongo pygmaeus", "極危 CR", "約 10 萬隻（快速下降）", 100000, "婆羅洲", "森林砍伐、棕櫚油園、盜獵", "CITES 附錄 I"], ["哺乳", "紅毛猩猩（蘇門答臘猩猩）", "Pongo abelii", "極危 CR", "約 1.4 萬隻", 14000, "印尼蘇門答臘北部", "森林砍伐、盜獵", "CITES 附錄 I"], ["哺乳", "東部大猩猩", "Gorilla beringei", "極危 CR", "約 6,000 隻", 6000, "剛果（金）、盧安達、烏干達", "盜獵、棲地喪失、疾病", "CITES 附錄 I"], ["哺乳", "西部低地大猩猩", "Gorilla gorilla gorilla", "極危 CR", "約 36 萬隻（快速下降）", 360000, "中非剛果盆地", "盜獵、伊波拉、伐木", "CITES 附錄 I"], ["哺乳", "山地大猩猩", "Gorilla beringei beringei", "瀕危 EN", "約 1,060 隻", 1060, "維龍加山脈、布溫迪森林", "盜獵、棲地狹小、疾病", "CITES 附錄 I"], ["哺乳", "倭黑猩猩", "Pan paniscus", "瀕危 EN", "約 1.5–2 萬隻", 18000, "剛果（金）剛果河南岸", "盜獵、棲地喪失", "CITES 附錄 I"], ["哺乳", "長臂猿（海南長臂猿）", "Nomascus hainanus", "極危 CR", "約 35 隻", 35, "中國海南霸王嶺", "棲地狹小、歷史獵捕", "CITES 附錄 I；中國一級保護"], ["哺乳", "懶猴（爪哇懶猴）", "Nycticebus javanicus", "極危 CR", "數量不明，持續下降", 5000, "印尼爪哇", "寵物貿易、棲地喪失", "CITES 附錄 I"], ["哺乳", "狐猴（大竹狐猴）", "Prolemur simus", "極危 CR", "約 500 隻以下", 500, "馬達加斯加東部", "竹林砍伐、獵捕", "CITES 附錄 I"], ["哺乳", "金絲猴（川金絲猴）", "Rhinopithecus roxellana", "瀕危 EN", "約 1.5–2 萬隻", 18000, "中國四川、陝西、甘肅、湖北山區", "棲地破碎、歷史獵捕", "CITES 附錄 I；中國一級保護"], ["哺乳", "雪豹", "Panthera uncia", "易危 VU", "約 4,000–6,500 隻", 5000, "中亞高山（喜馬拉雅、天山等）", "盜獵、報復獵殺、獵物減少", "CITES 附錄 I"], ["哺乳", "大熊貓", "Ailuropoda melanoleuca", "易危 VU", "野外約 1,860 隻", 1860, "中國四川、陝西、甘肅山區", "竹林破碎、氣候變遷", "CITES 附錄 I；中國一級保護"], ["哺乳", "台灣黑熊", "Ursus thibetanus formosanus", "瀕危 EN（台灣）", "約 200–600 隻", 400, "台灣中央山脈", "盜獵陷阱、棲地破碎", "CITES 附錄 I（亞洲黑熊）；台灣保育類"], ["哺乳", "石虎", "Prionailurus bengalensis euptilurus", "瀕危 EN（台灣）", "台灣約 500 隻", 500, "台灣淺山地區", "路殺、棲地開發、犬隻攻擊", "CITES 附錄 II；台灣保育類"], ["哺乳", "穿山甲（中華穿山甲）", "Manis pentadactyla", "極危 CR", "數量不明，銳減中", 10000, "中國南部、台灣、東南亞", "盜獵食用與藥用貿易", "CITES 附錄 I；台灣保育類"], ["哺乳", "亞洲象", "Elephas maximus", "瀕危 EN", "約 4–5 萬隻", 45000, "南亞、東南亞", "棲地喪失、人象衝突、盜獵象牙", "CITES 附錄 I"], ["哺乳", "非洲森林象", "Loxodonta cyclotis", "極危 CR", "約 13 萬隻以下", 130000, "中西非雨林", "盜獵象牙、棲地喪失", "CITES 附錄 I"], ["哺乳", "獵豹", "Acinonyx jubatus", "易危 VU", "約 6,500 隻", 6500, "非洲、伊朗（亞洲獵豹極危）", "棲地喪失、衝突、寵物貿易", "CITES 附錄 I"], ["哺乳", "伊比利亞猞猁", "Lynx pardinus", "易危 VU", "約 2,000 隻（復育回升）", 2000, "西班牙、葡萄牙", "獵物（兔）減少、路殺", "CITES 附錄 I；歐盟保護"], ["哺乳", "孟加拉虎", "Panthera tigris tigris", "瀕危 EN", "約 3,000 隻", 3000, "印度、尼泊爾、不丹、孟加拉", "盜獵、棲地喪失、衝突", "CITES 附錄 I"], ["哺乳", "印度犀牛", "Rhinoceros unicornis", "易危 VU", "約 4,000 隻", 4000, "印度、尼泊爾草原濕地", "盜獵犀角、棲地喪失", "CITES 附錄 I"], ["哺乳", "黑犀牛", "Diceros bicornis", "極危 CR", "約 6,500 隻", 6500, "非洲東南部", "盜獵犀角", "CITES 附錄 I"], ["哺乳", "白犀牛（南方白犀牛）", "Ceratotherium simum simum", "近危 NT", "約 1.6 萬隻", 16000, "非洲南部", "盜獵犀角", "CITES 附錄 I（部分族群附錄 II）"], ["哺乳", "馬來貘", "Tapirus indicus", "瀕危 EN", "約 2,500 隻", 2500, "馬來半島、蘇門答臘", "棲地喪失、路殺", "CITES 附錄 I"], ["哺乳", "中美貘（貝氏貘）", "Tapirus bairdii", "瀕危 EN", "約 5,500 隻", 5500, "墨西哥至哥倫比亞", "棲地喪失、獵捕", "CITES 附錄 I"], ["哺乳", "山貘", "Tapirus pinchaque", "瀕危 EN", "約 2,500 隻", 2500, "安地斯山脈北部", "棲地喪失、獵捕", "CITES 附錄 I"], ["哺乳", "野水牛", "Bubalus arnee", "瀕危 EN", "約 3,400 隻", 3400, "印度、尼泊爾、東南亞", "與家牛雜交、棲地喪失", "CITES 附錄 III"], ["哺乳", "野犛牛", "Bos mutus", "易危 VU", "約 1–1.5 萬隻", 12000, "青藏高原", "盜獵、與家犛牛雜交", "CITES 附錄 I；中國一級保護"], ["哺乳", "藏羚羊", "Pantholops hodgsonii", "近危 NT", "約 15–20 萬隻（回升）", 170000, "青藏高原", "歷史盜獵藏羚羊絨", "CITES 附錄 I；中國一級保護"], ["哺乳", "普氏野馬", "Equus ferus przewalskii", "瀕危 EN", "約 2,000 隻（含圈養，復育中）", 2000, "蒙古、中國新疆放歸地", "歷史滅絕於野外、雜交", "CITES 附錄 I"], ["哺乳", "麋鹿（四不像）", "Elaphurus davidianus", "野外滅絕 EW（復育放歸中）", "中國約 1 萬隻（圈養與放歸）", 10000, "中國長江中下游濕地（復育）", "歷史獵捕、棲地喪失", "CITES 附錄 I；中國一級保護"], ["哺乳", "北極狐", "Vulpes lagopus", "無危 LC（部分族群極危）", "數十萬隻", 300000, "環北極苔原", "氣候變遷、赤狐競爭", "CITES 附錄 II（部分族群）"], ["鳥類", "鴞鸚鵡（鴞面鸚鵡）", "Strigops habroptilus", "極危 CR", "約 250 隻", 250, "紐西蘭離島保護區", "外來掠食者、歷史獵捕", "CITES 附錄 I；紐西蘭嚴格保護"], ["鳥類", "菲律賓鷹", "Pithecophaga jefferyi", "極危 CR", "約 400 對", 800, "菲律賓呂宋、棉蘭老等島", "森林砍伐、獵捕", "CITES 附錄 I"], ["鳥類", "黑臉琵鷺", "Platalea minor", "瀕危 EN", "約 7,000 隻（回升）", 7000, "東亞沿海濕地，台灣為主要度冬地", "濕地開發、污染", "CITES 附錄 I；台灣保育類"], ["鳥類", "朱䴉", "Nipponia nippon", "瀕危 EN", "約 1 萬隻（復育回升）", 10000, "中國陝西等地（復育放歸）", "歷史獵捕、棲地喪失、農藥", "CITES 附錄 I；中國一級保護"], ["鳥類", "丹頂鶴", "Grus japonensis", "易危 VU", "約 3,000 隻", 3000, "東北亞濕地、日本北海道", "濕地喪失、干擾", "CITES 附錄 I"], ["鳥類", "加州神鷲", "Gymnogyps californianus", "極危 CR", "約 560 隻（復育中）", 560, "美國加州、亞利桑那", "鉛中毒、歷史獵捕", "CITES 附錄 I；美國瀕危物種法"], ["鳥類", "安地斯神鷹", "Vultur gryphus", "易危 VU", "約 6,700 隻", 6700, "南美安地斯山脈", "中毒、獵捕、棲地喪失", "CITES 附錄 I"], ["鳥類", "胡兀鷲", "Gypaetus barbatus", "近危 NT", "約 1–2 萬隻", 15000, "歐亞非高山", "中毒、獵捕、撞電線", "CITES 附錄 II"], ["鳥類", "埃及禿鷲", "Neophron percnopterus", "瀕危 EN", "約 1.2–3.8 萬隻", 20000, "歐洲南部、非洲、南亞", "中毒、雙氯芬酸、棲地喪失", "CITES 附錄 II"], ["鳥類", "印度兀鷲", "Gyps indicus", "極危 CR", "約 3 萬隻（銳減九成以上）", 30000, "南亞", "獸藥雙氯芬酸中毒", "CITES 附錄 II"], ["鳥類", "細嘴兀鷲", "Gyps tenuirostris", "極危 CR", "約 1,000 隻以下", 1000, "南亞、東南亞", "雙氯芬酸中毒", "CITES 附錄 II"], ["鳥類", "禿鷲（黑兀鷲）", "Aegypius monachus", "近危 NT", "約 1.6–2.2 萬隻", 19000, "歐亞大陸", "中毒、食物減少", "CITES 附錄 II"], ["鳥類", "草原雕", "Aquila nipalensis", "瀕危 EN", "約 3–5 萬隻", 40000, "歐亞草原、非洲度冬", "觸電、中毒、棲地喪失", "CITES 附錄 II"], ["鳥類", "烏雕", "Clanga clanga", "易危 VU", "約 4,000–6,000 隻", 5000, "歐亞濕地森林", "濕地喪失、雜交、獵捕", "CITES 附錄 II"], ["鳥類", "白肩雕", "Aquila heliaca", "易危 VU", "約 2,500–10,000 隻", 6000, "歐亞大陸", "中毒、觸電、棲地喪失", "CITES 附錄 I"], ["鳥類", "玉帶海鵰", "Haliaeetus leucoryphus", "瀕危 EN", "約 1,000–2,500 隻", 1700, "中亞、南亞濕地", "濕地退化、污染", "CITES 附錄 II"], ["鳥類", "白尾海鵰", "Haliaeetus albicilla", "無危 LC", "約 2–6 萬隻", 40000, "歐亞北部水域", "歷史農藥、獵捕（已回升）", "CITES 附錄 I"], ["鳥類", "虎頭海鵰", "Haliaeetus pelagicus", "易危 VU", "約 5,000 隻", 5000, "俄羅斯遠東、日本北海道", "棲地喪失、鉛中毒", "CITES 附錄 II"], ["鳥類", "雪鴞", "Bubo scandiacus", "易危 VU", "約 1.4–3 萬隻", 20000, "環北極苔原", "氣候變遷、獵物波動", "CITES 附錄 II"], ["鳥類", "遊隼", "Falco peregrinus", "無危 LC", "約 14–28 萬隻（復育成功）", 200000, "全球", "歷史 DDT 農藥（已禁用回升）", "CITES 附錄 I"], ["鳥類", "紐西蘭幾維鳥（北島褐幾維鳥）", "Apteryx mantelli", "易危 VU", "約 2.5 萬隻", 25000, "紐西蘭北島", "外來掠食者（犬、貂）", "CITES 附錄 I；紐西蘭保護"], ["爬行", "玳瑁", "Eretmochelys imbricata", "極危 CR", "築巢雌龜約 2 萬隻", 20000, "熱帶珊瑚礁海域", "盜獵龜甲、誤捕、棲地喪失", "CITES 附錄 I"], ["爬行", "綠蠵龜", "Chelonia mydas", "瀕危 EN", "築巢雌龜約 8.5 萬隻", 85000, "熱帶、亞熱帶海域，台灣有產卵地", "誤捕、產卵沙灘開發、污染", "CITES 附錄 I；台灣保育類"], ["爬行", "科摩多龍", "Varanus komodoensis", "瀕危 EN", "約 3,000 隻", 3000, "印尼科摩多等島嶼", "棲地狹小、獵物減少、氣候", "CITES 附錄 I"], ["爬行", "加拉巴哥象龜", "Chelonoidis niger（複合種）", "易危至極危（依亞種）", "約 2 萬隻", 20000, "厄瓜多加拉巴哥群島", "歷史獵捕、外來種", "CITES 附錄 I"], ["爬行", "塞席爾象龜（亞達伯拉象龜）", "Aldabrachelys gigantea", "易危 VU", "約 10 萬隻", 100000, "塞席爾亞達伯拉環礁", "歷史獵捕、氣候海平面上升", "CITES 附錄 II"], ["爬行", "恆河鱷（食魚鱷）", "Gavialis gangeticus", "極危 CR", "約 650 隻成體", 650, "印度、尼泊爾河流", "沙石開採、誤捕、棲地喪失", "CITES 附錄 I"], ["爬行", "暹羅鱷", "Crocodylus siamensis", "極危 CR", "野外約 1,000 隻以下", 1000, "東南亞濕地", "獵捕、雜交、棲地喪失", "CITES 附錄 I"], ["爬行", "揚子鱷", "Alligator sinensis", "極危 CR", "野外約 300 隻（放歸復育中）", 300, "中國安徽等地", "棲地喪失、歷史獵捕", "CITES 附錄 I；中國一級保護"], ["爬行", "古巴鱷", "Crocodylus rhombifer", "極危 CR", "約 3,000 隻", 3000, "古巴薩帕塔沼澤", "與美洲鱷雜交、獵捕", "CITES 附錄 I"], ["爬行", "奧里諾科鱷", "Crocodylus intermedius", "極危 CR", "約 1,500 隻以下", 1500, "委內瑞拉、哥倫比亞奧里諾科河流域", "歷史獵捕、棲地喪失", "CITES 附錄 I"], ["魚類", "櫻花鉤吻鮭", "Oncorhynchus masou formosanus", "極危 CR（台灣）", "約 1 萬尾上下（復育波動）", 10000, "台灣大甲溪上游七家灣溪", "棲地狹小、氣候、歷史獵捕", "台灣保育類（國寶魚）"], ["魚類", "中華鱘", "Acipenser sinensis", "極危 CR", "野生繁殖個體極少，近乎功能性滅絕", 100, "中國長江（歷史洄游至海）", "水壩阻隔洄游、誤捕", "CITES 附錄 II；中國一級保護"], ["魚類", "長江鱘", "Acipenser dabryanus", "極危 CR（野外滅絕評估）", "野外近乎消失，人工繁殖放流中", 50, "中國長江上游", "水壩、過漁", "CITES 附錄 II；中國一級保護"], ["魚類", "達氏鱘", "Huso dauricus", "極危 CR", "數量銳減，估計數千尾", 3000, "黑龍江流域", "過漁魚子醬、水壩", "CITES 附錄 II"], ["魚類", "巨骨舌魚", "Arapaima gigas", "資料不足 DD（部分地區瀕危）", "數量不明", 20000, "亞馬遜河流域", "過漁", "CITES 附錄 II"], ["魚類", "湄公河巨鯰", "Pangasianodon gigas", "極危 CR", "數量極少，持續下降", 500, "湄公河流域", "過漁、水壩阻隔洄游", "CITES 附錄 I"]];
+        var grid = document.getElementById("rareGrid");
+        var catsBox = document.getElementById("rareCats");
+        var search = document.getElementById("rareSearch");
+        var sortSel = document.getElementById("rareSort");
+        var count = document.getElementById("rareCount");
+        if (!grid || !catsBox) return;
+        var cats = ["全部", "哺乳", "鳥類", "爬行", "魚類", "海洋"];
+        var cur = "全部";
+        cats.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "records-cat"; b.textContent = c;
+          b.setAttribute("aria-pressed", c === cur ? "true" : "false");
+          b.addEventListener("click", function () {
+            cur = c;
+            catsBox.querySelectorAll(".records-cat").forEach(function (x) {
+              x.setAttribute("aria-pressed", x.textContent === cur ? "true" : "false");
+            });
+            render();
+          });
+          catsBox.appendChild(b);
+        });
+        function esc(t) { return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+        function render() {
+          var q = (search.value || "").trim();
+          var rows = DATA.filter(function (r) {
+            if (cur !== "全部" && r[0] !== cur) return false;
+            if (q && r.join(" ").indexOf(q) < 0) return false;
+            return true;
+          });
+          var mode = sortSel ? sortSel.value : "rare";
+          rows.sort(function (a, b) {
+            if (mode === "many") return b[5] - a[5];
+            if (mode === "name") return a[1].localeCompare(b[1], "zh-Hant");
+            return a[5] - b[5];
+          });
+          count.textContent = "共 " + DATA.length + " 種，現顯示 " + rows.length + " 種" + (cur !== "全部" ? "（" + cur + "）" : "");
+          grid.innerHTML = rows.map(function (r) {
+            return '<article class="record-card"><span class="r-cat">' + esc(r[0]) + '・' + esc(r[3]) + '</span>' +
+              '<span class="r-holder">' + esc(r[1]) + '</span>' +
+              '<span class="r-item"><i>' + esc(r[2]) + '</i></span>' +
+              '<span class="r-value">估計數量：' + esc(r[4]) + '</span>' +
+              '<span class="r-place">分布：' + esc(r[6]) + '</span>' +
+              '<span class="r-place">主要威脅：' + esc(r[7]) + '</span>' +
+              '<span class="r-place">保護法規：' + esc(r[8]) + '</span></article>';
+          }).join("") || '<p class="records-note">查無此獸，換個關鍵字試試。</p>';
+        }
+        search.addEventListener("input", render);
+        if (sortSel) sortSel.addEventListener("change", render);
         render();
       })();
     </script>
